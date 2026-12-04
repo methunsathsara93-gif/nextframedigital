@@ -32,10 +32,6 @@
   "@context": "https://schema.org",
   "@type": "ProductionCompany",
   "name": "Next Frame Digital",
-  "founder and ceo": "Methun Sathsara",
-  "co founder": "venura sapumal",
-  "teammates": "sanuja savithma,lovindu erandith",
-  "our graphic desinger": "kavindu geethanjana",
   "url": "https://nextframedigital.lk/",
   "logo": "https://nextframedigital.lk/logo.png",
   "image": "https://nextframedigital.lk/logo.png",
@@ -56,7 +52,7 @@
 }
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
@@ -88,31 +84,65 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
 body{
-    background: #0a0a0a;
+    background: #08090d;
     color:#fff;
     overflow-x: hidden;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
 }
 
+/* ❄️ CHRISTMAS SNOWFALL CANVAS */
+#snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+/* 🎄 CHRISTMAS TOP RIBBON */
+.xmas-ribbon {
+    background: linear-gradient(90deg, #8b0000, #d42426, #b8860b, #d42426, #8b0000);
+    background-size: 200% 200%;
+    animation: gradientShift 6s ease infinite;
+    color: #fff;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1001;
+    letter-spacing: 0.8px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+}
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
 /* 🪐 SCROLLBAR ANIMATION */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #0a0a0a; }
-::-webkit-scrollbar-thumb { background: #ff4d00; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#d42426, #ff4d00); border-radius: 10px; }
 
-/* 🛸 CURSOR GLOW */
+/* 🛸 CURSOR GLOW (CHRISTMAS GOLD & WARM RED) */
 #cursor-glow{
     position:fixed;
-    width:250px;
-    height:250px;
-    background:radial-gradient(circle, rgba(255,77,0,0.2) 0%, transparent 70%);
+    width:260px;
+    height:260px;
+    background:radial-gradient(circle, rgba(212,36,38,0.22) 0%, rgba(255,215,0,0.08) 40%, transparent 70%);
     pointer-events:none;
     transform:translate(-50%,-50%);
     z-index:9999;
     will-change: transform, left, top;
 }
 
-/* 🎥 ANIMATED LIGHT BACKGROUND */
+/* 🎥 ANIMATED FESTIVE LIGHT BACKGROUND */
 body::before{
     content:"";
     position:fixed;
@@ -120,8 +150,9 @@ body::before{
     left:0;
     width:100%;
     height:100%;
-    background: radial-gradient(circle at 20% 30%, rgba(255,77,0,0.12), transparent 45%),
-                radial-gradient(circle at 80% 70%, rgba(255,77,0,0.08), transparent 45%);
+    background: radial-gradient(circle at 20% 30%, rgba(212, 36, 38, 0.14), transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.08), transparent 45%),
+                radial-gradient(circle at 50% 10%, rgba(22, 91, 51, 0.12), transparent 50%);
     animation: moveLights 12s infinite alternate ease-in-out;
     z-index:-2;
 }
@@ -144,26 +175,44 @@ body::after{
     z-index: -1;
 }
 
-/* 🌟 PREMIUM NAVIGATION BAR */
+/* 🌟 PREMIUM NAVIGATION BAR WITH CHRISTMAS TOUCH */
 nav{
     display:flex;
     justify-content:space-between;
     align-items:center;
     padding:15px 40px;
     position:fixed;
+    top: 29px;
     width:100%;
-    background:rgba(0,0,0,0.85);
+    background:rgba(10, 8, 12, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,77,0,0.15);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
     z-index:1000;
     transition: all 0.4s ease;
 }
+
+.logo-xmas-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+.santa-hat-svg {
+    position: absolute;
+    top: -12px;
+    left: -10px;
+    width: 28px;
+    height: 28px;
+    transform: rotate(-18deg);
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+}
+
 nav img{height:42px; transition: 0.3s ease;}
 nav img:hover{ transform: scale(1.05); }
 nav ul{display:flex;gap:25px;list-style:none;align-items:center;}
-nav li{cursor:pointer; font-size: 14px; font-weight: 500; color: #aaa; transition: 0.3s; position: relative;}
-nav li:hover{color:#ff4d00;}
+nav li{cursor:pointer; font-size: 14px; font-weight: 500; color: #ccc; transition: 0.3s; position: relative;}
+nav li:hover{color:#ffd700;}
 nav li::after {
     content: '';
     position: absolute;
@@ -171,7 +220,7 @@ nav li::after {
     height: 2px;
     bottom: -5px;
     left: 0;
-    background-color: #ff4d00;
+    background: linear-gradient(90deg, #d42426, #ffd700);
     transition: width 0.3s ease;
 }
 nav li:hover::after { width: 100%; }
@@ -183,7 +232,7 @@ nav li:hover::after { width: 100%; }
     cursor: pointer;
     transition: color 0.3s;
 }
-.mobile-toggle:hover { color: #ff4d00; }
+.mobile-toggle:hover { color: #ffd700; }
 
 /* --- 🔑 CLIENT PORTAL HEADER UI ADDITIONS --- */
 .client-portal-wrapper {
@@ -192,8 +241,8 @@ nav li:hover::after { width: 100%; }
 }
 
 .nav-portal-btn {
-    background: transparent;
-    border: 1px solid rgba(255, 77, 0, 0.5);
+    background: rgba(212, 36, 38, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.5);
     color: #ffffff;
     padding: 8px 18px;
     border-radius: 8px;
@@ -205,9 +254,9 @@ nav li:hover::after { width: 100%; }
 }
 
 .nav-portal-btn:hover {
-    background: #ff4d00;
-    border-color: #ff4d00;
-    box-shadow: 0 0 15px rgba(255, 77, 0, 0.4);
+    background: linear-gradient(45deg, #d42426, #ff4d00);
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(212, 36, 38, 0.5);
 }
 
 .profile-dropdown-container {
@@ -233,20 +282,20 @@ nav li:hover::after { width: 100%; }
 .avatar-circle {
     width: 35px;
     height: 35px;
-    background: rgba(255, 77, 0, 0.1);
-    border: 1px solid rgba(255, 77, 0, 0.3);
+    background: rgba(212, 36, 38, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.4);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ff4d00;
+    color: #ffd700;
     transition: all 0.3s ease;
 }
 
 .profile-trigger:hover .avatar-circle {
-    background: #ff4d00;
+    background: #d42426;
     color: #ffffff;
-    box-shadow: 0 0 10px rgba(255, 77, 0, 0.5);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
 }
 
 .profile-dropdown-menu {
@@ -257,7 +306,7 @@ nav li:hover::after { width: 100%; }
     background: rgba(15, 15, 15, 0.95);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 215, 0, 0.15);
     border-radius: 12px;
     width: 180px;
     padding: 8px 0;
@@ -290,8 +339,8 @@ nav li:hover::after { width: 100%; }
 
 .profile-dropdown-menu a:hover, 
 .profile-dropdown-menu button:hover {
-    background: rgba(255, 77, 0, 0.12);
-    color: #ff4d00;
+    background: rgba(212, 36, 38, 0.18);
+    color: #ffd700;
 }
 
 .dropdown-divider {
@@ -306,16 +355,32 @@ nav li:hover::after { width: 100%; }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* 🔥 HERO SECTION */
+/* 🔥 HERO SECTION - CHRISTMAS EDITION */
 .hero{
     height:100vh;
-    background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.95)), url('backround1.jpg') center/cover;
+    background:linear-gradient(rgba(15, 5, 8, 0.6),rgba(8, 9, 13, 0.96)), url('backround1.jpg') center/cover;
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
     text-align:center;
-    padding: 0 20px;
+    padding: 40px 20px 0 20px;
+    position: relative;
+}
+.xmas-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212, 36, 38, 0.2);
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    color: #ffd700;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    box-shadow: 0 0 20px rgba(212, 36, 38, 0.3);
+    animation: fadeInDown 0.9s ease;
 }
 .hero h1{
     font-size:65px; 
@@ -323,20 +388,33 @@ nav li:hover::after { width: 100%; }
     letter-spacing: -1px; 
     animation: fadeInDown 1s ease;
 }
-.hero h1 span{color:#ff4d00; text-shadow: 0 0 30px rgba(255,77,0,0.5);}
+.hero h1 span{
+    background: linear-gradient(45deg, #ff4d00, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(255, 77, 0, 0.3);
+}
 .hero p{
     font-size: 18px; 
-    color: #ccc; 
+    color: #ddd; 
     margin-top: 10px; 
     letter-spacing: 2px;
     animation: fadeInUp 1.2s ease;
 }
+.xmas-wish-text {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 26px !important;
+    color: #ffd700 !important;
+    letter-spacing: 1px !important;
+    margin-top: 12px !important;
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+}
 
-/* ⚡ PREMIUM BUTTON INTERACTIVES */
+/* ⚡ PREMIUM CHRISTMAS BUTTON INTERACTIVES */
 .btn{
     padding:14px 32px;
-    background:#ff4d00;
-    border:none;
+    background: linear-gradient(45deg, #d42426, #ff4d00);
+    border: 1px solid rgba(255, 215, 0, 0.35);
     color:#fff;
     font-weight: 600;
     border-radius: 8px;
@@ -345,7 +423,7 @@ nav li:hover::after { width: 100%; }
     position:relative;
     overflow:hidden;
     z-index:1;
-    box-shadow:0 0 10px rgba(255,77,0,0.3);
+    box-shadow:0 0 15px rgba(212, 36, 38, 0.4);
     transition: all 0.4s ease;
 }
 .btn::before{
@@ -355,12 +433,12 @@ nav li:hover::after { width: 100%; }
     left:-100%;
     width:100%;
     height:100%;
-    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+    background:linear-gradient(120deg, transparent, rgba(255,215,0,0.4), transparent);
     transition:0.5s;
 }
 .btn:hover::before{ left:100%; }
 .btn:hover{
-    box-shadow:0 0 20px #ff4d00, 0 0 40px rgba(255,77,0,0.5);
+    box-shadow:0 0 22px #d42426, 0 0 40px rgba(255, 215, 0, 0.4);
     transform:translateY(-3px) scale(1.03);
 }
 .btn:active{ transform: scale(0.97); }
@@ -377,41 +455,43 @@ h2{
 h2::after{
     content: '';
     position: absolute;
-    width: 60px;
+    width: 70px;
     height: 3px;
-    background: #ff4d00;
+    background: linear-gradient(90deg, #d42426, #ffd700, #165b33);
     bottom: -10px;
     left: 50%;
     transform: translateX(-50%);
+    border-radius: 2px;
 }
 
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;}
 
 /* 💎 CARDS GLOW DESIGN */
 .card{
-    background:#111;
+    background:#111015;
     padding:35px 25px;
     border-radius:14px;
-    border: 1px solid #1a1a1a;
+    border: 1px solid rgba(255, 215, 0, 0.12);
     transition:all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
     cursor:pointer;
     text-align:center;
+    position: relative;
 }
 .card h3 { font-size: 20px; margin-bottom: 8px; transition: 0.3s; }
-.card p { color: #666; font-size: 13px; transition: 0.3s; }
+.card p { color: #777; font-size: 13px; transition: 0.3s; }
 .card:hover{
     transform:translateY(-10px);
-    border-color: #ff4d00;
-    box-shadow: 0 15px 30px rgba(255,77,0,0.18);
+    border-color: #ffd700;
+    box-shadow: 0 15px 30px rgba(212, 36, 38, 0.22);
 }
-.card:hover h3 { color: #ff4d00; }
-.card:hover p { color: #aaa; }
+.card:hover h3 { color: #ffd700; }
+.card:hover p { color: #ccc; }
 
 /* 🎬 PORTFOLIO GALLERY BUTTON */
 .gallery-btn{
-    background:linear-gradient(45deg,#ff4d00,#ff8800);
+    background:linear-gradient(45deg,#d42426,#ff4d00,#d4af37);
     color:white;
-    border:none;
+    border: 1px solid rgba(255, 215, 0, 0.4);
     padding:15px 35px;
     font-size:16px;
     font-weight:600;
@@ -420,7 +500,7 @@ h2::after{
     position:relative;
     overflow:hidden;
     transition:0.4s;
-    box-shadow:0 0 15px rgba(255,77,0,0.4);
+    box-shadow:0 0 15px rgba(212, 36, 38, 0.5);
     animation:pulse 2s infinite;
 }
 .gallery-btn::before{
@@ -436,23 +516,23 @@ h2::after{
 .gallery-btn:hover::before{ left:100%; }
 .gallery-btn:hover{
     transform:translateY(-5px) scale(1.05);
-    box-shadow: 0 0 20px #ff4d00, 0 0 40px rgba(255,77,0,0.6);
+    box-shadow: 0 0 20px #ffd700, 0 0 40px rgba(212, 36, 38, 0.6);
 }
 @keyframes pulse{
-    0%, 100%{ box-shadow:0 0 15px rgba(255,77,0,0.4); }
-    50%{ box-shadow:0 0 30px rgba(255,77,0,0.8); }
+    0%, 100%{ box-shadow:0 0 15px rgba(212, 36, 38, 0.5); }
+    50%{ box-shadow:0 0 30px rgba(255, 215, 0, 0.7); }
 }
 
 .portfolio img{width:100%; border-radius:12px; transition:0.5s ease; border: 1px solid #1a1a1a;}
-.portfolio img:hover{transform:scale(1.04); border-color:#ff4d00; box-shadow: 0 10px 25px rgba(0,0,0,0.5);}
+.portfolio img:hover{transform:scale(1.04); border-color:#ffd700; box-shadow: 0 10px 25px rgba(0,0,0,0.5);}
 
 /* 🤝 BEST CLIENTS MATRICES */
 .client{
     text-align:center;
-    background:#111;
+    background:#111015;
     padding:30px 20px;
     border-radius:14px;
-    border: 1px solid #161616;
+    border: 1px solid rgba(255, 255, 255, 0.06);
     transition:0.4s;
 }
 .client img{
@@ -465,17 +545,17 @@ h2::after{
     transition:0.4s ease;
 }
 .client p{ color:#888; font-size:13px; font-weight:500; transition: 0.3s; }
-.client:hover { border-color: #ff4d00; background: #141414; }
+.client:hover { border-color: #ffd700; background: #16141c; }
 .client:hover img{ filter:grayscale(0%); opacity: 1; transform:scale(1.08); }
 .client:hover p { color: #fff; }
 
 /* 👥 DYNAMIC CREW MEMBERS - PRO COMPACT CIRCLE PHOTO DESIGN */
 .member {
     text-align: center;
-    background: linear-gradient(145deg, #121214, #0a0a0c);
+    background: linear-gradient(145deg, #141218, #0a0a0c);
     padding: 24px 18px;
     border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 215, 0, 0.1);
     transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
     box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     display: flex;
@@ -489,8 +569,8 @@ h2::after{
     margin-bottom: 15px;
     border-radius: 50%;
     padding: 4px;
-    background: linear-gradient(135deg, rgba(255, 77, 0, 0.8), rgba(255, 136, 0, 0.2));
-    box-shadow: 0 6px 18px rgba(255, 77, 0, 0.25);
+    background: linear-gradient(135deg, #d42426, #ffd700, #165b33);
+    box-shadow: 0 6px 18px rgba(212, 36, 38, 0.3);
     transition: all 0.4s ease;
 }
 .member img {
@@ -511,24 +591,23 @@ h2::after{
     transition: color 0.3s ease;
 }
 .member p {
-    color: #ff4d00; 
+    color: #ffd700; 
     font-size: 12px; 
     margin-top: 4px; 
     font-weight: 500;
     letter-spacing: 0.3px;
 }
 .member:hover { 
-    border-color: rgba(255, 77, 0, 0.5); 
+    border-color: rgba(255, 215, 0, 0.5); 
     transform: translateY(-8px); 
-    box-shadow: 0 12px 30px rgba(255, 77, 0, 0.2);
+    box-shadow: 0 12px 30px rgba(212, 36, 38, 0.25);
 }
 .member:hover .member-img-wrapper {
     transform: scale(1.08);
-    box-shadow: 0 8px 25px rgba(255, 77, 0, 0.5);
-    background: linear-gradient(135deg, #ff4d00, #ff8800);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
 }
 .member:hover h3 {
-    color: #ff4d00;
+    color: #ffd700;
 }
 
 /* ✍️ DYNAMIC BOOKING & CONTACT ENGINE */
@@ -538,10 +617,10 @@ h2::after{
     gap:15px;
     max-width:500px;
     margin:40px auto;
-    background: #111;
+    background: #111015;
     padding: 35px;
     border-radius: 16px;
-    border: 1px solid #1a1a1a;
+    border: 1px solid rgba(255, 215, 0, 0.15);
 }
 .contact-form input, .contact-form textarea, #booking-form input, #booking-form textarea, #booking-form select{
     padding:14px;
@@ -554,7 +633,7 @@ h2::after{
     transition: 0.3s;
 }
 .contact-form input:focus, .contact-form textarea:focus, #booking-form input:focus, #booking-form textarea:focus, #booking-form select:focus {
-    border-color: #ff4d00;
+    border-color: #ffd700;
 }
 .contact-form textarea, #booking-form textarea{height:110px; resize:none;}
 
@@ -562,16 +641,16 @@ h2::after{
 .pro-btn{
     position:relative;
     padding:14px 30px;
-    border:none;
+    border: 1px solid rgba(255, 215, 0, 0.4);
     border-radius:8px;
-    background:linear-gradient(45deg,#ff4d00,#ff8800);
+    background:linear-gradient(45deg,#d42426,#ff4d00);
     color:#fff;
     font-size:15px;
     font-weight: 600;
     cursor:pointer;
     overflow:hidden;
     transition:0.3s;
-    box-shadow:0 0 15px rgba(255,77,0,0.4);
+    box-shadow:0 0 15px rgba(212, 36, 38, 0.4);
 }
 .pro-btn span{ position:relative; z-index:2; }
 .pro-btn::before{
@@ -581,13 +660,13 @@ h2::after{
     left:-100%;
     width:100%;
     height:100%;
-    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);
+    background:linear-gradient(120deg,transparent,rgba(255,215,0,0.45),transparent);
     transition:0.5s;
 }
 .pro-btn:hover::before{ left:100%; }
 .pro-btn:hover{
     transform:translateY(-2px);
-    box-shadow:0 0 25px rgba(255,77,0,0.8);
+    box-shadow:0 0 25px rgba(255, 215, 0, 0.6);
 }
 .pro-btn:active{ transform:scale(0.97); }
 
@@ -603,10 +682,10 @@ h2::after{
     z-index: 10000;
 }
 .ai-popup-msg {
-    background: rgba(18, 18, 24, 0.95);
+    background: rgba(18, 16, 24, 0.95);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 77, 0, 0.25);
+    border: 1px solid rgba(255, 215, 0, 0.35);
     padding: 12px 16px;
     border-radius: 14px;
     max-width: 240px;
@@ -620,27 +699,28 @@ h2::after{
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .ai-popup-msg p { font-size: 13px; color: #e5e7eb; line-height: 1.4; padding-right: 15px; cursor: pointer; }
-.ai-popup-msg span { color: #ff4d00; font-weight: 600; }
+.ai-popup-msg span { color: #ffd700; font-weight: 600; }
 .ai-popup-close {
     position: absolute; top: 6px; right: 10px;
     font-size: 12px; color: #555; cursor: pointer; transition: 0.3s;
 }
-.ai-popup-close:hover { color: #ff4d00; }
+.ai-popup-close:hover { color: #ffd700; }
 
 .ai-floating-btn {
     width: 60px; height: 60px;
-    background: linear-gradient(135deg, #ff4d00, #ff7733);
+    background: linear-gradient(135deg, #d42426, #ff4d00);
+    border: 2px solid #ffd700;
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     color: #fff; font-size: 24px; text-decoration: none;
-    box-shadow: 0 8px 25px rgba(255, 77, 0, 0.4);
+    box-shadow: 0 8px 25px rgba(212, 36, 38, 0.5);
     cursor: pointer; position: relative;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     animation: pulseBotGlow 2s infinite;
 }
 .ai-floating-btn:hover {
     transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 12px 30px rgba(255, 77, 0, 0.6);
+    box-shadow: 0 12px 30px rgba(255, 215, 0, 0.6);
 }
 .ai-floating-btn::after {
     content: ''; position: absolute; top: 2px; right: 2px;
@@ -649,16 +729,16 @@ h2::after{
     box-shadow: 0 0 8px #00ff88;
 }
 @keyframes pulseBotGlow {
-    0% { box-shadow: 0 0 0 0 rgba(255, 77, 0, 0.5); }
-    70% { box-shadow: 0 0 0 15px rgba(255, 77, 0, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255, 77, 0, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(212, 36, 38, 0.6); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
 }
 
 /* 🎓 FRAME MASTERS SECTION & RENT BUTTONS */
 .community-btn, .rent-btn{
-    background:linear-gradient(45deg,#ff4d00,#ff8800);
+    background:linear-gradient(45deg,#d42426,#ff4d00);
     color:white;
-    border:none;
+    border: 1px solid rgba(255, 215, 0, 0.35);
     padding:15px 35px;
     font-size:15px;
     font-weight:600;
@@ -667,17 +747,17 @@ h2::after{
     position:relative;
     overflow:hidden;
     transition:0.4s;
-    box-shadow:0 0 15px rgba(255,77,0,0.4);
+    box-shadow:0 0 15px rgba(212, 36, 38, 0.45);
     margin-top: 25px;
 }
 .community-btn::before, .rent-btn::before{
     content:""; position:absolute; top:0; left:-100%; width:100%; height:100%;
-    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent); transition:0.6s;
+    background:linear-gradient(120deg,transparent,rgba(255,215,0,0.45),transparent); transition:0.6s;
 }
 .community-btn:hover::before, .rent-btn:hover::before{ left:100%; }
 .community-btn:hover, .rent-btn:hover{
     transform:scale(1.05);
-    box-shadow:0 0 25px #ff4d00, 0 0 50px rgba(255,77,0,0.5);
+    box-shadow:0 0 25px #ffd700, 0 0 50px rgba(212, 36, 38, 0.5);
 }
 
 #subscribe{ 
@@ -685,21 +765,21 @@ h2::after{
     padding:100px 20px; 
     margin-top: 40px; 
     margin-bottom: 40px; 
-    border-top: 1px solid #111; 
-    border-bottom: 1px solid #111; 
-    background: #0c0c0e; 
+    border-top: 1px solid rgba(255, 215, 0, 0.12); 
+    border-bottom: 1px solid rgba(255, 215, 0, 0.12); 
+    background: #0c0b10; 
 }
 #subscribe-form{ max-width: 450px; margin: 30px auto 0 auto; display: flex; flex-direction: column; gap: 18px; }
 #subscribe input{ width:100%; padding:14px; border:1px solid #222; border-radius:8px; background:#050505; color:white; outline: none;}
-#subscribe input:focus { border-color: #ff4d00; }
+#subscribe input:focus { border-color: #ffd700; }
 
 .contact p{margin:12px 0; color:#aaa; font-size: 15px; text-align: center;}
-.contact p i { color: #ff4d00; margin-right: 8px; }
+.contact p i { color: #ffd700; margin-right: 8px; }
 
-/* 🎯 CUSTOM PRO FOOTER STYLES BASED ON ATTACHED DESIGN */
+/* 🎯 CUSTOM PRO FOOTER STYLES */
 .pro-footer-container {
-    background-color: #08080a;
-    border-top: 1px solid rgba(255, 77, 0, 0.2);
+    background-color: #08070b;
+    border-top: 1px solid rgba(255, 215, 0, 0.25);
     padding: 60px 40px 30px 40px;
     color: #a3a3a3;
     font-size: 14px;
@@ -729,7 +809,7 @@ h2::after{
     bottom: -6px;
     width: 35px;
     height: 3px;
-    background: #ff4d00;
+    background: linear-gradient(90deg, #d42426, #ffd700);
 }
 
 .footer-col p {
@@ -748,7 +828,7 @@ h2::after{
     width: 42px;
     height: 42px;
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.2);
     background: rgba(255, 255, 255, 0.03);
     display: flex;
     align-items: center;
@@ -759,9 +839,9 @@ h2::after{
 }
 
 .footer-icon-btn:hover {
-    border-color: #ff4d00;
-    color: #ff4d00;
-    background: rgba(255, 77, 0, 0.1);
+    border-color: #ffd700;
+    color: #ffd700;
+    background: rgba(212, 36, 38, 0.15);
     transform: translateY(-3px);
 }
 
@@ -784,11 +864,11 @@ h2::after{
 }
 
 .footer-links-list a:hover {
-    color: #ff4d00;
+    color: #ffd700;
 }
 
 .seller-link {
-    color: #ff4d00 !important;
+    color: #ffd700 !important;
     font-weight: 600;
 }
 
@@ -801,7 +881,7 @@ h2::after{
 }
 
 .footer-contact-item i {
-    color: #ff4d00;
+    color: #ffd700;
     font-size: 16px;
 }
 
@@ -825,7 +905,7 @@ h2::after{
 .floating-buttons a{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:22px;text-decoration:none;color:#fff;box-shadow: 0 5px 15px rgba(0,0,0,0.3); transition: 0.3s;}
 .floating-buttons a:hover { transform: scale(1.1) translateY(-3px); }
 .whatsapp{background:#25D366;}
-.call{background:#ff4d00;}
+.call{background:#d42426; border: 1px solid #ffd700;}
 
 @keyframes fadeInDown {
     from { opacity: 0; transform: translateY(-30px); }
@@ -838,15 +918,16 @@ h2::after{
 
 /* 📱 MOBILE RESPONSIVE OPTIMIZATION */
 @media (max-width: 900px) {
-    nav { padding: 15px 20px; }
+    .xmas-ribbon { font-size: 11px; padding: 5px; }
+    nav { padding: 15px 20px; top: 26px; }
     .mobile-toggle { display: block; }
     nav ul {
         position: fixed;
-        top: 70px;
+        top: 96px;
         left: -100%;
         width: 100%;
-        height: calc(100vh - 70px);
-        background: rgba(10, 10, 10, 0.98);
+        height: calc(100vh - 96px);
+        background: rgba(10, 8, 12, 0.98);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         flex-direction: column;
@@ -859,6 +940,7 @@ h2::after{
     nav ul.nav-active { left: 0; }
     .hero h1 { font-size: 40px; }
     .hero p { font-size: 14px; letter-spacing: 1px; }
+    .xmas-wish-text { font-size: 20px !important; }
     section { padding: 60px 20px; }
     .pro-footer-container { padding: 40px 20px 20px 20px; }
     .floating-buttons { bottom: 100px; right: 20px; }
@@ -868,10 +950,25 @@ h2::after{
 </head>
 
 <body>
+<canvas id="snow-canvas"></canvas>
 <div id="cursor-glow"></div>
 
+<!-- 🎄 FESTIVE TOP BANNER -->
+<div class="xmas-ribbon">
+    ❄️ Merry Christmas & Happy Holidays from Next Frame Digital! 🎄 Book Your Festive Shoots Today ✨
+</div>
+
 <nav>
-<img src="logo.png" alt="Next Frame Logo">
+<div class="logo-xmas-wrap">
+    <!-- Cute Santa Hat SVG on Logo -->
+    <svg class="santa-hat-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 44C14 24 30 12 48 16C44 26 42 36 44 44H12Z" fill="#D42426"/>
+        <path d="M48 16C52 17 55 21 54 25C51 24 48 21 48 16Z" fill="#FFFFFF"/>
+        <circle cx="54" cy="25" r="5" fill="#FFFFFF"/>
+        <rect x="8" y="41" width="40" height="9" rx="4.5" fill="#FFFFFF"/>
+    </svg>
+    <img src="logo.png" alt="Next Frame Logo">
+</div>
 <div class="mobile-toggle" id="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu">
     <i class="fa-solid fa-bars"></i>
 </div>
@@ -925,9 +1022,11 @@ h2::after{
 </nav>
 
 <section id="home" class="hero">
+<div class="xmas-badge">🎄 Christmas Edition 2026 ✨</div>
 <h1>Next <span>Frame</span> Digital</h1>
 <p>We Capture Stories, Not Just Moments</p>
-<button class="btn" onclick="scrollToSection('services')">Explore Work</button>
+<p class="xmas-wish-text">✨ Wishing You a Magical & Joyful Christmas Season ✨</p>
+<button class="btn" onclick="scrollToSection('services')">Explore Work ❄️</button>
 </section>
 
 <section id="services">
@@ -1051,13 +1150,13 @@ h2::after{
 <input type="date" id="date" required>
 <textarea id="message" placeholder="Details (Location, Set Requirements, Event Overview, etc.)"></textarea>
 <button type="submit" class="pro-btn">
-<span>Book Now</span>
+<span>Book Now 🎄</span>
 </button>
 </form>
 </section>
 
-<section style="text-align:center; padding:100px 20px; background:#0f0f0f; border-top: 1px solid #111; border-bottom: 1px solid #111; margin-top: 50px; margin-bottom: 50px;">
-    <h2 style="color:#ff4d00; font-size:32px; margin-bottom:15px; border:none;">🎓 Frame Masters Community</h2>
+<section style="text-align:center; padding:100px 20px; background:#0f0e13; border-top: 1px solid rgba(255, 215, 0, 0.12); border-bottom: 1px solid rgba(255, 215, 0, 0.12); margin-top: 50px; margin-bottom: 50px;">
+    <h2 style="color:#ffd700; font-size:32px; margin-bottom:15px; border:none;">🎓 Frame Masters Community</h2>
     <p style="color:#ccc; max-width:700px; margin:auto; line-height:1.8; font-size: 15px;">
         Learn photography, videography, drone skills, editing techniques and share your knowledge with others.
         Join our growing creative community and level up your skills 🚀📸🎥
@@ -1068,8 +1167,8 @@ h2::after{
 </section>
 
 <!-- 🎥 CAMERA & GEAR RENTALS SECTION -->
-<section style="text-align:center; padding:100px 20px; background:#08080a; border-top: 1px solid #111; border-bottom: 1px solid #111; margin-top: 50px; margin-bottom: 50px;">
-    <h2 style="color:#ff4d00; font-size:32px; margin-bottom:15px; border:none;">📸 Rent Production Gear</h2>
+<section style="text-align:center; padding:100px 20px; background:#08080a; border-top: 1px solid rgba(255, 215, 0, 0.12); border-bottom: 1px solid rgba(255, 215, 0, 0.12); margin-top: 50px; margin-bottom: 50px;">
+    <h2 style="color:#ffd700; font-size:32px; margin-bottom:15px; border:none;">📸 Rent Production Gear</h2>
     <p style="color:#ccc; max-width:700px; margin:auto; line-height:1.8; font-size: 15px;">
         Need high-end cameras, lenses, drones, or lighting equipment for your next shoot? 
         Browse available production gear or list your own equipment as a verified seller.
@@ -1094,7 +1193,7 @@ h2::after{
 
 <section id="contact" class="contact">
 <h2>Contact Us</h2>
-<h3 style="text-align:center; font-weight: 500; font-size: 18px; margin-bottom: 10px; color:#ff4d00;">Send Us a Message</h3>
+<h3 style="text-align:center; font-weight: 500; font-size: 18px; margin-bottom: 10px; color:#ffd700;">Send Us a Message</h3>
 <form class="contact-form" onsubmit="sendMessage(event)">
 <input type="text" placeholder="Your Name" required autocomplete="name">
 <input type="email" placeholder="Your Email" required autocomplete="email">
@@ -1102,7 +1201,7 @@ h2::after{
 <button type="submit" class="btn">Send Message via WhatsApp</button>
 </form>
 
-<div style="margin: 30px auto; max-width: 400px; background: #111; padding: 20px; border-radius: 12px; border: 1px solid #1a1a1a;">
+<div style="margin: 30px auto; max-width: 400px; background: #111015; padding: 20px; border-radius: 12px; border: 1px solid rgba(255, 215, 0, 0.15);">
     <p><i class="fa-solid fa-envelope"></i> contactnextframedigital@gmail.com</p>
     <p><i class="fa-solid fa-phone"></i> +94705131882</p>
     <p><i class="fa-solid fa-location-dot"></i> Sri Lanka</p>
@@ -1110,20 +1209,20 @@ h2::after{
 
 <p style="font-weight: 600; margin-bottom: 15px;">Follow Our Production Feed</p>
 <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
-<button onclick="openWhatsApp()" class="btn" style="background:#25D366; box-shadow:none;"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</button>
-<button onclick="openInstagram()" class="btn" style="background:#E1306C; box-shadow:none;"><i class="fa-brands fa-instagram"></i> Instagram</button>
-<button onclick="openFacebook()" class="btn" style="background:#1877F2; box-shadow:none;"><i class="fa-brands fa-facebook"></i> Facebook</button>
+<button onclick="openWhatsApp()" class="btn" style="background:#25D366; border:none; box-shadow:none;"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</button>
+<button onclick="openInstagram()" class="btn" style="background:#E1306C; border:none; box-shadow:none;"><i class="fa-brands fa-instagram"></i> Instagram</button>
+<button onclick="openFacebook()" class="btn" style="background:#1877F2; border:none; box-shadow:none;"><i class="fa-brands fa-facebook"></i> Facebook</button>
 <button onclick="openTiktok()" class="btn" style="background:#000000; border: 1px solid #333; box-shadow:none;"><i class="fa-brands fa-tiktok"></i> Tiktok</button>
 </div>
 </section>
 
 <!-- Client Portal Floating Button Section -->
-<section style="text-align: center; padding: 40px 20px; background: #0a0a0a;">
-    <div style="max-width: 600px; margin: 0 auto; padding: 30px; border-radius: 20px; background: #111; border: 1px solid rgba(255, 77, 0, 0.2);">
+<section style="text-align: center; padding: 40px 20px; background: #08090d;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 30px; border-radius: 20px; background: #111015; border: 1px solid rgba(255, 215, 0, 0.25);">
         <h3 style="color: #fff; margin-bottom: 15px; font-weight: 500;">Access Your Project Dashboard</h3>
         <p style="color: #888; font-size: 0.9rem; margin-bottom: 25px;">Track your production status and download your final high-resolution assets securely.</p>
         
-        <a href="login.html" style="display: inline-block; padding: 15px 40px; background: #ff4d00; color: white; text-decoration: none; font-weight: 600; border-radius: 50px; transition: 0.4s; box-shadow: 0 0 15px rgba(255, 77, 0, 0.4);">
+        <a href="login.html" style="display: inline-block; padding: 15px 40px; background: linear-gradient(45deg, #d42426, #ff4d00); border: 1px solid rgba(255, 215, 0, 0.4); color: white; text-decoration: none; font-weight: 600; border-radius: 50px; transition: 0.4s; box-shadow: 0 0 15px rgba(212, 36, 38, 0.4);">
             GO TO CLIENT PORTAL →
         </a>
     </div>
@@ -1175,8 +1274,8 @@ h2::after{
     </div>
 
     <div class="footer-copyright">
-        &copy; 2026 Next Frame Digital. All Rights Reserved. <br>
-        <span style="color: #ff4d00; font-size: 12px; font-weight: 500; display: inline-block; margin-top: 6px;">NEXT - LEVEL DIGITAL CREATIVITY</span>
+        &copy; 2026 Next Frame Digital. All Rights Reserved. 🎄 Merry Christmas! <br>
+        <span style="color: #ffd700; font-size: 12px; font-weight: 500; display: inline-block; margin-top: 6px;">NEXT - LEVEL DIGITAL CREATIVITY</span>
     </div>
 </footer>
 
@@ -1188,7 +1287,7 @@ h2::after{
 <div class="ai-agent-container">
     <div class="ai-popup-msg" id="aiPopup">
         <div class="ai-popup-close" onclick="closeAiPopup(event)"><i class="fa-solid fa-xmark"></i></div>
-        <p onclick="window.location.href='bot.html'">Hi! Need help? Chat with <span>Next Frame AI</span>. Ask me anything! 🚀</p>
+        <p onclick="window.location.href='bot.html'">Merry Christmas! 🎄 Need help? Chat with <span>Next Frame AI</span>. Ask me anything! ✨</p>
     </div>
     <a href="bot.html" class="ai-floating-btn" title="Chat with Next Frame AI">
         <i class="fa-solid fa-cube"></i>
@@ -1196,6 +1295,60 @@ h2::after{
 </div>
 
 <script>
+// ❄️ GENTLE CHRISTMAS SNOWFALL ENGINE
+(function() {
+    const canvas = document.getElementById('snow-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+
+    const flakeCount = window.innerWidth < 768 ? 35 : 65;
+    const flakes = [];
+
+    for (let i = 0; i < flakeCount; i++) {
+        flakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.8 + 1,
+            d: Math.random() * flakeCount,
+            speed: Math.random() * 0.8 + 0.3,
+            opacity: Math.random() * 0.55 + 0.25
+        });
+    }
+
+    let angle = 0;
+    function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        angle += 0.008;
+
+        for (let i = 0; i < flakeCount; i++) {
+            const f = flakes[i];
+            ctx.beginPath();
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+            ctx.fill();
+
+            f.y += f.speed;
+            f.x += Math.sin(angle + f.d) * 0.6;
+
+            if (f.y > height) {
+                f.y = -5;
+                f.x = Math.random() * width;
+            }
+            if (f.x > width) f.x = 0;
+            if (f.x < 0) f.x = width;
+        }
+        requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+})();
+
 // SECURITY HELPER: HTML Sanitization function to prevent XSS attacks
 function sanitizeInput(str) {
     if(!str) return '';
