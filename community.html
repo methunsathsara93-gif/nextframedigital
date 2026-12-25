@@ -725,7 +725,6 @@ body.light-theme .reaction-picker-popup {
     transform: scale(1.38) translateY(-6px);
     background: rgba(255,255,255,0.1);
 }
-/* Clickable Reaction Summary pill to view who reacted */
 .reaction-summary-bar {
     display: inline-flex;
     align-items: center;
@@ -1670,6 +1669,8 @@ let activeCategory = 'all';
 let isAdminUser = false;
 let nameCheckTimers = {};
 let renderGeneration = 0;
+let isPendingSignupOTP = false; // Blocks auto-login until OTP is verified
+let isPasswordRecoveryMode = false; // Server-side SMTP recovery flow
 
 function safeB64Encode(str) { return btoa(unescape(encodeURIComponent(str))); }
 function safeB64Decode(str) { return decodeURIComponent(escape(atob(str))); }
@@ -2230,6 +2231,31 @@ supabase
     .subscribe();
 
 supabase.auth.onAuthStateChange(async (event, session) => {
+    // Server-side SMTP Password Recovery link opened
+    if (event === 'PASSWORD_RECOVERY' && session) {
+        isPasswordRecoveryMode = true;
+        currentUser = session.user;
+        document.getElementById("auth-logged-out").classList.remove("hidden");
+        document.getElementById("auth-logged-in").classList.add("hidden");
+        document.getElementById("main-auth-inputs").classList.add("hidden");
+        document.getElementById("auth-action-buttons").classList.add("hidden");
+        document.getElementById("verification-otp-box").classList.add("hidden");
+        document.getElementById("auth-title").innerText = "Set New Password";
+        document.getElementById("reset-password-actions").classList.remove("hidden");
+        return;
+    }
+
+    // STRICT OTP GATE: Never auto-login while user is completing Sign Up OTP verification
+    if (isPendingSignupOTP || sessionStorage.getItem("pending_signup_otp")) {
+        currentUser = null;
+        userDisplayName = "";
+        isAdminUser = false;
+        if (session) {
+            await supabase.auth.signOut();
+        }
+        return;
+    }
+
     if (event === 'USER_DELETED' || (currentUser && !session && event === 'AUTO SIGNED_OUT')) {
         const wasLoggedIn = !!currentUser;
         currentUser = null;
@@ -2252,6 +2278,9 @@ supabase.auth.onAuthStateChange(async (event, session) => {
         }
 
         supabase.auth.getUser().then(async ({ data, error }) => {
+            if (isPendingSignupOTP || sessionStorage.getItem("pending_signup_otp")) {
+                return;
+            }
             if (error || !data.user) {
                 supabase.auth.signOut();
                 currentUser = null;
@@ -2263,7 +2292,9 @@ supabase.auth.onAuthStateChange(async (event, session) => {
                 currentUser = session.user;
                 userDisplayName = currentUser.user_metadata?.display_name || "";
                 await checkAdminStatus(currentUser.email);
-                updateUI(true);
+                if (!isPasswordRecoveryMode) {
+                    updateUI(true);
+                }
             }
         });
     } else {
@@ -2341,6 +2372,7 @@ async function updateUI(isLoggedIn) {
     } else {
         navProfileBtn.classList.add("hidden");
         if (!document.getElementById("reset-password-actions").classList.contains("hidden")) return;
+        if (isPendingSignupOTP || sessionStorage.getItem("pending_signup_otp")) return;
         document.getElementById("auth-logged-out").classList.remove("hidden");
         document.getElementById("auth-logged-in").classList.add("hidden");
         document.getElementById("write-article-box").classList.add("hidden");
@@ -2448,14 +2480,28 @@ async function handleSignUp() {
         return;
     }
 
-    const { error } = await supabase.auth.signUp({ email, password });
-    if(error) return alert(error.message);
-
-    await supabase.auth.signOut(); 
+    // Activate OTP gate BEFORE calling supabase.auth.signUp to prevent auto-login
     const uniqueVerificationCode = Math.floor(100000 + Math.random() * 900000).toString();
+    isPendingSignupOTP = true;
     sessionStorage.setItem("pending_signup_email", email);
     sessionStorage.setItem("pending_signup_password", password);
     sessionStorage.setItem("pending_signup_otp", uniqueVerificationCode);
+
+    const { error } = await supabase.auth.signUp({ email, password });
+    if(error) {
+        isPendingSignupOTP = false;
+        sessionStorage.removeItem("pending_signup_email");
+        sessionStorage.removeItem("pending_signup_password");
+        sessionStorage.removeItem("pending_signup_otp");
+        return alert(error.message);
+    }
+
+    // Immediately force sign out so user cannot bypass OTP verification
+    await supabase.auth.signOut();
+    currentUser = null;
+    userDisplayName = "";
+    isAdminUser = false;
+
     document.getElementById("verification-token").value = ""; 
     document.getElementById("signup-display-name").value = "";
     const signupStatusEl = document.getElementById("signup-name-status");
@@ -2467,6 +2513,10 @@ async function handleSignUp() {
     emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_SIGNUP_TEMPLATE_ID, { to_email: email, token_code: uniqueVerificationCode })
     .then(() => {
         alert("A 6-digit security code has been sent to your email. Please verify!");
+        document.getElementById("auth-logged-out").classList.remove("hidden");
+        document.getElementById("auth-logged-in").classList.add("hidden");
+        document.getElementById("write-article-box").classList.add("hidden");
+        document.getElementById("article-auth-fallback").classList.remove("hidden");
         document.getElementById("main-auth-inputs").classList.add("hidden");
         document.getElementById("auth-action-buttons").classList.add("hidden");
         document.getElementById("otp-message-text").innerText = "📬 Enter the Sign Up Verification Code:";
@@ -2475,7 +2525,11 @@ async function handleSignUp() {
         document.getElementById("btn-verify-reset").classList.add("hidden");
         document.getElementById("verification-otp-box").classList.remove("hidden");
     })
-    .catch((err) => { alert("EmailJS Sign Up Delivery Error: " + JSON.stringify(err)); });
+    .catch((err) => {
+        isPendingSignupOTP = false;
+        sessionStorage.clear();
+        alert("EmailJS Sign Up Delivery Error: " + JSON.stringify(err));
+    });
 }
 
 async function handleVerifyOTP() {
@@ -2495,6 +2549,7 @@ async function handleVerifyOTP() {
     if (userEnteredCode === generatedOTP && realEmail) {
         const banned = await isEmailBanned(realEmail);
         if(banned) {
+            isPendingSignupOTP = false;
             sessionStorage.clear();
             showRemovalNoticeModal();
             return;
@@ -2509,8 +2564,14 @@ async function handleVerifyOTP() {
             return alert(err.message);
         }
 
+        // Release OTP gate ONLY right before verified sign-in
+        isPendingSignupOTP = false;
+        sessionStorage.removeItem("pending_signup_otp");
+
         const { data, error } = await supabase.auth.signInWithPassword({ email: realEmail, password: realPassword });
         if (error) { 
+            isPendingSignupOTP = true;
+            sessionStorage.setItem("pending_signup_otp", generatedOTP);
             return alert(error.message); 
         }
 
@@ -2519,10 +2580,14 @@ async function handleVerifyOTP() {
         try {
             const takenFinal = await isDisplayNameTaken(chosenName, signedInUser.id);
             if (takenFinal) {
+                isPendingSignupOTP = true;
+                sessionStorage.setItem("pending_signup_otp", generatedOTP);
                 await supabase.auth.signOut();
                 return alert("⚠️ This display name was just taken by another user. Please choose a different unique name!");
             }
         } catch (err) {
+            isPendingSignupOTP = true;
+            sessionStorage.setItem("pending_signup_otp", generatedOTP);
             await supabase.auth.signOut();
             return alert(err.message);
         }
@@ -2536,6 +2601,8 @@ async function handleVerifyOTP() {
             });
 
         if (profileError) {
+            isPendingSignupOTP = true;
+            sessionStorage.setItem("pending_signup_otp", generatedOTP);
             await supabase.auth.signOut();
             if (profileError.code === '23505') {
                 return alert("⚠️ This display name is already in use by another user. Please choose another!");
@@ -2560,13 +2627,14 @@ async function handleVerifyOTP() {
             signupStatusEl.className = "name-availability-msg";
         }
         sessionStorage.clear();
-        alert("Code confirmed & Profile created successfully! Welcome!");
+        showToast("Profile created! Welcome!");
         updateUI(true);
     } else { 
         alert("Incorrect verification code. Please check your email again."); 
     }
 }
 
+// 100% Server-Side SMTP Password Recovery Link
 async function showForgotPasswordPanel() {
     const email = document.getElementById("auth-email").value.trim();
     if (!email) return alert("Please type your Email address first in the input box!");
@@ -2577,59 +2645,45 @@ async function showForgotPasswordPanel() {
         return;
     }
 
-    const resetOTPCode = Math.floor(100000 + Math.random() * 900000).toString();
-    
-    sessionStorage.setItem("reset_password_email", email);
-    sessionStorage.setItem("reset_password_otp", resetOTPCode);
-    document.getElementById("verification-token").value = ""; 
-    alert("Sending verification code via EmailJS...");
-    
-    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_RESET_TEMPLATE_ID, { to_email: email, token_code: resetOTPCode })
-    .then(() => {
-        alert("A 6-digit password recovery code has been sent to your email!");
-        document.getElementById("main-auth-inputs").classList.add("hidden");
-        document.getElementById("auth-action-buttons").classList.add("hidden");
-        document.getElementById("otp-message-text").innerText = "🔒 Enter the Password Reset Code:";
-        document.getElementById("signup-display-name-block").classList.add("hidden");
-        document.getElementById("btn-verify-reset").classList.remove("hidden");
-        document.getElementById("btn-verify-signup").classList.add("hidden");
-        document.getElementById("verification-otp-box").classList.remove("hidden");
-    })
-    .catch((err) => { alert("EmailJS Reset Code Error: " + JSON.stringify(err)); });
-}
+    const redirectUrl = `${window.location.origin}${window.location.pathname}`;
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: redirectUrl
+    });
 
-async function handleVerifyResetOTP() {
-    const enteredCode = document.getElementById("verification-token").value.trim();
-    const correctCode = sessionStorage.getItem("reset_password_otp");
-    const email = sessionStorage.getItem("reset_password_email");
-
-    if (enteredCode === correctCode && email) {
-        alert("Code verified successfully!");
-        document.getElementById("verification-token").value = ""; 
-        document.getElementById("verification-otp-box").classList.add("hidden");
-        document.getElementById("auth-title").innerText = "Set New Password";
-        document.getElementById("reset-password-actions").classList.remove("hidden");
-    } else { alert("Invalid recovery code. Please check your email again."); }
+    if (error) {
+        alert("Could not send recovery email: " + error.message);
+    } else {
+        alert("A secure password reset link has been sent to your email via SMTP. Click the link in your inbox (or Spam folder) to set a new password.");
+    }
 }
 
 async function handlePasswordUpdate() {
     const newPassword = document.getElementById("new-password-input").value;
-    const email = sessionStorage.getItem("reset_password_email");
     if (!newPassword || newPassword.length < 6) return alert("Password must be at least 6 characters.");
 
-    alert("Saving your new password securely...");
-    const { data, error } = await supabase.rpc('admin_reset_password', { user_email: email, new_password: newPassword });
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
 
-    if (error) { alert("Error updating password: " + error.message); } 
-    else if (data === 'User not found') { alert("Error: No account found with this email address."); } 
-    else {
-        alert("✨ Password updated successfully! You can now log in with your new password.");
-        cancelResetMode();
+    if (error) {
+        alert("Error updating password: " + error.message);
+    } else {
+        isPasswordRecoveryMode = false;
+        showTikTokToast("Password Updated", "You can now continue with your new password.");
+        document.getElementById("new-password-input").value = "";
+        document.getElementById("reset-password-actions").classList.add("hidden");
+        document.getElementById("main-auth-inputs").classList.remove("hidden");
+        document.getElementById("auth-action-buttons").classList.remove("hidden");
+        document.getElementById("auth-title").innerText = "Community Portal";
+        if (currentUser) {
+            updateUI(true);
+        } else {
+            updateUI(false);
+        }
     }
 }
 
 function cancelResetMode() {
-    document.getElementById("auth-title").innerText = "Sign In / Sign Up";
+    isPasswordRecoveryMode = false;
+    document.getElementById("auth-title").innerText = "Community Portal";
     document.getElementById("main-auth-inputs").classList.remove("hidden");
     document.getElementById("auth-action-buttons").classList.remove("hidden");
     document.getElementById("reset-password-actions").classList.add("hidden");
@@ -2647,7 +2701,8 @@ function cancelResetMode() {
         signupStatusEl.className = "name-availability-msg";
     }
     sessionStorage.clear();
-    updateUI(false);
+    isPendingSignupOTP = false;
+    updateUI(!!currentUser);
 }
 
 async function handleLogout() { 
@@ -2655,6 +2710,8 @@ async function handleLogout() {
     currentUser = null;
     userDisplayName = "";
     isAdminUser = false;
+    isPendingSignupOTP = false;
+    isPasswordRecoveryMode = false;
     updateUI(false);
 }
 
@@ -2801,7 +2858,9 @@ async function loadPosts() {
 
     if (currentUser) {
         await checkAdminStatus(currentUser.email);
-        await updateUI(true);
+        if (!isPasswordRecoveryMode) {
+            await updateUI(true);
+        }
     }
 
     updateLeaderboard(rawPostsData);
@@ -3651,7 +3710,6 @@ window.handleLogin = handleLogin;
 window.handleSignUp = handleSignUp;
 window.handleVerifyOTP = handleVerifyOTP;
 window.showForgotPasswordPanel = showForgotPasswordPanel;
-window.handleVerifyResetOTP = handleVerifyResetOTP;
 window.handlePasswordUpdate = handlePasswordUpdate;
 window.cancelResetMode = cancelResetMode;
 window.handleLogout = handleLogout;
