@@ -167,7 +167,7 @@
             <form onsubmit="handleRegister(event)">
                 <div class="form-group">
                     <label>Full Name / Business Name</label>
-                    <input type="text" id="regName" required placeholder="e.g. Next Frame Digital">
+                    <input type="text" id="regName" required placeholder="e.g. Next Frame Studio">
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                     <div class="form-group">
@@ -196,11 +196,11 @@
                 </div>
                 <div class="form-group">
                     <label>Equipment Details</label>
-                    <textarea id="regGear" rows="2" required placeholder="e.g. Sony , canon..."></textarea>
+                    <textarea id="regGear" rows="2" required placeholder="e.g. Sony FX3, Ronin RS4 Pro..."></textarea>
                 </div>
                 <div class="form-group">
                     <label>Camera / Lens Serial Codes</label>
-                    <input type="text" id="regSerial" placeholder="e.g. SN-984210, SONY-772">
+                    <input type="text" id="regSerial" placeholder="e.g. SN-984210, SONY-FX3-772">
                     <button type="button" class="scanner-btn" onclick="startScanner('regSerial')">📷 Scan Barcode / Serial</button>
                 </div>
 
@@ -469,15 +469,22 @@
         let currentEditingPartnerGear = '';
         let currentEditingPartnerSerials = '';
 
+        function getSession() {
+            try {
+                return JSON.parse(localStorage.getItem('nfd_session') || 'null');
+            } catch (e) {
+                return null;
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
-            const savedSession = localStorage.getItem('nfd_session');
-            if (savedSession) {
-                const session = JSON.parse(savedSession);
+            const session = getSession();
+            if (session && session.id && session.email) {
                 if (session.role === 'admin') {
                     showScreen('admin');
                     loadAdminSellers();
                 } else if (session.role === 'seller') {
-                    checkUserStatusAndRoute(session.email);
+                    checkUserStatusAndRoute(session.email, session.id);
                 }
             } else {
                 showScreen('auth');
@@ -632,31 +639,37 @@
                 income: 0
             }];
 
-            const { error } = await supabaseClient
-                .from('profiles')
-                .insert([{ 
-                    email, password, full_name: name, phone, 
-                    camera_details: gear, serial_codes: serial_codes,
-                    role: 'seller', status: 'pending',
-                    agreement_accepted: true,
-                    income: 0, customer_payment: 0, nfd_fee: 0,
-                    commission_pct: 9.09, rental_notes: JSON.stringify(initialRentalRecord),
-                    rental_start_date: null, due_date: null,
-                    return_completed: false
-                }]);
+            const { data, error } = await supabaseClient.rpc('register_seller', {
+                p_email: email,
+                p_password: password,
+                p_full_name: name,
+                p_phone: phone,
+                p_camera_details: gear,
+                p_serial_codes: serial_codes,
+                p_rental_notes: JSON.stringify(initialRentalRecord)
+            });
 
-            if (error) {
+            if (error || (data && data.error)) {
                 errBox.classList.remove('hidden');
-                errBox.innerText = error.code === '23505' ? 'This email is already registered!' : error.message;
+                errBox.innerText = (data && data.error) ? data.error : error.message;
                 return;
             }
 
             succBox.classList.remove('hidden');
             succBox.innerText = 'Application & Agreement submitted successfully! Directing to waiting portal...';
             
+            const { data: loginData } = await supabaseClient.rpc('login_seller', {
+                p_email: email,
+                p_password: password
+            });
+
             setTimeout(() => {
-                localStorage.setItem('nfd_session', JSON.stringify({ role: 'seller', email: email }));
-                checkUserStatusAndRoute(email);
+                if (loginData && !loginData.error) {
+                    localStorage.setItem('nfd_session', JSON.stringify({ role: 'seller', email: loginData.email, id: loginData.id }));
+                    checkUserStatusAndRoute(loginData.email, loginData.id);
+                } else {
+                    switchView('login');
+                }
             }, 1200);
         }
 
@@ -668,36 +681,33 @@
             const errBox = document.getElementById('login-error');
             errBox.classList.add('hidden');
 
-            // Secure Database Verification
-            const { data, error } = await supabaseClient
-                .from('profiles')
-                .select('*')
-                .eq('email', email)
-                .eq('password', password)
-                .maybeSingle();
+            // Secure RPC Database Verification (hides password & emails from direct API)
+            const { data, error } = await supabaseClient.rpc('login_seller', {
+                p_email: email,
+                p_password: password
+            });
 
-            if (error || !data) {
+            if (error || !data || data.error) {
                 errBox.classList.remove('hidden');
-                errBox.innerText = 'Invalid email or password!';
+                errBox.innerText = (data && data.error) ? data.error : 'Invalid email or password!';
                 return;
             }
 
             if (data.role === 'admin') {
-                localStorage.setItem('nfd_session', JSON.stringify({ role: 'admin', email: data.email }));
+                localStorage.setItem('nfd_session', JSON.stringify({ role: 'admin', email: data.email, id: data.id }));
                 showScreen('admin');
                 loadAdminSellers();
             } else {
-                localStorage.setItem('nfd_session', JSON.stringify({ role: 'seller', email: data.email }));
-                checkUserStatusAndRoute(data.email);
+                localStorage.setItem('nfd_session', JSON.stringify({ role: 'seller', email: data.email, id: data.id }));
+                checkUserStatusAndRoute(data.email, data.id);
             }
         }
 
-        async function checkUserStatusAndRoute(email) {
-            const { data, error } = await supabaseClient
-                .from('profiles')
-                .select('*')
-                .eq('email', email)
-                .maybeSingle();
+        async function checkUserStatusAndRoute(email, userId) {
+            const { data, error } = await supabaseClient.rpc('get_seller_profile', {
+                p_email: email,
+                p_user_id: userId
+            });
 
             if (error || !data) {
                 handleLogout();
@@ -830,15 +840,18 @@
         }
 
         async function loadAdminSellers() {
-            const { data } = await supabaseClient
-                .from('profiles')
-                .select('*')
-                .order('created_at', { ascending: false });
+            const session = getSession();
+            if (!session || session.role !== 'admin') return;
+
+            const { data } = await supabaseClient.rpc('admin_get_all_sellers', {
+                p_admin_email: session.email,
+                p_admin_id: session.id
+            });
 
             const tbody = document.getElementById('admin-sellers-list');
             tbody.innerHTML = '';
             
-            if (data) {
+            if (data && Array.isArray(data)) {
                 data.forEach(item => {
                     if(item.role !== 'admin') {
                         const statusVal = item.status ? item.status.toLowerCase() : 'pending';
@@ -884,16 +897,27 @@
         }
 
         async function updateStatus(id, newStatus) {
-            await supabaseClient.from('profiles').update({ status: newStatus }).eq('id', id);
+            const session = getSession();
+            if (!session || session.role !== 'admin') return;
+
+            await supabaseClient.rpc('admin_update_seller_status', {
+                p_admin_email: session.email,
+                p_admin_id: session.id,
+                p_target_id: id,
+                p_new_status: newStatus
+            });
             loadAdminSellers();
         }
 
         async function openEditModalForPartner(partnerId) {
-            const { data, error } = await supabaseClient
-                .from('profiles')
-                .select('*')
-                .eq('id', partnerId)
-                .maybeSingle();
+            const session = getSession();
+            if (!session || session.role !== 'admin') return;
+
+            const { data, error } = await supabaseClient.rpc('admin_get_seller_by_id', {
+                p_admin_email: session.email,
+                p_admin_id: session.id,
+                p_target_id: partnerId
+            });
 
             if (error || !data) {
                 alert('Could not load partner record.');
@@ -1026,7 +1050,8 @@
         }
 
         async function saveAllPartnerRentals() {
-            if (!currentEditingPartnerId) return;
+            const session = getSession();
+            if (!session || session.role !== 'admin' || !currentEditingPartnerId) return;
 
             let totalIncome = 0;
             let totalCustomerPayment = 0;
@@ -1046,18 +1071,18 @@
 
             const rental_notes_json = JSON.stringify(currentEditingRentalsArray);
 
-            const { error } = await supabaseClient
-                .from('profiles')
-                .update({ 
-                    rental_notes: rental_notes_json,
-                    income: totalIncome,
-                    customer_payment: totalCustomerPayment,
-                    nfd_fee: totalNfdFee,
-                    rental_start_date: latestStartDate,
-                    due_date: latestDueDate,
-                    return_completed: latestReturnCompleted
-                })
-                .eq('id', currentEditingPartnerId);
+            const { error } = await supabaseClient.rpc('admin_save_partner_rentals', {
+                p_admin_email: session.email,
+                p_admin_id: session.id,
+                p_target_id: currentEditingPartnerId,
+                p_rental_notes: rental_notes_json,
+                p_income: totalIncome,
+                p_customer_payment: totalCustomerPayment,
+                p_nfd_fee: totalNfdFee,
+                p_start_date: latestStartDate,
+                p_due_date: latestDueDate,
+                p_return_completed: latestReturnCompleted
+            });
 
             if (!error) {
                 closeEditModal();

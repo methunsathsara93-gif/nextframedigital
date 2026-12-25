@@ -17,24 +17,29 @@
 
 <style>
 :root {
-    --bg-base: #050505;
-    --bg-card: rgba(18, 18, 20, 0.75);
+    --bg-base: #09090b;
+    --bg-card: #121215;
+    --bg-card-hover: #17171b;
     --border-color: rgba(255, 255, 255, 0.08);
     --border-glow: rgba(255, 77, 0, 0.4);
     --accent: #ff4d00;
     --accent-gradient: linear-gradient(135deg, #ff4d00 0%, #ff8800 100%);
-    --text-main: #ffffff;
+    --text-main: #f4f4f5;
+    --text-body: #d4d4d8;
     --text-muted: #94a3b8;
     --input-bg: rgba(0,0,0,0.4);
+    --verified-blue: #1877f2;
 }
 
 body.light-theme {
-    --bg-base: #f4f6f9;
-    --bg-card: rgba(255, 255, 255, 0.9);
-    --border-color: rgba(0, 0, 0, 0.1);
+    --bg-base: #f2f4f7;
+    --bg-card: #ffffff;
+    --bg-card-hover: #fafafa;
+    --border-color: rgba(0, 0, 0, 0.09);
     --text-main: #111827;
+    --text-body: #334155;
     --text-muted: #64748b;
-    --input-bg: rgba(230,235,240,0.8);
+    --input-bg: rgba(230,235,240,0.7);
 }
 
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif;}
@@ -48,49 +53,54 @@ body::before {
     transform: translateX(-50%);
     width: 600px;
     height: 400px;
-    background: radial-gradient(circle, rgba(255,77,0,0.12) 0%, rgba(0,0,0,0) 70%);
+    background: radial-gradient(circle, rgba(255,77,0,0.09) 0%, rgba(0,0,0,0) 70%);
     z-index: -1;
     pointer-events: none;
 }
 
 nav{
     display:flex;justify-content:space-between;align-items:center;
-    padding:18px 50px;background:rgba(5,5,5,0.85);
+    padding:14px 50px;background:rgba(9,9,11,0.92);
     position: sticky; top: 0; z-index: 1000;
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border-color);
+    gap: 10px;
 }
-body.light-theme nav { background: rgba(255,255,255,0.85); }
-nav h1{font-size: 20px; font-weight: 700; letter-spacing: 0.5px; color:var(--text-main);}
+body.light-theme nav { background: rgba(255,255,255,0.92); }
+nav h1{font-size: 19px; font-weight: 700; letter-spacing: 0.3px; color:var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
 nav h1 span{background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
-.nav-tagline { font-size: 12px; color: var(--text-muted); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+.nav-tagline { font-size: 11px; color: var(--text-muted); font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; }
 
-.nav-right-actions { display: flex; align-items: center; gap: 15px; }
+.nav-right-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .nav-avatar-btn {
-    width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--accent);
-    cursor: pointer; object-fit: cover; background: #1a1a1a; display: flex;
-    align-items: center; justify-content: center; color: #fff; font-size: 18px;
-    transition: 0.3s;
+    width: 40px; height: 40px; min-width: 40px; min-height: 40px;
+    border-radius: 50%; border: 2px solid var(--accent);
+    cursor: pointer; background: #1a1a1a; display: flex;
+    align-items: center; justify-content: center; color: #fff; font-size: 17px;
+    transition: 0.25s; overflow: hidden; flex-shrink: 0; aspect-ratio: 1 / 1;
 }
-.nav-avatar-btn:hover { transform: scale(1.08); box-shadow: 0 0 15px rgba(255, 77, 0, 0.5); }
+.nav-avatar-btn img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
+}
+.nav-avatar-btn:hover { transform: scale(1.06); box-shadow: 0 0 12px rgba(255, 77, 0, 0.4); }
 
 .nav-icon-btn {
     background: rgba(255,255,255,0.05); border: 1px solid var(--border-color);
-    color: var(--text-main); width: 42px; height: 42px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center; cursor: pointer;
-    font-size: 16px; position: relative; transition: 0.3s;
+    color: var(--text-main); width: 40px; height: 40px; min-width: 40px; min-height: 40px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    font-size: 15px; position: relative; transition: 0.25s; flex-shrink: 0; padding: 0;
 }
 .nav-icon-btn:hover { background: var(--accent); color: #fff; }
 .notif-badge {
-    position: absolute; top: 2px; right: 2px; width: 10px; height: 10px;
+    position: absolute; top: 2px; right: 2px; width: 9px; height: 9px;
     background: #ff0055; border-radius: 50%; border: 2px solid var(--bg-base); display: none;
 }
 .notif-badge.active { display: block; }
 
 .notif-dropdown {
-    position: absolute; top: 70px; right: 50px; width: 320px;
+    position: absolute; top: 60px; right: 0; width: 320px;
     background: var(--bg-card); border: 1px solid var(--border-color);
-    border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    border-radius: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
     padding: 15px; z-index: 1001; backdrop-filter: blur(16px); display: none;
 }
 .notif-dropdown.active { display: block; }
@@ -98,48 +108,198 @@ nav h1 span{background: var(--accent-gradient); -webkit-background-clip: text; -
 .notif-item { font-size: 12px; padding: 8px 0; border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
 .notif-item:last-child { border-bottom: none; }
 
-.container{max-width:1200px;margin:40px auto;padding:0 20px;}
-.main-layout { display: flex; flex-direction: column; gap: 25px; }
+/* Reddit-style comfortable reading container */
+.container{max-width:860px;margin:28px auto;padding:0 16px;}
+.main-layout { display: flex; flex-direction: column; gap: 18px; }
+
+/* Polished Logged-in Account Card */
+.user-info {
+    background: linear-gradient(135deg, rgba(255,77,0,0.06) 0%, rgba(255,255,255,0.02) 100%);
+    padding: 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+}
+.user-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.user-profile-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+.user-summary-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.user-summary-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.user-summary-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.user-summary-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.user-summary-email {
+    font-size: 12px;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.user-header-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+.user-action-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+.user-action-btn.secondary {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+body.light-theme .user-action-btn.secondary {
+    background: rgba(0,0,0,0.05);
+}
+
+.name-setup-box {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-top: 14px;
+}
+.name-confirmed-row {
+    font-size: 12.5px;
+    color: #00ff88;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
 
 @media (max-width: 900px) {
-    nav { padding: 15px 20px; }
+    nav { padding: 12px 16px; }
+    nav h1 { font-size: 17px; }
     .nav-tagline { display: none; }
-    .notif-dropdown { right: 20px; width: 280px; }
+    .notif-dropdown { right: 0; width: 280px; }
 }
 
 @media (max-width: 600px) {
+    nav h1 { font-size: 15px; }
+    .nav-right-actions { gap: 8px; }
+    .nav-avatar-btn, .nav-icon-btn {
+        width: 36px; height: 36px; min-width: 36px; min-height: 36px; font-size: 14px;
+    }
+    .container { padding: 0 10px; margin-top: 14px; }
+    .auth-box, .post-box, .sidebar-widget { padding: 16px; border-radius: 14px; }
+    .post-card { padding: 16px !important; border-radius: 12px !important; }
+    .post-card h2 { font-size: 17.5px !important; margin: 8px 0 10px 0 !important; }
+    .post-body { font-size: 14.5px !important; line-height: 1.68 !important; }
+    .actions-footer { gap: 6px; }
+    .like-trigger, .bookmark-trigger, .comment-count-pill, .btn-control, .react-main-btn {
+        padding: 6px 10px; font-size: 12px;
+    }
+    .creator-control { margin-left: 0; width: 100%; margin-top: 4px; }
     .user-header-row {
         flex-direction: column;
-        align-items: flex-start !important;
-        gap: 12px;
+        align-items: stretch;
     }
-    .user-header-row > div {
+    .user-header-actions {
         width: 100%;
-        justify-content: flex-start;
     }
+    .user-header-actions .user-action-btn {
+        flex: 1;
+        justify-content: center;
+    }
+    .dash-profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+    }
+    .dash-profile-header > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .dash-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+    .stat-card { padding: 12px 6px; }
+    .stat-card h4 { font-size: 18px; }
+    .comments-segment { padding: 12px; }
+    .comment-form-block { gap: 6px; }
+    .comment-form-block button { padding: 0 14px; }
+    .reaction-picker-popup { left: 0; bottom: 44px; padding: 6px 8px; gap: 4px; }
+    .reaction-emoji-opt { font-size: 20px; width: 34px; height: 34px; }
 }
 
-.auth-box, .post-box, .post-card, .sidebar-widget {
+.auth-box, .post-box, .sidebar-widget {
     background: var(--bg-card);
-    padding: 30px;
-    border-radius: 20px;
-    margin-bottom: 25px;
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 18px;
     border: 1px solid var(--border-color);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
     position: relative;
     overflow: hidden;
 }
-.auth-box::before, .post-box::before, .post-card::before, .sidebar-widget::before {
+.auth-box::before, .post-box::before, .sidebar-widget::before {
     content: '';
     position: absolute; top: 0; left: 0; width: 100%; height: 2px;
     background: var(--accent-gradient);
     opacity: 0.6;
 }
 .auth-box h3, .post-box h3, .sidebar-widget h3 {
-    font-size: 18px;
-    margin-bottom: 18px;
-    letter-spacing: 0.5px;
+    font-size: 16px;
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
     color: var(--text-main);
     display: flex;
     align-items: center;
@@ -147,7 +307,7 @@ nav h1 span{background: var(--accent-gradient); -webkit-background-clip: text; -
 }
 .auth-box h3::before, .post-box h3::before, .sidebar-widget h3::before {
     content: '';
-    width: 4px; height: 18px;
+    width: 4px; height: 16px;
     background: var(--accent);
     border-radius: 4px;
 }
@@ -176,48 +336,44 @@ nav h1 span{background: var(--accent-gradient); -webkit-background-clip: text; -
 
 input, textarea, select{
     width:100%;
-    padding:14px 18px;
-    margin:8px 0;
+    padding:12px 16px;
+    margin:6px 0;
     border:1px solid var(--border-color);
-    border-radius:12px;
+    border-radius:10px;
     background: var(--input-bg);
     color: var(--text-main);
     outline: none;
     font-size: 14px;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 input:focus, textarea:focus, select:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 4px rgba(255, 77, 0, 0.1);
+    box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.12);
 }
-textarea { height: 120px; resize: none; }
+textarea { height: 120px; resize: vertical; }
 select option { background: #111; color: #fff; }
 
 button{
     background: var(--accent-gradient);
     border:none;
-    padding:14px 24px;
+    padding:12px 20px;
     color:white;
-    border-radius:12px;
+    border-radius:10px;
     cursor:pointer;
     font-weight: 700;
-    font-size: 14px;
-    transition:all 0.3s ease;
-    box-shadow: 0 10px 25px rgba(255, 77, 0, 0.3);
+    font-size: 13px;
+    transition:all 0.2s ease;
+    box-shadow: 0 6px 16px rgba(255, 77, 0, 0.22);
 }
 button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 15px 30px rgba(255, 77, 0, 0.5);
-    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(255, 77, 0, 0.35);
+    filter: brightness(1.08);
 }
 
-.auth-msg { color: var(--text-muted); text-align: center; padding: 20px; font-size: 14px; background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border-color); }
+.auth-msg { color: var(--text-muted); text-align: center; padding: 18px; font-size: 14px; background: var(--bg-card); border-radius: 14px; border: 1px solid var(--border-color); }
 .hidden { display: none !important; }
 .search-hide { display: none !important; }
-
-.user-info { background: rgba(0, 0, 0, 0.2); padding: 20px; border-radius: 14px; border: 1px solid var(--border-color); }
-.user-header-row { display: flex; justify-content: space-between; align-items: center; }
-.name-setup-box { background: rgba(0, 0, 0, 0.3); padding: 18px; border-radius: 12px; border: 1px solid var(--border-color); margin-top: 15px; }
 
 .name-availability-msg {
     font-size: 12px;
@@ -232,76 +388,203 @@ button:hover {
 
 .feed-filter-bar {
     display: flex;
-    gap: 10px;
-    margin-bottom: 25px;
+    gap: 8px;
+    margin-bottom: 18px;
     overflow-x: auto;
-    padding-bottom: 5px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
 }
+.feed-filter-bar::-webkit-scrollbar { display: none; }
 .filter-pill {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     color: var(--text-muted);
-    padding: 10px 20px;
+    padding: 8px 16px;
     border-radius: 50px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    transition: 0.3s;
-    backdrop-filter: blur(10px);
+    transition: 0.2s;
 }
 .filter-pill:hover, .filter-pill.active {
     background: var(--accent);
     color: #fff;
     border-color: var(--accent);
-    box-shadow: 0 6px 20px rgba(255, 77, 0, 0.3);
+    box-shadow: 0 4px 14px rgba(255, 77, 0, 0.25);
 }
 
-.post-card { transition: all 0.4s ease; }
+/* Reddit-style clean readable post card */
+.post-card {
+    background: var(--bg-card);
+    padding: 22px 26px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    transition: border-color 0.2s ease, background 0.2s ease;
+    position: relative;
+}
+.post-card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: var(--bg-card-hover);
+}
 .post-card.filter-hide { display: none !important; }
-.post-card.pinned-post { border: 1px solid var(--accent); background: linear-gradient(135deg, rgba(255,77,0,0.06) 0%, var(--bg-card) 100%); }
-.post-card.highlight-target { border: 2px solid #00ff88 !important; box-shadow: 0 0 30px rgba(0, 255, 136, 0.4); }
-.post-card h2 { font-size: 22px; color: var(--text-main); margin-bottom: 10px; font-weight: 700; }
-.meta-row { display: flex; gap: 15px; font-size: 13px; color: var(--text-muted); margin-bottom: 18px; flex-wrap: wrap; align-items: center; }
-.meta-row strong { color: var(--text-main); }
+.post-card.pinned-post { border: 1px solid rgba(255, 77, 0, 0.55); background: linear-gradient(135deg, rgba(255,77,0,0.05) 0%, var(--bg-card) 100%); }
+.post-card.highlight-target { border: 2px solid #00ff88 !important; box-shadow: 0 0 24px rgba(0, 255, 136, 0.3); }
 
-.author-meta-box { display: flex; align-items: center; gap: 10px; cursor: pointer; transition: transform 0.2s; }
-.author-meta-box:hover { transform: scale(1.03); }
-.author-avatar-img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); background: #111; }
+.post-card h2 {
+    font-size: 21px;
+    line-height: 1.38;
+    color: var(--text-main);
+    margin: 10px 0 12px 0;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+.meta-row {
+    display: flex;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.meta-row strong { color: var(--text-main); font-weight: 600; }
+
+.author-meta-box { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+.author-meta-box:hover strong { text-decoration: underline; }
+
+.author-avatar-img {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--border-color);
+    background: #111;
+    display: block;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+}
+
+/* ✅ WhatsApp / Meta style scalloped Blue Tick SVG */
+.wa-verified-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-left: 4px;
+    vertical-align: -3px;
+    flex-shrink: 0;
+}
+.wa-verified-icon.sm {
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+}
+
+.reading-time-chip, .post-date-chip {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.gear-tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #cbd5e1;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border-color);
+    padding: 3px 10px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+body.light-theme .gear-tag-chip {
+    color: #334155;
+    background: rgba(0,0,0,0.05);
+}
 
 .badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: rgba(0, 218, 255, 0.1); border: 1px solid rgba(0, 218, 255, 0.3);
-    color: #00daff; font-size: 11px; font-weight: 600; padding: 3px 10px;
-    border-radius: 20px; letter-spacing: 0.3px;
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(24, 119, 242, 0.14); border: 1px solid rgba(24, 119, 242, 0.38);
+    color: #60a5fa; font-size: 10.5px; font-weight: 600; padding: 2px 9px;
+    border-radius: 20px; letter-spacing: 0.2px;
 }
 
 .badge-team {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: rgba(255, 77, 0, 0.15); border: 1px solid rgba(255, 77, 0, 0.4);
-    color: #ff8800; font-size: 11px; font-weight: 700; padding: 3px 10px;
-    border-radius: 20px; box-shadow: 0 0 12px rgba(255, 77, 0, 0.2);
-    animation: badge-glow 2s infinite alternate;
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(255, 77, 0, 0.14); border: 1px solid rgba(255, 77, 0, 0.38);
+    color: #ff944d; font-size: 10.5px; font-weight: 700; padding: 2px 9px;
+    border-radius: 20px;
 }
 
 .badge-contributor {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: rgba(0, 255, 136, 0.15); border: 1px solid rgba(0, 255, 136, 0.4);
-    color: #00ff88; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(0, 255, 136, 0.12); border: 1px solid rgba(0, 255, 136, 0.35);
+    color: #00ff88; font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 20px;
 }
 
 .badge-pinned {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: rgba(255, 136, 0, 0.2); border: 1px solid rgba(255, 136, 0, 0.5);
-    color: #ffaa00; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(255, 136, 0, 0.18); border: 1px solid rgba(255, 136, 0, 0.45);
+    color: #ffaa00; font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 20px;
 }
 
-@keyframes badge-glow {
-    0% { box-shadow: 0 0 6px rgba(255, 77, 0, 0.2); }
-    100% { box-shadow: 0 0 16px rgba(255, 77, 0, 0.6); }
+/* Long-form reading friendly typography + Read more */
+.post-body-wrap {
+    position: relative;
+    margin-bottom: 16px;
 }
-
-.post-body { color: var(--text-main); opacity: 0.9; font-size: 15px; line-height: 1.7; margin-bottom: 22px; white-space: pre-wrap; }
+.post-body {
+    color: var(--text-body);
+    font-size: 15.5px;
+    line-height: 1.78;
+    letter-spacing: 0.1px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.post-body.collapsed {
+    max-height: 145px;
+    overflow: hidden;
+}
+.post-body-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 62px;
+    background: linear-gradient(to bottom, transparent, var(--bg-card));
+    pointer-events: none;
+}
+.post-card:hover .post-body-fade {
+    background: linear-gradient(to bottom, transparent, var(--bg-card-hover));
+}
+.read-more-btn {
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 0;
+    margin-top: 4px;
+    cursor: pointer;
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.read-more-btn:hover {
+    text-decoration: underline;
+    transform: none;
+    box-shadow: none;
+}
 
 .video-embed-container {
     position: relative; 
@@ -310,7 +593,7 @@ button:hover {
     overflow: hidden;
     width: 100%; 
     border-radius: 12px; 
-    margin-bottom: 18px; 
+    margin-bottom: 16px; 
     border: 1px solid var(--border-color);
     background: #000;
 }
@@ -320,14 +603,14 @@ button:hover {
 
 .media-container {
     position: relative; width: 100%; background: #000; border-radius: 12px;
-    margin-bottom: 18px; border: 1px solid var(--border-color); overflow: hidden;
+    margin-bottom: 16px; border: 1px solid var(--border-color); overflow: hidden;
     display: flex; justify-content: center; align-items: center;
 }
-.media-container img { width: 100%; max-height: 550px; object-fit: contain; display: block; }
+.media-container img { width: 100%; max-height: 520px; object-fit: contain; display: block; }
 
 .carousel-container {
     position: relative; width: 100%; background: #000; border-radius: 12px;
-    margin-bottom: 18px; border: 1px solid var(--border-color); overflow: hidden;
+    margin-bottom: 16px; border: 1px solid var(--border-color); overflow: hidden;
 }
 .carousel-track-wrapper {
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -336,123 +619,503 @@ button:hover {
 .carousel-track-wrapper::-webkit-scrollbar { display: none; }
 .carousel-slide {
     min-width: 100%; scroll-snap-align: start; display: flex;
-    justify-content: center; align-items: center; max-height: 550px; background: #000;
+    justify-content: center; align-items: center; max-height: 520px; background: #000;
 }
-.carousel-slide img { width: 100%; max-height: 550px; object-fit: contain; display: block; }
+.carousel-slide img { width: 100%; max-height: 520px; object-fit: contain; display: block; }
 .carousel-btn {
     position: absolute; top: 50%; transform: translateY(-50%);
     background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff; width: 36px; height: 36px; border-radius: 50%; display: flex;
-    align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: 0.2s;
+    color: #fff; width: 34px; height: 34px; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: 0.2s; padding: 0;
 }
 .carousel-btn:hover { background: var(--accent); border-color: var(--accent); }
 .carousel-prev { left: 10px; }
 .carousel-next { right: 10px; }
 .carousel-dots {
-    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
     display: flex; gap: 6px; z-index: 10;
 }
 .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); cursor: pointer; transition: 0.2s; }
 .carousel-dot.active { background: var(--accent); width: 20px; border-radius: 4px; }
 
 .photo-watermark {
-    position: absolute; bottom: 14px; right: 14px; background: rgba(0, 0, 0, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 6px 14px;
-    font-size: 12px; font-weight: 700; border-radius: 8px; backdrop-filter: blur(6px);
-    letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5); pointer-events: none;
+    position: absolute; bottom: 12px; right: 12px; background: rgba(0, 0, 0, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; padding: 5px 12px;
+    font-size: 11px; font-weight: 700; border-radius: 8px; backdrop-filter: blur(6px);
+    letter-spacing: 0.4px; display: flex; align-items: center; gap: 5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45); pointer-events: none;
 }
 .photo-watermark span { color: var(--accent); }
 
-.actions-footer { display: flex; gap: 15px; align-items: center; border-top: 1px solid var(--border-color); padding-top: 18px; flex-wrap: wrap; }
-.like-trigger, .bookmark-trigger { color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; transition: 0.2s; }
-.like-trigger:hover, .bookmark-trigger:hover { color: var(--accent); transform: scale(1.05); }
+/* ✅ Facebook-Style Animated Reaction Picker */
+.reaction-picker-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.react-main-btn {
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+    user-select: none;
+}
+body.light-theme .react-main-btn { background: rgba(0,0,0,0.04); }
+.react-main-btn:hover {
+    color: var(--accent);
+    border-color: rgba(255,77,0,0.35);
+    background: rgba(255,77,0,0.08);
+}
+.react-main-btn.reacted {
+    border-color: var(--accent);
+    background: rgba(255,77,0,0.14);
+    color: var(--text-main);
+}
+.reaction-picker-popup {
+    position: absolute;
+    bottom: 42px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    background: #1c1c22;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px) scale(0.85);
+    transform-origin: left bottom;
+    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.2s;
+}
+body.light-theme .reaction-picker-popup {
+    background: #ffffff;
+    border-color: rgba(0,0,0,0.12);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+}
+.reaction-picker-wrap:hover .reaction-picker-popup,
+.reaction-picker-wrap.open .reaction-picker-popup {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+.reaction-emoji-opt {
+    font-size: 22px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
+}
+.reaction-emoji-opt:hover {
+    transform: scale(1.38) translateY(-6px);
+    background: rgba(255,255,255,0.1);
+}
+/* Clickable Reaction Summary pill to view who reacted */
+.reaction-summary-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 50px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-color);
+    transition: 0.2s;
+}
+.reaction-summary-bar:hover {
+    border-color: var(--accent);
+    color: var(--text-main);
+    background: rgba(255,77,0,0.08);
+}
+@keyframes popBounce {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
+.pop-anim { animation: popBounce 0.35s ease; }
+
+/* ✅ Reaction Breakdown Modal Tabs & List */
+.reactor-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+    scrollbar-width: none;
+}
+.reactor-tabs::-webkit-scrollbar { display: none; }
+.reactor-tab-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.reactor-tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+.reactor-tab-btn:hover { transform: none; box-shadow: none; }
+.reactor-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 6px;
+    border-bottom: 1px solid var(--border-color);
+}
+.reactor-list-item:last-child { border-bottom: none; }
+.reactor-user-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+.reactor-user-left img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--border-color);
+}
+.reactor-user-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+}
+.reactor-emoji-badge {
+    font-size: 19px;
+}
+
+/* ✅ TikTok-style Report Modal Reasons & Success Toast */
+.report-reason-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 14px 0;
+}
+.report-reason-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+body.light-theme .report-reason-opt {
+    background: rgba(0,0,0,0.03);
+}
+.report-reason-opt:hover {
+    border-color: rgba(255,77,0,0.45);
+    background: rgba(255,77,0,0.06);
+}
+.report-reason-opt.selected {
+    border-color: var(--accent);
+    background: rgba(255,77,0,0.14);
+}
+.report-radio-circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.report-reason-opt.selected .report-radio-circle {
+    border-color: var(--accent);
+    background: var(--accent);
+}
+.report-reason-opt.selected .report-radio-circle::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.tiktok-toast-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+}
+.tiktok-toast-overlay.show {
+    opacity: 1;
+}
+.tiktok-toast-card {
+    background: rgba(20, 20, 24, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    padding: 24px 32px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(16px);
+    transform: scale(0.85);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 280px;
+}
+.tiktok-toast-overlay.show .tiktok-toast-card {
+    transform: scale(1);
+}
+.tiktok-toast-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(0, 255, 136, 0.15);
+    border: 2px solid #00ff88;
+    color: #00ff88;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 12px auto;
+}
+.tiktok-toast-card h4 {
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 4px;
+}
+.tiktok-toast-card p {
+    font-size: 12.5px;
+    color: #94a3b8;
+    line-height: 1.4;
+}
+
+/* Reddit-style compact action bar */
+.actions-footer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+    flex-wrap: wrap;
+}
+.like-trigger, .bookmark-trigger, .comment-count-pill {
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-color);
+    transition: 0.2s;
+}
+body.light-theme .like-trigger,
+body.light-theme .bookmark-trigger,
+body.light-theme .comment-count-pill {
+    background: rgba(0,0,0,0.04);
+}
+.like-trigger:hover, .bookmark-trigger:hover, .comment-count-pill:hover {
+    color: var(--accent);
+    border-color: rgba(255,77,0,0.35);
+    background: rgba(255,77,0,0.08);
+}
 .like-trigger i { color: var(--accent); }
 .bookmark-trigger.saved i { color: var(--accent); }
 
-.creator-control { display: flex; gap: 10px; margin-left: auto; flex-wrap: wrap; }
-.btn-control { background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); color: var(--text-muted); padding: 6px 14px; font-size: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.creator-control { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+.btn-control { background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); color: var(--text-muted); padding: 6px 12px; font-size: 12px; border-radius: 50px; font-weight: 600; cursor: pointer; box-shadow: none; }
+.btn-control:hover { transform: none; box-shadow: none; }
 .btn-control-edit:hover { background: rgba(255,77,0,0.15); border-color: var(--accent); color: var(--accent); }
 .btn-control-delete:hover { background: rgba(220,53,69,0.15); border-color: #dc3545; color: #ff6b6b; }
 .btn-control-pin:hover { background: rgba(255,136,0,0.15); border-color: #ff8800; color: #ffaa00; }
+.btn-control-report:hover { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #f87171; }
 
-.comments-segment { margin-top: 25px; background: rgba(0, 0, 0, 0.15); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color); }
+.comments-segment { margin-top: 16px; background: rgba(0, 0, 0, 0.16); padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border-color); }
 .comment-node { 
-    font-size: 14px; padding: 14px 18px; margin-bottom: 12px; background: var(--bg-card); 
-    border-radius: 12px; border: 1px solid var(--border-color); color: var(--text-main); 
-    line-height: 1.6; display: flex; justify-content: space-between; align-items: center; 
+    font-size: 13.5px; padding: 10px 12px; margin-bottom: 8px; background: var(--bg-card); 
+    border-radius: 10px; border: 1px solid var(--border-color); color: var(--text-body); 
+    line-height: 1.55; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
 }
 .comment-node:last-child { margin-bottom: 0; }
-.comment-node b { color: var(--text-main); font-weight: 700; font-size: 13px; margin-right: 6px; }
-.comment-content-left { flex: 1; padding-right: 15px; white-space: pre-wrap; }
-.comment-controls { display: flex; gap: 8px; }
-.btn-comment-control { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 13px; padding: 6px; }
-.btn-comment-control:hover { color: var(--accent); }
+.comment-avatar-btn {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--border-color);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    background: #111;
+    aspect-ratio: 1 / 1;
+}
+.comment-main-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+.comment-author-name {
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+}
+.comment-author-name:hover { text-decoration: underline; }
+.comment-text-line { margin-top: 2px; white-space: pre-wrap; word-break: break-word; }
+.comment-reply-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 3px 0 0 0;
+    margin-top: 2px;
+    box-shadow: none;
+}
+.comment-reply-btn:hover { color: var(--accent); text-decoration: underline; transform: none; box-shadow: none; }
+.comment-controls { display: flex; gap: 4px; flex-shrink: 0; }
+.btn-comment-control { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 12px; padding: 4px 6px; box-shadow: none; }
+.btn-comment-control:hover { color: var(--accent); transform: none; box-shadow: none; }
 .btn-comment-delete:hover { color: #ff6b6b; }
 
-.comment-form-block { display: flex; gap: 12px; margin-top: 18px; }
-.comment-form-block input { margin: 0; padding: 14px 18px; font-size: 14px; }
-.comment-form-block button { padding: 0 24px; font-size: 14px; }
+.comment-form-block { display: flex; gap: 10px; margin-top: 12px; }
+.comment-form-block input { margin: 0; padding: 10px 14px; font-size: 13.5px; }
+.comment-form-block button { padding: 0 20px; font-size: 13px; box-shadow: none; }
 
-.leaderboard-list { list-style: none; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 15px; }
-.leaderboard-item { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--border-color); border-radius: 12px; background: rgba(0,0,0,0.2); flex: 1; min-width: 180px; }
-.rank-num { font-weight: 800; font-size: 14px; color: var(--accent); width: 20px; }
+.leaderboard-list { list-style: none; margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px; }
+.leaderboard-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 10px; background: rgba(0,0,0,0.18); flex: 1; min-width: 165px; }
+.rank-num { font-weight: 800; font-size: 13px; color: var(--accent); width: 20px; }
 .leaderboard-info { flex: 1; }
-.leaderboard-name { font-size: 13px; font-weight: 700; color: var(--text-main); display: block; }
-.leaderboard-stats { font-size: 11px; color: var(--text-muted); }
+.leaderboard-name { font-size: 13px; font-weight: 700; color: var(--text-main); display: inline-flex; align-items: center; }
+.leaderboard-stats { font-size: 11px; color: var(--text-muted); display: block; }
 
 .tag-click { color: var(--accent); cursor: pointer; font-weight: 600; }
 .tag-click:hover { text-decoration: underline; }
 
+/* Floating Scroll-to-Top Button */
+#scroll-top-btn {
+    position: fixed;
+    bottom: 22px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    padding: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    font-size: 16px;
+}
+#scroll-top-btn.show { display: flex; }
+
 .modal-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px);
     z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px;
-    opacity: 0; pointer-events: none; transition: 0.3s ease;
+    opacity: 0; pointer-events: none; transition: 0.25s ease;
 }
 .modal-overlay.active { opacity: 1; pointer-events: auto; }
 .dashboard-modal {
-    background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 24px;
-    width: 100%; max-width: 650px; padding: 30px; box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+    background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px;
+    width: 100%; max-width: 620px; padding: 26px; box-shadow: 0 25px 50px rgba(0,0,0,0.8);
     position: relative; max-height: 90vh; overflow-y: auto; color: var(--text-main);
 }
-.dashboard-modal h3 { font-size: 20px; font-weight: 700; color: var(--text-main); margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
-.close-modal-btn { background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; }
-.close-modal-btn:hover { color: var(--text-main); }
+.dashboard-modal h3 { font-size: 19px; font-weight: 700; color: var(--text-main); margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; }
+.close-modal-btn { background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; box-shadow: none; padding: 4px 8px; }
+.close-modal-btn:hover { color: var(--text-main); transform: none; box-shadow: none; }
 
 .dash-profile-header {
-    display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,0.03);
-    padding: 20px; border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,0.03);
+    padding: 18px; border-radius: 14px; border: 1px solid var(--border-color); margin-bottom: 18px;
 }
-.dash-avatar-wrapper { position: relative; width: 80px; height: 80px; }
-.dash-avatar-wrapper img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+.dash-avatar-wrapper {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    min-height: 76px;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+}
+.dash-avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    display: block;
+}
 .dash-avatar-upload-btn {
     position: absolute; bottom: 0; right: 0; background: var(--accent); color: #fff;
     width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center;
     justify-content: center; font-size: 12px; cursor: pointer; border: 2px solid #0f0f12;
 }
 
-.dash-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.dash-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
 .stat-card {
-    background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); padding: 15px;
-    border-radius: 14px; text-align: center;
+    background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); padding: 14px;
+    border-radius: 12px; text-align: center;
 }
-.stat-card h4 { font-size: 22px; color: var(--accent); font-weight: 800; }
+.stat-card h4 { font-size: 20px; color: var(--accent); font-weight: 800; }
 .stat-card p { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-top: 4px; letter-spacing: 0.5px; }
 
-.dash-tab-bar { display: flex; gap: 10px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
-.dash-tab { padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; border-radius: 8px; color: var(--text-muted); }
+.dash-tab-bar { display: flex; gap: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+.dash-tab { padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; border-radius: 8px; color: var(--text-muted); }
 .dash-tab.active { background: var(--accent); color: #fff; }
 
-.tasks-container { background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); padding: 18px; border-radius: 16px; }
+.tasks-container { background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); padding: 16px; border-radius: 14px; }
 .task-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; }
 .task-item:last-child { border-bottom: none; }
 .task-status { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; }
 .task-status.completed { background: rgba(0,255,136,0.15); color: #00ff88; border: 1px solid rgba(0,255,136,0.3); }
 .task-status.pending { background: rgba(255,255,255,0.05); color: var(--text-muted); }
 
-.cinematic-marquee { width: 100%; background: #030303; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); overflow: hidden; padding: 18px 0; margin-top: 60px; display: flex; }
+.cinematic-marquee { width: 100%; background: #030303; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); overflow: hidden; padding: 16px 0; margin-top: 50px; display: flex; }
 .marquee-content { display: flex; white-space: nowrap; gap: 50px; animation: scroll-left 25s linear infinite; }
-.marquee-item { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; }
+.marquee-item { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase; }
 .marquee-item span { color: var(--accent); }
 @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
@@ -505,13 +1168,13 @@ button:hover {
 
         <div id="nav-user-profile-btn" class="nav-avatar-btn hidden" onclick="openProfileDashboard()" title="Open Profile Dashboard">
             <i class="fa-solid fa-user" id="nav-avatar-icon"></i>
-            <img id="nav-avatar-img" class="hidden" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+            <img id="nav-avatar-img" class="hidden" alt="Profile">
         </div>
     </div>
 </nav>
 
 <div class="container">
-<button onclick="window.location.href='index.html'" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: 0.3s; margin-bottom: 20px;">
+<button onclick="window.location.href='index.html'" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-main); padding: 9px 18px; border-radius: 10px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; margin-bottom: 16px; box-shadow: none;">
     <i class="fa-solid fa-arrow-left"></i> Back to Home
 </button>
 
@@ -540,7 +1203,6 @@ button:hover {
                     <p id="otp-message-text" style="margin:0 0 10px 0; color: #00daff; font-size:13px; font-weight: 600;">📬 Enter the 6-Digit Code sent to your email:</p>
                     <input id="verification-token" placeholder="X X X X X X" style="text-align: center; font-size: 18px; letter-spacing: 5px;">
                     
-                    <!-- Mandatory Display Name Input shown underneath OTP during Sign Up -->
                     <div id="signup-display-name-block" class="hidden" style="margin-top: 12px;">
                         <p style="margin:0 0 6px 0; color: var(--accent); font-size:12px; font-weight: 600;">✨ Enter Your Unique Creator Display Name (Required):</p>
                         <input id="signup-display-name" type="text" placeholder="Unique Creator Name..." required oninput="checkNameAvailabilityLive('signup-display-name', 'signup-name-status', false)">
@@ -563,18 +1225,30 @@ button:hover {
 
                 <div id="auth-action-buttons" style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
                     <button id="btn-show-signup" onclick="toggleAuthMode('signup')" style="flex:1;">Sign Up</button>
-                    <button id="btn-show-login" onclick="toggleAuthMode('login')" style="flex:1; background:rgba(255,255,255,0.05); border:1px solid var(--border-color);">Log In</button>
-                    <button onclick="showForgotPasswordPanel()" style="background: transparent; color:var(--text-muted); font-size:12px; text-decoration: underline; padding: 0 10px;">Forgot?</button>
+                    <button id="btn-show-login" onclick="toggleAuthMode('login')" style="flex:1; background:rgba(255,255,255,0.05); border:1px solid var(--border-color); box-shadow:none;">Log In</button>
+                    <button onclick="showForgotPasswordPanel()" style="background: transparent; color:var(--text-muted); font-size:12px; text-decoration: underline; padding: 0 10px; box-shadow:none;">Forgot?</button>
                 </div>
             </div>
 
             <div id="auth-logged-in" class="hidden">
                 <div class="user-info">
                     <div class="user-header-row">
-                        <span id="user-display-email" style="font-size:14px; font-weight:500; color:var(--text-main);"></span>
-                        <div style="display:flex; gap:10px;">
-                            <button onclick="openProfileDashboard()" style="background: var(--accent); padding:8px 16px; font-size:12px; cursor:pointer;"><i class="fa-solid fa-chart-line"></i> Dashboard</button>
-                            <button onclick="handleLogout()" style="background:rgba(255,255,255,0.05); padding:8px 16px; font-size:12px; border:1px solid var(--border-color); cursor:pointer;">Log Out</button>
+                        <div class="user-profile-summary">
+                            <div class="user-summary-avatar">
+                                <i class="fa-solid fa-user" id="summary-avatar-icon"></i>
+                                <img id="summary-avatar-img" class="hidden" alt="Avatar">
+                            </div>
+                            <div class="user-summary-text">
+                                <span class="user-summary-name">
+                                    <span id="summary-display-name">Creator</span>
+                                    <span id="account-badge-preview"></span>
+                                </span>
+                                <span id="user-display-email" class="user-summary-email"></span>
+                            </div>
+                        </div>
+                        <div class="user-header-actions">
+                            <button onclick="openProfileDashboard()" class="user-action-btn"><i class="fa-solid fa-chart-line"></i> Dashboard</button>
+                            <button onclick="handleLogout()" class="user-action-btn secondary"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
                         </div>
                     </div>
                     
@@ -582,13 +1256,13 @@ button:hover {
                         <p style="margin: 0 0 8px 0; font-size: 13px; color: var(--accent); font-weight: 600;">Set your Creator Display Name:</p>
                         <div style="display:flex; gap:10px;">
                             <input id="custom-display-name" placeholder="Creator name..." style="margin:0;" oninput="checkNameAvailabilityLive('custom-display-name', 'custom-name-status', true)">
-                            <button onclick="saveDisplayName()" style="padding: 0 24px;">Save</button>
+                            <button onclick="saveDisplayName()" style="padding: 0 22px;">Save</button>
                         </div>
                         <div id="custom-name-status" class="name-availability-msg"></div>
                     </div>
-                    <div id="name-confirmed" class="hidden" style="font-size:13px; color:#00ff88; margin-top:12px; display:flex; align-items:center; gap:8px;">
-                        <span>⚡ Posting Live as: <strong id="current-display-name" style="color:var(--text-main);"></strong> <span id="account-badge-preview"></span></span>
-                        <button onclick="showNameEdit()" style="background:transparent; color:var(--text-muted); font-size:11px; text-decoration:underline; padding:0; margin-left:5px; cursor:pointer;">Change</button>
+                    <div id="name-confirmed" class="name-confirmed-row hidden">
+                        <span>⚡ Posting live as <strong id="current-display-name" style="color:var(--text-main);"></strong></span>
+                        <button onclick="showNameEdit()" style="background:transparent; color:var(--text-muted); font-size:11px; text-decoration:underline; padding:0; cursor:pointer; box-shadow:none;">Change Name</button>
                     </div>
                 </div>
             </div>
@@ -606,6 +1280,7 @@ button:hover {
                 <option>Presets & LUTs</option>
                 <option>Other</option>
             </select>
+            <input id="gear-tag" placeholder="📷 Gear Used (Optional, e.g. Sony A7 IV • Sigma 24-70mm • DJI Mini 3)">
             <textarea id="content" placeholder="Share your ultimate production workflows, add #tags, or ask a technical question..."></textarea>
 
             <input id="video-url" placeholder="🎥 YouTube Link (e.g. https://www.youtube.com/watch?v=... or https://youtu.be/...)">
@@ -613,16 +1288,16 @@ button:hover {
             <div style="margin: 15px 0;">
                 <label style="font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 5px;">Attach Production Photos (Optional - Up to 4 images, Max 2MB each):</label>
                 
-                <label id="dropzone-label" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 130px; border: 2px dashed var(--border-color); border-radius: 12px; cursor: pointer; background: var(--input-bg); position: relative; overflow: hidden; transition: 0.3s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-color)'">
+                <label id="dropzone-label" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 120px; border: 2px dashed var(--border-color); border-radius: 12px; cursor: pointer; background: var(--input-bg); position: relative; overflow: hidden; transition: 0.3s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border-color)'">
                     <div id="upload-prompt" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px;">
-                        <i class="fa-solid fa-cloud-arrow-up" style="font-size: 28px; color: var(--accent); margin-bottom: 6px;"></i>
+                        <i class="fa-solid fa-cloud-arrow-up" style="font-size: 26px; color: var(--accent); margin-bottom: 6px;"></i>
                         <p style="font-size: 13px; color: var(--text-main); font-weight: 600;">Click to upload or drag & drop (Multiple allowed)</p>
                         <p style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">PNG, JPG, WEBP (Max 4 images)</p>
                     </div>
                     <div id="image-preview-container" class="hidden" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #000; border-radius: 10px; display: flex; gap: 5px; padding: 5px; overflow-x: auto; align-items: center;"></div>
                     <input type="file" id="post-image-file" accept="image/*" multiple style="display: none;" onchange="previewImages(event)">
                 </label>
-                <button type="button" id="remove-image-btn" class="hidden" onclick="clearSelectedImages()" style="margin-top: 8px; background: rgba(220,53,69,0.15); border: 1px solid #dc3545; color: #ff6b6b; padding: 6px 12px; font-size: 11px; border-radius: 8px; width: auto; cursor:pointer;"><i class="fa-solid fa-trash"></i> Remove Selected Images</button>
+                <button type="button" id="remove-image-btn" class="hidden" onclick="clearSelectedImages()" style="margin-top: 8px; background: rgba(220,53,69,0.15); border: 1px solid #dc3545; color: #ff6b6b; padding: 6px 12px; font-size: 11px; border-radius: 8px; width: auto; cursor:pointer; box-shadow:none;"><i class="fa-solid fa-trash"></i> Remove Selected Images</button>
             </div>
 
             <button id="publishBtn" onclick="createPost()">Publish Article</button>
@@ -633,15 +1308,15 @@ button:hover {
 
         <div class="sidebar-widget">
             <h3><i class="fa-solid fa-trophy" style="color: gold;"></i> Top 5 Creators</h3>
-            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Most active community members based on posts & likes.</p>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Most active community members based on posts & likes.</p>
             <ul class="leaderboard-list" id="leaderboard-container">
                 <li class="leaderboard-item"><span class="leaderboard-stats">Loading leaderboard...</span></li>
             </ul>
         </div>
 
-        <div style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <input id="search-articles-input" type="text" placeholder="🔍 Search articles, #tags, author..." oninput="filterSearchPosts()" style="margin: 0; flex: 1;">
-            <select id="sort-posts-select" onchange="sortPostsFeed()" style="margin: 0; width: 160px;">
+        <div style="margin-bottom: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <input id="search-articles-input" type="text" placeholder="🔍 Search articles, #tags, gear, author..." oninput="filterSearchPosts()" style="margin: 0; flex: 1;">
+            <select id="sort-posts-select" onchange="sortPostsFeed()" style="margin: 0; width: 170px;">
                 <option value="latest">Latest</option>
                 <option value="liked">Most Liked</option>
                 <option value="commented">Most Commented</option>
@@ -679,6 +1354,79 @@ button:hover {
         </div>
     </div>
 
+</div>
+
+<!-- Scroll-to-Top Floating Button -->
+<button id="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- Reactions Breakdown Modal (Shows who reacted with each emoji) -->
+<div id="reactions-modal" class="modal-overlay" onclick="if(event.target === this) closeReactionsModal()">
+    <div class="dashboard-modal" style="max-width: 440px;">
+        <h3>
+            <span>Reactions</span>
+            <button class="close-modal-btn" onclick="closeReactionsModal()"><i class="fa-solid fa-xmark"></i></button>
+        </h3>
+        <div class="reactor-tabs" id="reactor-tabs-bar"></div>
+        <div id="reactor-list-container" style="max-height: 320px; overflow-y: auto;"></div>
+    </div>
+</div>
+
+<!-- TikTok-Style Centered Report Post Modal -->
+<div id="report-post-modal" class="modal-overlay" onclick="if(event.target === this) closeReportModal()">
+    <div class="dashboard-modal" style="max-width: 460px;">
+        <h3>
+            <span><i class="fa-solid fa-flag" style="color: var(--accent);"></i> Report Article</span>
+            <button class="close-modal-btn" onclick="closeReportModal()"><i class="fa-solid fa-xmark"></i></button>
+        </h3>
+        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+            Select a reason for reporting this article. Your report is kept private and reviewed by the Next Frame Digital team.
+        </p>
+
+        <div class="report-reason-grid" id="report-reasons-list">
+            <div class="report-reason-opt" data-reason="Spam or misleading" onclick="selectReportReason(this)">
+                <span>Spam or misleading</span>
+                <span class="report-radio-circle"></span>
+            </div>
+            <div class="report-reason-opt" data-reason="Offensive or hate speech" onclick="selectReportReason(this)">
+                <span>Offensive or hate speech</span>
+                <span class="report-radio-circle"></span>
+            </div>
+            <div class="report-reason-opt" data-reason="Copyright / stolen content" onclick="selectReportReason(this)">
+                <span>Copyright / stolen content</span>
+                <span class="report-radio-circle"></span>
+            </div>
+            <div class="report-reason-opt" data-reason="Harassment or bullying" onclick="selectReportReason(this)">
+                <span>Harassment or bullying</span>
+                <span class="report-radio-circle"></span>
+            </div>
+            <div class="report-reason-opt" data-reason="Off-topic or irrelevant" onclick="selectReportReason(this)">
+                <span>Off-topic or irrelevant</span>
+                <span class="report-radio-circle"></span>
+            </div>
+            <div class="report-reason-opt" data-reason="Other" onclick="selectReportReason(this)">
+                <span>Other</span>
+                <span class="report-radio-circle"></span>
+            </div>
+        </div>
+
+        <textarea id="report-extra-note" placeholder="Additional details (optional)..." style="height: 80px; margin-top: 6px;"></textarea>
+
+        <div style="display: flex; gap: 10px; margin-top: 14px;">
+            <button onclick="closeReportModal()" style="flex: 1; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: var(--text-main); box-shadow: none;">Cancel</button>
+            <button id="submit-report-btn" onclick="submitPostReport()" style="flex: 1;">Submit Report</button>
+        </div>
+    </div>
+</div>
+
+<!-- TikTok-Style Centered Success Pop-up Toast -->
+<div id="tiktok-toast" class="tiktok-toast-overlay">
+    <div class="tiktok-toast-card">
+        <div class="tiktok-toast-icon"><i class="fa-solid fa-check"></i></div>
+        <h4 id="tiktok-toast-title">Report Submitted</h4>
+        <p id="tiktok-toast-msg">Thanks for helping keep Frame Masters Community safe.</p>
+    </div>
 </div>
 
 <!-- 👤 Own Profile Modal -->
@@ -892,6 +1640,15 @@ const supabaseKey = "sb_publishable_M4-FbzuUKIxiBmRJicI1jA_zoCu9-IV";
 emailjs.init(EMAILJS_PUBLIC_KEY);
 const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 
+const REACTION_MAP = {
+    love:  { emoji: "❤️", label: "Love" },
+    fire:  { emoji: "🔥", label: "Fire" },
+    bulb:  { emoji: "💡", label: "Helpful" },
+    clap:  { emoji: "👏", label: "Clap" },
+    wow:   { emoji: "😮", label: "Wow" },
+    laugh: { emoji: "😂", label: "Laugh" }
+};
+
 let currentUser = null;
 let userDisplayName = "";
 let editPostId = null;
@@ -899,13 +1656,330 @@ let editCommentId = null;
 let globalUserPostCounts = {}; 
 let globalUserLikesCounts = {}; 
 let globalUserAvatars = {};
+let globalUserNames = {}; // Public display names only (never emails)
+let globalUserVerified = {};
+let globalPostCommentCounts = {};
+let globalPostReactions = {}; // { postId: { counts: {fire: 1}, total: 1, myEmoji: 'fire', reactors: [{user_id, emoji}] } }
+let reactionsFetchGen = 0; // Prevents double-counting race conditions
+let currentReportPostId = null;
+let selectedReportReason = "";
+let currentReactionsModalPostId = null;
 let currentAuthMode = 'signup'; 
 let rawPostsData = [];
-let isAdminUser = false; // Dynamically calculated Admin check flag
+let activeCategory = 'all';
+let isAdminUser = false;
 let nameCheckTimers = {};
+let renderGeneration = 0;
 
 function safeB64Encode(str) { return btoa(unescape(encodeURIComponent(str))); }
 function safeB64Decode(str) { return decodeURIComponent(escape(atob(str))); }
+
+// Format Post Date nicely ("Just now", "5m ago", "2h ago", "Dec 25, 2026")
+function formatPostDate(isoStr) {
+    if (!isoStr) return "";
+    const date = new Date(isoStr);
+    if (isNaN(date.getTime())) return "";
+    const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
+    if (diffSec < 60) return "Just now";
+    if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+    if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+    if (diffSec < 604800) return `${Math.floor(diffSec / 86400)}d ago`;
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+// WhatsApp / Meta style scalloped star-burst Blue Tick SVG
+function getBlueTickSVG(sizeClass = "") {
+    return `<svg class="wa-verified-icon ${sizeClass}" viewBox="0 0 24 24" aria-label="Verified" role="img">
+        <path fill="#1877f2" d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"/>
+        <path fill="#ffffff" d="M10.22 15.89l-3.43-3.43 1.41-1.41 2.02 2.02 5.31-5.31 1.41 1.41-6.72 6.72z"/>
+    </svg>`;
+}
+
+function getReadingTime(text) {
+    if (!text) return "1 min read";
+    const words = text.trim().split(/\s+/).filter(Boolean).length;
+    const mins = Math.max(1, Math.ceil(words / 200));
+    return `${mins} min read`;
+}
+
+// Show TikTok-style centered toast pop-up
+let toastTimer = null;
+function showTikTokToast(title, msg) {
+    const overlay = document.getElementById("tiktok-toast");
+    document.getElementById("tiktok-toast-title").innerText = title;
+    document.getElementById("tiktok-toast-msg").innerText = msg;
+    overlay.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        overlay.classList.remove("show");
+    }, 2400);
+}
+
+// Fetch all reactions atomically (FIXES the 1 -> 2 double count bug!)
+async function fetchPostReactions() {
+    const myGen = ++reactionsFetchGen;
+    const { data, error } = await supabase.from("post_reactions").select("post_id, user_id, emoji");
+    if (error || !data || myGen !== reactionsFetchGen) return;
+
+    const freshMap = {};
+    const seenPair = new Set(); // Extra guarantee: one reaction per (post_id, user_id)
+
+    data.forEach(r => {
+        const pairKey = `${r.post_id}_${r.user_id}`;
+        if (seenPair.has(pairKey)) return;
+        seenPair.add(pairKey);
+
+        if (!freshMap[r.post_id]) {
+            freshMap[r.post_id] = { counts: {}, total: 0, myEmoji: null, reactors: [] };
+        }
+        const entry = freshMap[r.post_id];
+        entry.counts[r.emoji] = (entry.counts[r.emoji] || 0) + 1;
+        entry.total += 1;
+        entry.reactors.push({ user_id: r.user_id, emoji: r.emoji });
+
+        if (currentUser && r.user_id === currentUser.id) {
+            entry.myEmoji = r.emoji;
+        }
+    });
+
+    globalPostReactions = freshMap;
+}
+
+function buildReactionBarHTML(postId) {
+    const info = globalPostReactions[postId] || { counts: {}, total: 0, myEmoji: null, reactors: [] };
+    const myEmojiObj = info.myEmoji ? REACTION_MAP[info.myEmoji] : null;
+    const mainLabel = myEmojiObj ? `${myEmojiObj.emoji} ${myEmojiObj.label}` : `<i class="fa-regular fa-face-smile"></i> React`;
+
+    const topEmojis = Object.entries(info.counts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([k]) => REACTION_MAP[k]?.emoji || "")
+        .join("");
+
+    const summaryHTML = info.total > 0
+        ? `<span class="reaction-summary-bar" onclick="openReactionsModal(${postId}, event)" title="View who reacted">${topEmojis} <strong>${info.total}</strong></span>`
+        : "";
+
+    const optionsHTML = Object.entries(REACTION_MAP)
+        .map(([key, obj]) => `<span class="reaction-emoji-opt" title="${obj.label}" onclick="setPostReaction(${postId}, '${key}', event)">${obj.emoji}</span>`)
+        .join("");
+
+    return `
+        <div class="reaction-picker-wrap" id="rwrap-${postId}">
+            <div class="reaction-picker-popup">${optionsHTML}</div>
+            <div class="react-main-btn ${myEmojiObj ? 'reacted' : ''}" id="rbtn-${postId}" onclick="toggleReactionPopup(${postId}, event)">
+                ${mainLabel}
+            </div>
+            ${summaryHTML}
+        </div>
+    `;
+}
+
+// Open Reactions Breakdown Modal with tabs per emoji
+window.openReactionsModal = function(postId, e) {
+    if (e) e.stopPropagation();
+    currentReactionsModalPostId = postId;
+    renderReactionsModal("all");
+    document.getElementById("reactions-modal").classList.add("active");
+};
+
+window.closeReactionsModal = function() {
+    document.getElementById("reactions-modal").classList.remove("active");
+};
+
+window.renderReactionsModal = function(filterEmoji = "all") {
+    const info = globalPostReactions[currentReactionsModalPostId] || { counts: {}, total: 0, reactors: [] };
+    const tabsBar = document.getElementById("reactor-tabs-bar");
+    const listBox = document.getElementById("reactor-list-container");
+
+    let tabsHTML = `<button class="reactor-tab-btn ${filterEmoji === 'all' ? 'active' : ''}" onclick="renderReactionsModal('all')">All <span>${info.total}</span></button>`;
+    Object.entries(info.counts)
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([key, count]) => {
+            const em = REACTION_MAP[key]?.emoji || "👍";
+            tabsHTML += `<button class="reactor-tab-btn ${filterEmoji === key ? 'active' : ''}" onclick="renderReactionsModal('${key}')">${em} <span>${count}</span></button>`;
+        });
+    tabsBar.innerHTML = tabsHTML;
+
+    const filtered = filterEmoji === "all"
+        ? info.reactors
+        : info.reactors.filter(r => r.emoji === filterEmoji);
+
+    if (filtered.length === 0) {
+        listBox.innerHTML = `<p style="text-align:center; font-size:13px; color:var(--text-muted); padding:20px 0;">No reactions yet.</p>`;
+        return;
+    }
+
+    let listHTML = "";
+    filtered.forEach(r => {
+        let displayName = globalUserNames[r.user_id];
+        if (!displayName && currentUser && r.user_id === currentUser.id) {
+            displayName = userDisplayName || "You";
+        }
+        if (!displayName) displayName = "Creator";
+
+        const avatar = globalUserAvatars[r.user_id]
+            || (currentUser && r.user_id === currentUser.id && currentUser.user_metadata?.avatar_url)
+            || "https://via.placeholder.com/150/111/fff?text=U";
+
+        const isVerified = !!globalUserVerified[r.user_id];
+        const tick = isVerified ? getBlueTickSVG("sm") : "";
+        const encName = safeB64Encode(displayName);
+        const encUid = safeB64Encode(r.user_id || "");
+        const em = REACTION_MAP[r.emoji]?.emoji || "👍";
+
+        listHTML += `
+            <div class="reactor-list-item">
+                <div class="reactor-user-left" onclick="closeReactionsModal(); openPublicProfile('${encName}', '${encUid}')">
+                    <img src="${avatar}" alt="${displayName}">
+                    <span class="reactor-user-name">${displayName}${tick}</span>
+                </div>
+                <span class="reactor-emoji-badge">${em}</span>
+            </div>
+        `;
+    });
+    listBox.innerHTML = listHTML;
+};
+
+window.toggleReactionPopup = function(postId, e) {
+    e.stopPropagation();
+    const wrap = document.getElementById(`rwrap-${postId}`);
+    if (!wrap) return;
+    const wasOpen = wrap.classList.contains("open");
+    document.querySelectorAll(".reaction-picker-wrap.open").forEach(el => el.classList.remove("open"));
+    if (!wasOpen) wrap.classList.add("open");
+};
+
+document.addEventListener("click", () => {
+    document.querySelectorAll(".reaction-picker-wrap.open").forEach(el => el.classList.remove("open"));
+});
+
+window.setPostReaction = async function(postId, emojiKey, e) {
+    if (e) e.stopPropagation();
+    document.querySelectorAll(".reaction-picker-wrap.open").forEach(el => el.classList.remove("open"));
+
+    if (!currentUser) {
+        return alert("Please log in to react to articles!");
+    }
+
+    const existing = globalPostReactions[postId]?.myEmoji || null;
+
+    if (existing === emojiKey) {
+        const { error } = await supabase
+            .from("post_reactions")
+            .delete()
+            .eq("post_id", postId)
+            .eq("user_id", currentUser.id);
+        if (error) return alert("Could not remove reaction: " + error.message);
+    } else {
+        const { error } = await supabase
+            .from("post_reactions")
+            .upsert(
+                { post_id: postId, user_id: currentUser.id, emoji: emojiKey },
+                { onConflict: "post_id,user_id" }
+            );
+        if (error) return alert("Could not save reaction: " + error.message);
+    }
+
+    await fetchPostReactions();
+    const container = document.getElementById(`rslot-${postId}`);
+    if (container) {
+        container.innerHTML = buildReactionBarHTML(postId);
+        const btn = document.getElementById(`rbtn-${postId}`);
+        if (btn) btn.classList.add("pop-anim");
+    }
+};
+
+// Quick reply to a comment
+window.replyToComment = function(postId, encName) {
+    if (!currentUser) return alert("Please log in to reply!");
+    const name = safeB64Decode(encName);
+    const input = document.getElementById(`cmsg-${postId}`);
+    if (!input) return;
+    input.value = `@${name} `;
+    input.focus();
+    input.scrollIntoView({ behavior: "smooth", block: "center" });
+};
+
+// Centered TikTok-style Report Modal
+window.reportPost = function(postId) {
+    if (!currentUser) return alert("Please log in to report a post.");
+    currentReportPostId = postId;
+    selectedReportReason = "";
+    document.getElementById("report-extra-note").value = "";
+    document.querySelectorAll(".report-reason-opt").forEach(el => el.classList.remove("selected"));
+    document.getElementById("report-post-modal").classList.add("active");
+};
+
+window.closeReportModal = function() {
+    document.getElementById("report-post-modal").classList.remove("active");
+    currentReportPostId = null;
+    selectedReportReason = "";
+};
+
+window.selectReportReason = function(el) {
+    document.querySelectorAll(".report-reason-opt").forEach(opt => opt.classList.remove("selected"));
+    el.classList.add("selected");
+    selectedReportReason = el.getAttribute("data-reason") || "";
+};
+
+window.submitPostReport = async function() {
+    if (!currentUser || !currentReportPostId) return;
+    if (!selectedReportReason) {
+        return alert("Please select a reason for reporting this article.");
+    }
+
+    const extraNote = document.getElementById("report-extra-note").value.trim();
+    const finalReason = extraNote ? `${selectedReportReason}: ${extraNote}` : selectedReportReason;
+    const submitBtn = document.getElementById("submit-report-btn");
+    submitBtn.disabled = true;
+    submitBtn.innerText = "Submitting...";
+
+    const { error } = await supabase.from("post_reports").insert([{
+        post_id: currentReportPostId,
+        reporter_id: currentUser.id,
+        reason: finalReason
+    }]);
+
+    submitBtn.disabled = false;
+    submitBtn.innerText = "Submit Report";
+
+    if (error) {
+        alert("Report could not be sent: " + error.message);
+    } else {
+        closeReportModal();
+        showTikTokToast("Report Submitted", "Thank you for helping keep Frame Masters Community safe.");
+    }
+};
+
+// Show/hide scroll-to-top button
+window.addEventListener("scroll", () => {
+    const btn = document.getElementById("scroll-top-btn");
+    if (!btn) return;
+    if (window.scrollY > 450) btn.classList.add("show");
+    else btn.classList.remove("show");
+});
+
+// Expand/Collapse Read more on long articles
+window.toggleReadMore = function(postId) {
+    const bodyEl = document.getElementById(`post-body-${postId}`);
+    const fadeEl = document.getElementById(`post-fade-${postId}`);
+    const btnEl = document.getElementById(`read-more-btn-${postId}`);
+    if (!bodyEl || !btnEl) return;
+
+    const isCollapsed = bodyEl.classList.contains("collapsed");
+    if (isCollapsed) {
+        bodyEl.classList.remove("collapsed");
+        if (fadeEl) fadeEl.classList.add("hidden");
+        btnEl.innerHTML = `Show less <i class="fa-solid fa-chevron-up"></i>`;
+    } else {
+        bodyEl.classList.add("collapsed");
+        if (fadeEl) fadeEl.classList.remove("hidden");
+        btnEl.innerHTML = `Read more <i class="fa-solid fa-chevron-down"></i>`;
+        const card = document.getElementById(`post-card-${postId}`);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+};
 
 window.toggleTheme = function() {
     document.body.classList.toggle("light-theme");
@@ -969,41 +2043,42 @@ window.toggleAuthMode = function(mode) {
     }
 };
 
-/* Database validation check for Admin & Team member privileges */
 async function checkAdminStatus(email) {
     if (!email) {
         isAdminUser = false;
         return false;
     }
-    const { data } = await supabase
-        .from('team_members')
-        .select('title, icon')
-        .ilike('email', email.trim())
-        .maybeSingle();
-
-    isAdminUser = !!data;
+    const role = await getTeamMemberRole(email);
+    isAdminUser = !!role;
     return isAdminUser;
 }
 
 async function getTeamMemberRole(email) {
     if (!email) return null;
-    const { data } = await supabase
-        .from('team_members')
-        .select('title, icon')
-        .ilike('email', email.trim())
-        .maybeSingle();
-    return data || null;
+    const { data, error } = await supabase.rpc('get_team_member_role', {
+        email_to_check: email.trim()
+    });
+    if (error || !data || data.length === 0) return null;
+    return data[0];
 }
 
-async function getContributorBadge(email, totalLikes = 0) {
-    if (!email) return null;
-    const cleanEmail = email.trim().toLowerCase();
+async function getTeamMemberRoleByUserId(userId) {
+    if (!userId) return null;
+    const { data, error } = await supabase.rpc('get_team_member_role_by_user_id', {
+        target_user_id: userId
+    });
+    if (error || !data || data.length === 0) return null;
+    return data[0];
+}
+
+async function getContributorBadge(userIdOrKey, totalLikes = 0) {
+    if (!userIdOrKey) return null;
     
-    const isTeam = await getTeamMemberRole(cleanEmail);
+    const isTeam = await getTeamMemberRoleByUserId(userIdOrKey);
     if (isTeam) return null;
     
-    const count = globalUserPostCounts[cleanEmail] || 0;
-    const likes = totalLikes || (globalUserLikesCounts[cleanEmail] || 0);
+    const count = globalUserPostCounts[userIdOrKey] || 0;
+    const likes = totalLikes || (globalUserLikesCounts[userIdOrKey] || 0);
     
     if (count >= 10 || likes >= 25) {
         return { title: "Community Legend", icon: "fa-crown" };
@@ -1053,15 +2128,22 @@ window.clearSelectedImages = function() {
 
 async function isEmailBanned(email) {
     if(!email) return false;
-    const { data } = await supabase
-        .from('banned_emails')
-        .select('email')
-        .ilike('email', email.trim())
-        .maybeSingle();
-    return !!data;
+    const { data, error } = await supabase.rpc('is_email_banned', {
+        email_to_check: email.trim()
+    });
+    if (error) return false;
+    return data === true;
 }
 
-/* Secure RPC helper to check if a display name is already taken */
+async function isUserBanned(userId) {
+    if(!userId) return false;
+    const { data, error } = await supabase.rpc('is_user_banned', {
+        target_user_id: userId
+    });
+    if (error) return false;
+    return data === true;
+}
+
 async function isDisplayNameTaken(nameToCheck, excludeUserId = null) {
     const { data, error } = await supabase.rpc('is_display_name_taken', {
         name_to_check: nameToCheck,
@@ -1074,7 +2156,6 @@ async function isDisplayNameTaken(nameToCheck, excludeUserId = null) {
     return data === true;
 }
 
-/* Live Name Availability Checker with debounce */
 window.checkNameAvailabilityLive = function(inputId, statusId, excludeCurrentUser = false) {
     const inputEl = document.getElementById(inputId);
     const statusEl = document.getElementById(statusId);
@@ -1122,7 +2203,7 @@ window.checkNameAvailabilityLive = function(inputId, statusId, excludeCurrentUse
 
 supabase
     .channel('realtime-community-changes')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'banned_emails' }, async (payload) => {
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'banned_emails' }, async () => {
         if (currentUser && currentUser.email) {
             const banned = await isEmailBanned(currentUser.email);
             if (banned) {
@@ -1137,6 +2218,14 @@ supabase
     })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => {
         loadPosts();
+    })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'post_reactions' }, async (payload) => {
+        const pid = payload.new?.post_id || payload.old?.post_id;
+        await fetchPostReactions();
+        if (pid) {
+            const slot = document.getElementById(`rslot-${pid}`);
+            if (slot) slot.innerHTML = buildReactionBarHTML(pid);
+        }
     })
     .subscribe();
 
@@ -1202,11 +2291,14 @@ async function updateUI(isLoggedIn) {
     const navProfileBtn = document.getElementById("nav-user-profile-btn");
     const navAvatarImg = document.getElementById("nav-avatar-img");
     const navAvatarIcon = document.getElementById("nav-avatar-icon");
+    const summaryAvatarImg = document.getElementById("summary-avatar-img");
+    const summaryAvatarIcon = document.getElementById("summary-avatar-icon");
 
     if(isLoggedIn) {
         document.getElementById("auth-logged-out").classList.add("hidden");
         document.getElementById("auth-logged-in").classList.remove("hidden");
-        document.getElementById("user-display-email").innerText = `Account: ${currentUser.email}`;
+        document.getElementById("user-display-email").innerText = currentUser.email;
+        document.getElementById("summary-display-name").innerText = userDisplayName || currentUser.email.split('@')[0];
         document.getElementById("write-article-box").classList.remove("hidden");
         document.getElementById("article-auth-fallback").classList.add("hidden");
         navProfileBtn.classList.remove("hidden");
@@ -1216,19 +2308,24 @@ async function updateUI(isLoggedIn) {
             navAvatarImg.src = customAvatar;
             navAvatarImg.classList.remove("hidden");
             navAvatarIcon.classList.add("hidden");
+            summaryAvatarImg.src = customAvatar;
+            summaryAvatarImg.classList.remove("hidden");
+            summaryAvatarIcon.classList.add("hidden");
         } else {
             navAvatarImg.classList.add("hidden");
             navAvatarIcon.classList.remove("hidden");
+            summaryAvatarImg.classList.add("hidden");
+            summaryAvatarIcon.classList.remove("hidden");
         }
         
         const teamRole = await getTeamMemberRole(currentUser.email);
-        const contributorRole = await getContributorBadge(currentUser.email);
+        const contributorRole = await getContributorBadge(currentUser.id);
         const previewContainer = document.getElementById("account-badge-preview");
         
         if (teamRole) {
-            previewContainer.innerHTML = `<span class="badge-team" style="margin-left: 8px;"><i class="fa-solid ${teamRole.icon}"></i> ${teamRole.title}</span>`;
+            previewContainer.innerHTML = `<span class="badge-team"><i class="fa-solid ${teamRole.icon}"></i> ${teamRole.title}</span>`;
         } else if (contributorRole) {
-            previewContainer.innerHTML = `<span class="badge-contributor" style="margin-left: 8px;"><i class="fa-solid ${contributorRole.icon}"></i> ${contributorRole.title}</span>`;
+            previewContainer.innerHTML = `<span class="badge-contributor"><i class="fa-solid ${contributorRole.icon}"></i> ${contributorRole.title}</span>`;
         } else {
             previewContainer.innerHTML = "";
         }
@@ -1313,7 +2410,7 @@ async function saveDisplayName() {
     }
 
     await supabase.auth.updateUser({ data: { display_name: chosenName } });
-    await supabase.from("posts").update({ author: chosenName }).eq("author_email", currentUser.email);
+    await supabase.from("posts").update({ author: chosenName }).eq("user_id", currentUser.id);
 
     userDisplayName = chosenName;
     const statusEl = document.getElementById("custom-name-status");
@@ -1351,7 +2448,7 @@ async function handleSignUp() {
         return;
     }
 
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    const { error } = await supabase.auth.signUp({ email, password });
     if(error) return alert(error.message);
 
     await supabase.auth.signOut(); 
@@ -1403,7 +2500,6 @@ async function handleVerifyOTP() {
             return;
         }
 
-        // Check if display name is already taken BEFORE signing in / saving
         try {
             const taken = await isDisplayNameTaken(chosenName, null);
             if (taken) {
@@ -1420,7 +2516,6 @@ async function handleVerifyOTP() {
 
         const signedInUser = data.user;
 
-        // Re-verify uniqueness excluding own ID (handles race condition)
         try {
             const takenFinal = await isDisplayNameTaken(chosenName, signedInUser.id);
             if (takenFinal) {
@@ -1432,7 +2527,6 @@ async function handleVerifyOTP() {
             return alert(err.message);
         }
 
-        // Save to profiles table
         const { error: profileError } = await supabase
             .from("profiles")
             .upsert({ 
@@ -1449,7 +2543,6 @@ async function handleVerifyOTP() {
             return alert("Error saving profile: " + profileError.message);
         }
 
-        // Sync to auth.users metadata
         await supabase.auth.updateUser({ data: { display_name: chosenName } });
 
         currentUser = signedInUser;
@@ -1565,43 +2658,42 @@ async function handleLogout() {
     updateUI(false);
 }
 
-function filterCategoryFeed(category, element) {
-    const pills = document.querySelectorAll(".filter-pill");
-    pills.forEach(p => p.classList.remove("active"));
-    element.classList.add("active");
-
+function applyAllFilters() {
+    const query = (document.getElementById("search-articles-input")?.value || "").toLowerCase().trim();
     const posts = document.querySelectorAll(".post-card");
-    posts.forEach(post => {
-        if(category === "all" || post.getAttribute("data-category") === category) {
-            post.classList.remove("filter-hide");
-        } else {
-            post.classList.add("filter-hide");
-        }
-    });
-}
 
-function filterSearchPosts() {
-    const query = document.getElementById("search-articles-input").value.toLowerCase().trim();
-    const posts = document.querySelectorAll(".post-card");
-    
     posts.forEach(post => {
+        const cat = post.getAttribute("data-category") || "";
+        const categoryMatch = (activeCategory === "all" || cat === activeCategory);
+
         const titleText = (post.querySelector("h2")?.innerText || "").toLowerCase();
         const bodyText = (post.querySelector(".post-body")?.innerText || "").toLowerCase();
         const authorText = (post.getAttribute("data-author") || "").toLowerCase();
-        const categoryText = (post.getAttribute("data-category") || "").toLowerCase();
-        
-        if (query === "" || titleText.includes(query) || bodyText.includes(query) || authorText.includes(query) || categoryText.includes(query)) {
-            post.classList.remove("search-hide");
-        } else {
-            post.classList.add("search-hide");
-        }
+        const gearText = (post.getAttribute("data-gear") || "").toLowerCase();
+        const categoryText = cat.toLowerCase();
+        const searchMatch = (query === "" || titleText.includes(query) || bodyText.includes(query) || authorText.includes(query) || gearText.includes(query) || categoryText.includes(query));
+
+        post.classList.toggle("filter-hide", !categoryMatch);
+        post.classList.toggle("search-hide", !searchMatch);
     });
+}
+
+function filterCategoryFeed(category, element) {
+    activeCategory = category;
+    const pills = document.querySelectorAll(".filter-pill");
+    pills.forEach(p => p.classList.remove("active"));
+    if (element) element.classList.add("active");
+    applyAllFilters();
+}
+
+function filterSearchPosts() {
+    applyAllFilters();
 }
 
 window.filterByTag = function(tag) {
     const searchInput = document.getElementById("search-articles-input");
     searchInput.value = tag;
-    filterSearchPosts();
+    applyAllFilters();
     searchInput.scrollIntoView({ behavior: 'smooth' });
 };
 
@@ -1614,10 +2706,11 @@ function updateLeaderboard(posts) {
     const creators = {};
     posts.forEach(p => {
         const name = p.author || 'Anonymous';
-        const email = p.author_email || '';
-        if(!creators[name]) creators[name] = { name: name, posts: 0, likes: 0, email: email };
+        const uid = p.user_id || '';
+        if(!creators[name]) creators[name] = { name: name, posts: 0, likes: 0, user_id: uid, verified: false };
         creators[name].posts += 1;
         creators[name].likes += (p.likes || 0);
+        if (p.verified === true) creators[name].verified = true;
     });
 
     const sorted = Object.values(creators).sort((a,b) => (b.likes + b.posts * 2) - (a.likes + a.posts * 2)).slice(0, 5);
@@ -1625,13 +2718,14 @@ function updateLeaderboard(posts) {
     container.innerHTML = "";
 
     sorted.forEach((c, idx) => {
-        const encEmail = safeB64Encode(c.email || "");
+        const encUserId = safeB64Encode(c.user_id || "");
         const encName = safeB64Encode(c.name || "");
+        const blueTick = c.verified ? getBlueTickSVG("sm") : "";
         container.innerHTML += `
-            <li class="leaderboard-item" style="cursor:pointer;" onclick="openPublicProfile('${encName}', '${encEmail}')">
+            <li class="leaderboard-item" style="cursor:pointer;" onclick="openPublicProfile('${encName}', '${encUserId}')">
                 <span class="rank-num">#${idx + 1}</span>
                 <div class="leaderboard-info">
-                    <span class="leaderboard-name">${c.name}</span>
+                    <span class="leaderboard-name">${c.name}${blueTick}</span>
                     <span class="leaderboard-stats">${c.posts} Articles • ${c.likes} Likes</span>
                 </div>
             </li>
@@ -1664,8 +2758,22 @@ function formatHashtags(text) {
     return text.replace(/#(\w+)/g, '<span class="tag-click" onclick="filterByTag(\'#$1\')">#$1</span>');
 }
 
+async function fetchCommentCounts() {
+    globalPostCommentCounts = {};
+    const { data, error } = await supabase.from("comments").select("post_id, user_id, name");
+    if (error || !data) return;
+    data.forEach(c => {
+        if (c.post_id !== null && c.post_id !== undefined) {
+            globalPostCommentCounts[c.post_id] = (globalPostCommentCounts[c.post_id] || 0) + 1;
+        }
+        if (c.user_id && c.name && !globalUserNames[c.user_id]) {
+            globalUserNames[c.user_id] = c.name;
+        }
+    });
+}
+
 async function loadPosts() {
-    const { data, error } = await supabase.from("posts").select("*").order("id", { ascending:false });
+    const { data, error } = await supabase.from("public_posts").select("*").order("id", { ascending:false });
     if(error) return console.log(error);
 
     rawPostsData = data || [];
@@ -1673,17 +2781,23 @@ async function loadPosts() {
     globalUserPostCounts = {};
     globalUserLikesCounts = {};
     globalUserAvatars = {};
+    globalUserNames = {};
+    globalUserVerified = {};
 
     if (data) {
         data.forEach(p => {
-            if (p.author_email) {
-                const em = p.author_email.trim().toLowerCase();
-                globalUserPostCounts[em] = (globalUserPostCounts[em] || 0) + 1;
-                globalUserLikesCounts[em] = (globalUserLikesCounts[em] || 0) + (p.likes || 0);
-                if (p.author_avatar) globalUserAvatars[em] = p.author_avatar;
+            if (p.user_id) {
+                const uid = p.user_id;
+                globalUserPostCounts[uid] = (globalUserPostCounts[uid] || 0) + 1;
+                globalUserLikesCounts[uid] = (globalUserLikesCounts[uid] || 0) + (p.likes || 0);
+                if (p.author_avatar) globalUserAvatars[uid] = p.author_avatar;
+                if (p.author) globalUserNames[uid] = p.author;
+                if (p.verified === true) globalUserVerified[uid] = true;
             }
         });
     }
+
+    await Promise.all([fetchCommentCounts(), fetchPostReactions()]);
 
     if (currentUser) {
         await checkAdminStatus(currentUser.email);
@@ -1696,11 +2810,13 @@ async function loadPosts() {
 }
 
 async function loadPostsUI(data, sortBy = "latest") {
+    const myGen = ++renderGeneration;
     const box = document.getElementById("posts");
-    box.innerHTML = ""; 
 
     if (!data || data.length === 0) {
-        box.innerHTML = `<div class="auth-msg">No discussions or articles found yet. Be the first to publish one!</div>`;
+        if (myGen === renderGeneration) {
+            box.innerHTML = `<div class="auth-msg">No discussions or articles found yet. Be the first to publish one!</div>`;
+        }
         return;
     }
 
@@ -1713,28 +2829,46 @@ async function loadPostsUI(data, sortBy = "latest") {
         }
     }
 
-    if (sortBy === "liked") {
-        uniquePosts.sort((a, b) => (b.likes || 0) - (a.likes || 0));
-    } else {
-        uniquePosts.sort((a, b) => b.id - a.id);
-    }
+    uniquePosts.sort((a, b) => {
+        const pinDiff = (b.is_pinned === true ? 1 : 0) - (a.is_pinned === true ? 1 : 0);
+        if (pinDiff !== 0) return pinDiff;
 
-    uniquePosts.sort((a, b) => (b.is_pinned === true ? 1 : 0) - (a.is_pinned === true ? 1 : 0));
+        if (sortBy === "liked") {
+            return (b.likes || 0) - (a.likes || 0) || (b.id - a.id);
+        }
+        if (sortBy === "commented") {
+            const cA = globalPostCommentCounts[a.id] || 0;
+            const cB = globalPostCommentCounts[b.id] || 0;
+            return cB - cA || (b.id - a.id);
+        }
+        return b.id - a.id;
+    });
+
+    let fullHTML = "";
+    const commentPostIds = [];
 
     for(const post of uniquePosts){
-        const isVerified = post.verified === true;
-        const isPinned = post.is_pinned === true;
-        const teamInfo = await getTeamMemberRole(post.author_email);
-        const contributorInfo = await getContributorBadge(post.author_email, post.likes || 0);
+        const teamInfo = await getTeamMemberRoleByUserId(post.user_id);
+        const contributorInfo = await getContributorBadge(post.user_id, post.likes || 0);
 
-        const authorAvatarUrl = post.author_avatar || globalUserAvatars[post.author_email?.trim().toLowerCase()] || "https://via.placeholder.com/150/111/fff?text=User";
+        if (myGen !== renderGeneration) return;
+
+        const isVerified = post.verified === true || !!teamInfo;
+        const isPinned = post.is_pinned === true;
+        const commentCount = globalPostCommentCounts[post.id] || 0;
+        const readTime = getReadingTime(post.content);
+        const formattedDate = formatPostDate(post.created_at);
+        const dateChipHTML = formattedDate ? `<span>•</span><span class="post-date-chip" title="${new Date(post.created_at).toLocaleString()}"><i class="fa-regular fa-calendar"></i> ${formattedDate}</span>` : "";
+        const gearHTML = post.gear_tag ? `<div class="gear-tag-chip"><i class="fa-solid fa-camera"></i> ${post.gear_tag}</div>` : "";
+
+        const authorAvatarUrl = post.author_avatar || globalUserAvatars[post.user_id] || "https://via.placeholder.com/150/111/fff?text=User";
 
         const commentFormHTML = currentUser 
             ? `<div class="comment-form-block">
                 <input id="cmsg-${post.id}" placeholder="Write a response...">
-                <button id="cbtn-${post.id}" onclick="addComment(${post.id}, '${post.author_email}', '${safeB64Encode(post.title || '')}')">Reply</button>
+                <button id="cbtn-${post.id}" onclick="addComment(${post.id}, '${safeB64Encode(post.title || '')}')">Reply</button>
                </div>`
-            : `<div class="auth-msg" style="font-size:12px; padding: 12px 0 0 0; text-align:left; background:none; border:none;">🔒 Log in to respond to this discussion.</div>`;
+            : `<div class="auth-msg" style="font-size:12px; padding: 10px 0 0 0; text-align:left; background:none; border:none;">🔒 Log in to respond to this discussion.</div>`;
 
         let creatorControlsHTML = "";
         let isOwnerOrAdmin = currentUser && (post.user_id === currentUser.id || post.author === userDisplayName || isAdminUser);
@@ -1743,6 +2877,7 @@ async function loadPostsUI(data, sortBy = "latest") {
             const encTitle = safeB64Encode(post.title || "");
             const encContent = safeB64Encode(post.content || "");
             const encCategory = safeB64Encode(post.category || "");
+            const encGear = safeB64Encode(post.gear_tag || "");
 
             let pinButtonHTML = "";
             if (isAdminUser) {
@@ -1752,7 +2887,7 @@ async function loadPostsUI(data, sortBy = "latest") {
             creatorControlsHTML = `
                 <div class="creator-control">
                     ${pinButtonHTML}
-                    <button class="btn-control btn-control-edit" onclick="triggerEditPost(${post.id}, '${encTitle}', '${encCategory}', '${encContent}', '${post.video_url || ''}')"><i class="fa-solid fa-pen"></i> Edit</button>
+                    <button class="btn-control btn-control-edit" onclick="triggerEditPost(${post.id}, '${encTitle}', '${encCategory}', '${encContent}', '${post.video_url || ''}', '${encGear}')"><i class="fa-solid fa-pen"></i> Edit</button>
                     <button class="btn-control btn-control-delete" onclick="deletePost(${post.id})"><i class="fa-solid fa-trash"></i> Delete</button>
                 </div>
             `;
@@ -1760,14 +2895,21 @@ async function loadPostsUI(data, sortBy = "latest") {
             creatorControlsHTML = `
                 <div class="creator-control">
                     <button class="btn-control btn-control-pin" onclick="togglePinPost(${post.id}, ${isPinned})"><i class="fa-solid fa-thumbtack"></i> ${isPinned ? 'Unpin' : 'Pin'}</button>
+                    <button class="btn-control btn-control-report" onclick="reportPost(${post.id})" title="Report post"><i class="fa-regular fa-flag"></i></button>
+                </div>
+            `;
+        } else {
+            creatorControlsHTML = `
+                <div class="creator-control">
+                    <button class="btn-control btn-control-report" onclick="reportPost(${post.id})" title="Report post"><i class="fa-regular fa-flag"></i></button>
                 </div>
             `;
         }
 
-        let verifiedBadgeHTML = isVerified ? `<span class="badge"><i class="fa-solid fa-circle-check"></i> Next Frame Certified</span>` : "";
+        let verifiedBadgeHTML = isVerified ? `<span class="badge">${getBlueTickSVG("sm")} Verified Creator</span>` : "";
         let teamBadgeHTML = teamInfo ? `<span class="badge-team"><i class="fa-solid ${teamInfo.icon}"></i> ${teamInfo.title}</span>` : "";
         let contributorBadgeHTML = (!teamInfo && contributorInfo) ? `<span class="badge-contributor"><i class="fa-solid ${contributorInfo.icon}"></i> ${contributorInfo.title}</span>` : "";
-        let pinnedBadgeHTML = isPinned ? `<span class="badge-pinned"><i class="fa-solid fa-thumbtack"></i> Pinned Announcement</span>` : "";
+        let pinnedBadgeHTML = isPinned ? `<span class="badge-pinned"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : "";
         
         let postMediaHTML = getEmbedVideoHTML(post.video_url);
 
@@ -1818,33 +2960,52 @@ async function loadPostsUI(data, sortBy = "latest") {
         const shareMessage = `🎬 "${post.title}" by ${post.author || 'Creator'} (${post.category})\n\nExplore insights, creative media stories, and production updates from Next Frame Digital - Frame Masters Community.\n\nRead more here: ${window.location.origin}${window.location.pathname}?post=${post.id}`;
 
         const encAuthorName = safeB64Encode(post.author || 'Anonymous');
-        const encAuthorEmail = safeB64Encode(post.author_email || '');
+        const encAuthorUserId = safeB64Encode(post.user_id || '');
+        const inlineTick = isVerified ? getBlueTickSVG() : "";
 
-        box.innerHTML += `
-            <div class="post-card ${isPinned ? 'pinned-post' : ''}" id="post-card-${post.id}" data-category="${post.category}" data-author="${post.author || ''}">
-                <h2>${post.title}</h2>
+        const isLongPost = (post.content || "").length > 280;
+        const bodyHTML = isLongPost
+            ? `<div class="post-body-wrap">
+                    <div class="post-body collapsed" id="post-body-${post.id}">${formatHashtags(post.content)}</div>
+                    <div class="post-body-fade" id="post-fade-${post.id}"></div>
+                    <button type="button" class="read-more-btn" id="read-more-btn-${post.id}" onclick="toggleReadMore(${post.id})">Read more <i class="fa-solid fa-chevron-down"></i></button>
+               </div>`
+            : `<div class="post-body-wrap"><div class="post-body" id="post-body-${post.id}">${formatHashtags(post.content)}</div></div>`;
+
+        fullHTML += `
+            <div class="post-card ${isPinned ? 'pinned-post' : ''}" id="post-card-${post.id}" data-category="${post.category}" data-author="${post.author || ''}" data-gear="${post.gear_tag || ''}">
                 <div class="meta-row">
-                    <div class="author-meta-box" onclick="openPublicProfile('${encAuthorName}', '${encAuthorEmail}')" title="View Creator Profile">
+                    <div class="author-meta-box" onclick="openPublicProfile('${encAuthorName}', '${encAuthorUserId}')" title="View Creator Profile">
                         <img src="${authorAvatarUrl}" class="author-avatar-img" alt="Author Avatar">
-                        <span>By <strong>${post.author || 'Anonymous'}</strong></span>
+                        <span><strong>${post.author || 'Anonymous'}</strong>${inlineTick}</span>
                     </div>
-                    <span>Tag: <span style="color:var(--text-main);" class="tag-click" onclick="filterByTag('#${post.category}')">#${post.category}</span></span>
+                    <span>•</span>
+                    <span class="tag-click" onclick="filterByTag('#${post.category}')">#${post.category}</span>
+                    ${dateChipHTML}
+                    <span>•</span>
+                    <span class="reading-time-chip"><i class="fa-regular fa-clock"></i> ${readTime}</span>
                     ${pinnedBadgeHTML}
                     ${verifiedBadgeHTML}
                     ${teamBadgeHTML}
                     ${contributorBadgeHTML}
                 </div>
+                <h2>${post.title}</h2>
+                ${gearHTML}
                 ${postMediaHTML}
-                <div class="post-body">${formatHashtags(post.content)}</div>
+                ${bodyHTML}
                 
                 <div class="actions-footer">
                     <div class="like-trigger" onclick="likePost(${post.id}, ${post.likes || 0})">
-                        <i class="fa-solid fa-heart"></i> <span>${post.likes || 0} Likes</span>
+                        <i class="fa-solid fa-heart"></i> <span>${post.likes || 0}</span>
+                    </div>
+                    <span id="rslot-${post.id}">${buildReactionBarHTML(post.id)}</span>
+                    <div class="comment-count-pill" onclick="document.getElementById('comments-${post.id}').scrollIntoView({behavior:'smooth', block:'center'})">
+                        <i class="fa-regular fa-comment"></i> <span id="ccount-${post.id}">${commentCount}</span>
                     </div>
                     <div class="bookmark-trigger ${isSaved ? 'saved' : ''}" id="bm-btn-${post.id}" onclick="toggleBookmarkArticle(${post.id}, '${safeB64Encode(post.title || '')}')">
                         <i class="fa-solid fa-bookmark"></i> <span>${isSaved ? 'Saved' : 'Save'}</span>
                     </div>
-                    <button class="btn-control" onclick="shareArticle(\`${encodeURIComponent(shareMessage)}\`)" style="background: rgba(255,255,255,0.03);"><i class="fa-solid fa-share-nodes"></i> Share Article</button>
+                    <button class="btn-control" onclick="shareArticle(\`${encodeURIComponent(shareMessage)}\`)"><i class="fa-solid fa-share-nodes"></i> Share</button>
                     ${creatorControlsHTML}
                 </div>
 
@@ -1853,11 +3014,20 @@ async function loadPostsUI(data, sortBy = "latest") {
                     ${commentFormHTML}
                 </div>
             </div>`;
-        await loadComments(post.id);
+        commentPostIds.push(post.id);
     }
-    
-    const activePill = document.querySelector(".filter-pill.active");
-    if(activePill) activePill.click();
+
+    if (myGen !== renderGeneration) return;
+
+    box.innerHTML = fullHTML;
+    applyAllFilters();
+
+    for (const pid of commentPostIds) {
+        if (myGen !== renderGeneration) return;
+        await loadComments(pid);
+    }
+
+    if (myGen !== renderGeneration) return;
 
     const urlParams = new URLSearchParams(window.location.search);
     const targetPostId = urlParams.get('post');
@@ -1873,27 +3043,26 @@ async function loadPostsUI(data, sortBy = "latest") {
     }
 }
 
-window.openPublicProfile = async function(encName, encEmail) {
+window.openPublicProfile = async function(encName, encUserId) {
     const authorName = safeB64Decode(encName);
-    const authorEmail = safeB64Decode(encEmail).trim().toLowerCase();
+    const authorUserId = safeB64Decode(encUserId);
 
-    const banned = await isEmailBanned(authorEmail);
+    const banned = await isUserBanned(authorUserId);
     if (banned) {
         document.getElementById("banned-profile-modal").classList.add("active");
         return;
     }
 
-    if (currentUser && currentUser.email.toLowerCase() === authorEmail) {
+    if (currentUser && currentUser.id === authorUserId) {
         openProfileDashboard();
         return;
     }
 
-    document.getElementById("pub-user-name").innerText = authorName;
-    const avatarUrl = globalUserAvatars[authorEmail] || "https://via.placeholder.com/150/111/fff?text=User";
+    const avatarUrl = globalUserAvatars[authorUserId] || "https://via.placeholder.com/150/111/fff?text=User";
     document.getElementById("pub-avatar-img").src = avatarUrl;
 
-    const postsCount = globalUserPostCounts[authorEmail] || 0;
-    const likesCount = globalUserLikesCounts[authorEmail] || 0;
+    const postsCount = globalUserPostCounts[authorUserId] || 0;
+    const likesCount = globalUserLikesCounts[authorUserId] || 0;
 
     document.getElementById("pub-stat-posts").innerText = postsCount;
     document.getElementById("pub-stat-likes").innerText = likesCount;
@@ -1904,8 +3073,16 @@ window.openPublicProfile = async function(encName, encEmail) {
     const badgesBox = document.getElementById("pub-badges-container");
     badgesBox.innerHTML = "";
     
-    const teamRole = await getTeamMemberRole(authorEmail);
-    const contributorBadge = await getContributorBadge(authorEmail, likesCount);
+    const teamRole = await getTeamMemberRoleByUserId(authorUserId);
+    const contributorBadge = await getContributorBadge(authorUserId, likesCount);
+    const isVerifiedCreator = !!globalUserVerified[authorUserId] || !!teamRole;
+
+    if (isVerifiedCreator) {
+        document.getElementById("pub-user-name").innerHTML = `${authorName}${getBlueTickSVG()}`;
+        badgesBox.innerHTML += `<span class="badge">${getBlueTickSVG("sm")} Verified Creator</span>`;
+    } else {
+        document.getElementById("pub-user-name").innerText = authorName;
+    }
 
     if (teamRole) badgesBox.innerHTML += `<span class="badge-team"><i class="fa-solid ${teamRole.icon}"></i> ${teamRole.title}</span>`;
     if (contributorBadge) badgesBox.innerHTML += `<span class="badge-contributor"><i class="fa-solid ${contributorBadge.icon}"></i> ${contributorBadge.title}</span>`;
@@ -1933,14 +3110,14 @@ window.toggleBookmarkArticle = function(postId, encTitle) {
 
     if (index > -1) {
         saved.splice(index, 1);
-        alert("Article removed from Saved Articles.");
+        showTikTokToast("Removed", "Article removed from Saved Articles.");
         if(btn) {
             btn.classList.remove("saved");
             btn.querySelector("span").innerText = "Save";
         }
     } else {
         saved.push({ id: postId, title: safeB64Decode(encTitle) });
-        alert("Article saved to your Dashboard! 🔖");
+        showTikTokToast("Saved!", "Article added to your Dashboard.");
         if(btn) {
             btn.classList.add("saved");
             btn.querySelector("span").innerText = "Saved";
@@ -2062,6 +3239,7 @@ async function createPost(){
     if(!userDisplayName) return alert("Please save a Display Name first!");
     const title = document.getElementById("title").value.trim();
     const category = document.getElementById("category").value;
+    const gearTag = document.getElementById("gear-tag").value.trim();
     const content = document.getElementById("content").value.trim();
     const videoUrl = document.getElementById("video-url").value.trim();
     if(!title || !content) return alert("Please fill in all fields.");
@@ -2098,7 +3276,7 @@ async function createPost(){
     }
 
     if (editPostId) {
-        let updateData = { title, category, content, video_url: videoUrl, author_avatar: userAvatar };
+        let updateData = { title, category, gear_tag: gearTag, content, video_url: videoUrl, author_avatar: userAvatar };
         if (imageUrls.length > 0) {
             updateData.image_urls = imageUrls;
             updateData.image_url = imageUrls[0];
@@ -2116,6 +3294,7 @@ async function createPost(){
             author_email: currentUser.email, 
             author_avatar: userAvatar,
             category, 
+            gear_tag: gearTag,
             content, 
             video_url: videoUrl,
             image_urls: imageUrls,
@@ -2132,10 +3311,11 @@ async function createPost(){
             return;
         }
 
-        alert("🎉 Congratulations! Article published successfully!");
+        showTikTokToast("Published!", "Your article is now live.");
     }
 
     document.getElementById("title").value = "";
+    document.getElementById("gear-tag").value = "";
     document.getElementById("content").value = "";
     document.getElementById("video-url").value = "";
     clearSelectedImages();
@@ -2143,23 +3323,41 @@ async function createPost(){
     loadPosts();
 }
 
+// Fixed Pin / Unpin using secure server-side RPC
 async function togglePinPost(postId, currentPinnedStatus) {
-    if(!isAdminUser) return alert("Unauthorized access! Admin privileges required.");
-    const newStatus = !currentPinnedStatus;
-    const { error } = await supabase.from("posts").update({ is_pinned: newStatus }).eq("id", postId);
+    if (!currentUser) return alert("Please log in first.");
+    const stillAdmin = await checkAdminStatus(currentUser.email);
+    if (!stillAdmin) return alert("Unauthorized access! Admin privileges required.");
+
+    const newStatus = currentPinnedStatus === true ? false : true;
+    const { data, error } = await supabase.rpc("admin_toggle_pin_post", {
+        p_post_id: postId,
+        p_new_status: newStatus
+    });
+
     if (error) {
         alert("Error updating pinned status: " + error.message);
-    } else {
-        alert(newStatus ? "Article pinned to top!" : "Article unpinned.");
-        loadPosts();
+        return;
     }
+
+    if (!data) {
+        alert("Post not found.");
+        return;
+    }
+
+    const localPost = rawPostsData.find(p => p.id === postId);
+    if (localPost) localPost.is_pinned = newStatus;
+
+    showTikTokToast(newStatus ? "Pinned!" : "Unpinned", newStatus ? "Article pinned to top." : "Article unpinned.");
+    await loadPosts();
 }
 
-function triggerEditPost(id, encTitle, encCategory, encContent, videoUrl) {
+function triggerEditPost(id, encTitle, encCategory, encContent, videoUrl, encGear) {
     document.getElementById("title").value = safeB64Decode(encTitle);
     document.getElementById("category").value = safeB64Decode(encCategory);
     document.getElementById("content").value = safeB64Decode(encContent);
     document.getElementById("video-url").value = videoUrl || "";
+    document.getElementById("gear-tag").value = encGear ? safeB64Decode(encGear) : "";
     
     editPostId = id;
     document.getElementById("form-panel-title").innerText = "Edit Your Article 🔄";
@@ -2175,7 +3373,7 @@ async function deletePost(id) {
     loadPosts();
 }
 
-async function addComment(postId, authorEmail, encTitle){
+async function addComment(postId, encTitle){
     if(!currentUser) return alert("You must be logged in to comment!");
 
     const banned = await isEmailBanned(currentUser.email);
@@ -2203,7 +3401,6 @@ async function addComment(postId, authorEmail, encTitle){
         if(btn) btn.innerText = "Reply";
     } else {
         await supabase.from("comments").insert([{ post_id: postId, name: commenterName, user_id: currentUser.id, comment: commentText }]);
-        
         addNotification(`💬 ${commenterName} commented on article: "${articleTitle.substring(0, 20)}..."`);
     }
     
@@ -2216,6 +3413,7 @@ async function loadComments(postId){
     if(error) return console.log(error);
 
     const cBox = document.getElementById("comments-" + postId);
+    if (!cBox) return;
     cBox.innerHTML = "";
     if (!data) return;
 
@@ -2228,7 +3426,15 @@ async function loadComments(postId){
         }
     }
 
+    globalPostCommentCounts[postId] = uniqueComments.length;
+    const countEl = document.getElementById("ccount-" + postId);
+    if (countEl) countEl.innerText = uniqueComments.length;
+
+    let commentsHTML = "";
     for (const comment of uniqueComments) {
+        if (comment.user_id && comment.name && !globalUserNames[comment.user_id]) {
+            globalUserNames[comment.user_id] = comment.name;
+        }
         let commentControlsHTML = "";
         let canManageComment = currentUser && (comment.user_id === currentUser.id || comment.name === userDisplayName || isAdminUser);
         if (canManageComment) {
@@ -2241,15 +3447,27 @@ async function loadComments(postId){
             `;
         }
 
-        cBox.innerHTML += `
+        const cAvatar = globalUserAvatars[comment.user_id] || "https://via.placeholder.com/150/111/fff?text=User";
+        const isCommenterVerified = !!globalUserVerified[comment.user_id];
+        const cBlueTick = isCommenterVerified ? getBlueTickSVG("sm") : "";
+        const encCName = safeB64Encode(comment.name || "User");
+        const encCUserId = safeB64Encode(comment.user_id || "");
+
+        commentsHTML += `
             <div class="comment-node">
-                <div class="comment-content-left">
-                    <b>${comment.name}</b>: ${comment.comment}
+                <div class="comment-main-wrap">
+                    <img src="${cAvatar}" class="comment-avatar-btn" alt="${comment.name}" onclick="openPublicProfile('${encCName}', '${encCUserId}')" title="View Profile">
+                    <div>
+                        <span class="comment-author-name" onclick="openPublicProfile('${encCName}', '${encCUserId}')">${comment.name}${cBlueTick}</span>
+                        <div class="comment-text-line">${comment.comment}</div>
+                        <button type="button" class="comment-reply-btn" onclick="replyToComment(${postId}, '${encCName}')"><i class="fa-solid fa-reply"></i> Reply</button>
+                    </div>
                 </div>
                 ${commentControlsHTML}
             </div>
         `;
     }
+    cBox.innerHTML = commentsHTML;
 }
 
 window.triggerEditComment = function(postId, commentId, encComment) {
@@ -2321,13 +3539,13 @@ window.switchDashTab = function(tabName) {
 window.openProfileDashboard = async function() {
     if (!currentUser) return alert("Please log in to view dashboard.");
     
-    document.getElementById("dash-user-name").innerText = userDisplayName || currentUser.email.split('@')[0];
+    const displayName = userDisplayName || currentUser.email.split('@')[0];
     document.getElementById("dash-user-email").innerText = currentUser.email;
     
     const userAvatar = currentUser.user_metadata?.avatar_url || "https://via.placeholder.com/150/111/fff?text=User";
     document.getElementById("dash-avatar-img").src = userAvatar;
 
-    const { data: userPosts } = await supabase.from("posts").select("likes").eq("author_email", currentUser.email);
+    const { data: userPosts } = await supabase.from("public_posts").select("likes").eq("user_id", currentUser.id);
     const postCount = userPosts ? userPosts.length : 0;
     const totalLikes = userPosts ? userPosts.reduce((sum, p) => sum + (p.likes || 0), 0) : 0;
 
@@ -2364,7 +3582,15 @@ window.openProfileDashboard = async function() {
     badgesBox.innerHTML = "";
     
     const teamRole = await getTeamMemberRole(currentUser.email);
-    const contributorBadge = await getContributorBadge(currentUser.email, totalLikes);
+    const contributorBadge = await getContributorBadge(currentUser.id, totalLikes);
+    const isVerifiedCreator = !!globalUserVerified[currentUser.id] || !!teamRole;
+
+    if (isVerifiedCreator) {
+        document.getElementById("dash-user-name").innerHTML = `${displayName}${getBlueTickSVG()}`;
+        badgesBox.innerHTML += `<span class="badge">${getBlueTickSVG("sm")} Verified Creator</span>`;
+    } else {
+        document.getElementById("dash-user-name").innerText = displayName;
+    }
 
     if (teamRole) badgesBox.innerHTML += `<span class="badge-team"><i class="fa-solid ${teamRole.icon}"></i> ${teamRole.title}</span>`;
     if (contributorBadge) badgesBox.innerHTML += `<span class="badge-contributor"><i class="fa-solid ${contributorBadge.icon}"></i> ${contributorBadge.title}</span>`;
@@ -2413,7 +3639,7 @@ window.uploadProfilePicture = async function(event) {
     if (updateError) {
         alert("Error saving profile picture: " + updateError.message);
     } else {
-        await supabase.from("posts").update({ author_avatar: newAvatarUrl }).eq("author_email", currentUser.email);
+        await supabase.from("posts").update({ author_avatar: newAvatarUrl }).eq("user_id", currentUser.id);
         alert("🎉 Profile picture updated successfully! Task Completed! (+20 XP)");
         await updateUI(true);
         openProfileDashboard();

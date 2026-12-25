@@ -337,6 +337,27 @@ const client = createClient(supabaseUrl, supabaseKey, {
 let rating = 0;
 let editModeId = null;
 
+function getMyReviewIds() {
+    try {
+        return JSON.parse(localStorage.getItem("nfd_my_review_ids") || "[]");
+    } catch (e) {
+        return [];
+    }
+}
+
+function addMyReviewId(id) {
+    const ids = getMyReviewIds();
+    if (!ids.includes(id)) {
+        ids.push(id);
+        localStorage.setItem("nfd_my_review_ids", JSON.stringify(ids));
+    }
+}
+
+function removeMyReviewId(id) {
+    const ids = getMyReviewIds().filter(itemId => itemId !== id);
+    localStorage.setItem("nfd_my_review_ids", JSON.stringify(ids));
+}
+
 // 🔗 BACK BUTTON FUNCTION (Directly redirects to index.html)
 function goBack(){ 
     window.location.href = "index.html"; 
@@ -365,22 +386,32 @@ async function saveReview(){
     }
 
     if (editModeId) {
-        const { error } = await client
-        .from("feedbacks")
-        .update({ name: name, review: review, rating: rating })
-        .eq("id", editModeId);
+        const { data, error } = await client.rpc("update_feedback", {
+            p_id: editModeId,
+            p_name: name,
+            p_review: review,
+            p_rating: rating,
+            p_owner_token: token
+        });
 
         if(error) { alert("RLS Error: " + error.message); return; }
+        if(!data) { alert("You can only edit your own review!"); return; }
         alert("Review Updated!");
         editModeId = null;
         document.getElementById("submitBtn").innerHTML = '<i class="fa-solid fa-paper-plane" style="margin-right: 8px;"></i> Post Review';
     } else {
         // NOTE: 'verified' is NOT passed here, so it defaults to false/null in Supabase until you check it from your database dashboard.
-        const { error } = await client
-        .from("feedbacks")
-        .insert([{ name: name, review: review, rating: rating, owner_token: token }]);
+        const { data, error } = await client.rpc("insert_feedback", {
+            p_name: name,
+            p_review: review,
+            p_rating: rating,
+            p_owner_token: token
+        });
 
         if(error) { alert("RLS Error: " + error.message); return; }
+        if(data) {
+            addMyReviewId(data);
+        }
         alert("Review Posted! It will display as verified once approved.");
     }
 
@@ -401,25 +432,28 @@ function triggerEdit(id, name, review, currentRating) {
 async function deleteReview(id) {
     if (!confirm("Are you sure you want to delete this review?")) return;
 
-    const { error } = await client
-    .from("feedbacks")
-    .delete()
-    .eq("id", id);
+    const { data, error } = await client.rpc("delete_feedback", {
+        p_id: id,
+        p_owner_token: token
+    });
 
     if (error) { alert("RLS Error: " + error.message); return; }
+    if (!data) { alert("You can only delete your own review!"); return; }
     
+    removeMyReviewId(id);
     alert("Review Deleted!");
     location.reload();
 }
 
 async function loadReviews(){
     const { data, error } = await client
-    .from("feedbacks")
+    .from("public_feedbacks")
     .select("*")
     .order("id", {ascending: false});
 
     if (error || !data) return;
 
+    let myIds = getMyReviewIds();
     let totalReviews = data.length;
     let avgRating = totalReviews > 0 ? (data.reduce((acc, item) => acc + (item.rating || 0), 0) / totalReviews).toFixed(1) : "0.0";
     
@@ -440,7 +474,7 @@ async function loadReviews(){
         ` : "";
 
         let actionButtons = "";
-        if (item.owner_token && item.owner_token === token) {
+        if (myIds.includes(item.id)) {
             actionButtons = `
                 <div class="action-buttons">
                     <button class="btn-action btn-edit" onclick="triggerEdit(${item.id}, '${item.name.replace(/'/g, "\\'")}', '${item.review.replace(/'/g, "\\'")}', ${item.rating})"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
