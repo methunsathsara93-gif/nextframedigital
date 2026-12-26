@@ -1433,6 +1433,7 @@ function triggerAuthAnim(elId) {
 function clearRecoveryUI() {
     isPasswordRecoveryMode = false;
     isRecoveryFlowActive = false;
+    try { sessionStorage.removeItem("pw_recovery_pending"); } catch (_) {}
     document.getElementById("reset-password-actions")?.classList.add("hidden");
     const newPwEl = document.getElementById("new-password-input");
     if (newPwEl) newPwEl.value = "";
@@ -1443,6 +1444,7 @@ function clearRecoveryUI() {
 function openRecoveryFormUI() {
     isPasswordRecoveryMode = true;
     isRecoveryFlowActive = true;
+    try { sessionStorage.setItem("pw_recovery_pending", "1"); } catch (_) {}
     document.getElementById("auth-logged-out").classList.remove("hidden");
     document.getElementById("auth-logged-in").classList.add("hidden");
     document.getElementById("main-auth-inputs").classList.add("hidden");
@@ -2090,12 +2092,29 @@ const hasSignupConfirmHint =
     hashParams.get("type") === "signup" ||
     queryParams.get("type") === "signup";
 const recoveryErrorCode = hashParams.get("error_code") || queryParams.get("error");
+let hasPendingRecovery = false;
+try { hasPendingRecovery = sessionStorage.getItem("pw_recovery_pending") === "1"; } catch (_) {}
+let recoveryAborted = false;
 
 if (recoveryErrorCode) {
     setTimeout(() => showTikTokToast("Link Expired", "Please request a new link from Forgot? or Sign Up."), 200);
 }
 if (hasRecoveryHint) {
     openRecoveryFormUI();
+} else if (hasPendingRecovery) {
+    // User refreshed, reloaded, or navigated back without submitting a new password
+    recoveryAborted = true;
+    try { sessionStorage.removeItem("pw_recovery_pending"); } catch (_) {}
+    isPasswordRecoveryMode = false;
+    isRecoveryFlowActive = false;
+    supabase.auth.signOut().finally(() => {
+        currentUser = null;
+        userDisplayName = "";
+        isAdminUser = false;
+        updateUI(false);
+        toggleAuthMode('login');
+        showTikTokToast("Reset Cancelled", "Please request a new password reset link and try again.");
+    });
 }
 
 supabase.auth.onAuthStateChange(async (event, session) => {
@@ -2112,6 +2131,15 @@ supabase.auth.onAuthStateChange(async (event, session) => {
         updateUI(false);
         if (wasLoggedIn) showRemovalNoticeModal();
         await loadPosts();
+        return;
+    }
+
+    if (session && recoveryAborted) {
+        recoveryAborted = false;
+        await supabase.auth.signOut();
+        currentUser = null; userDisplayName = ""; isAdminUser = false;
+        updateUI(false);
+        toggleAuthMode('login');
         return;
     }
 
@@ -2425,7 +2453,8 @@ async function handlePasswordUpdate() {
     }, 1200);
 }
 
-function cancelResetMode() {
+async function cancelResetMode() {
+    const wasRecovery = isPasswordRecoveryMode || isRecoveryFlowActive;
     clearRecoveryUI();
     document.getElementById("main-auth-inputs").classList.remove("hidden");
     document.getElementById("auth-action-buttons").classList.remove("hidden");
@@ -2435,7 +2464,15 @@ function cancelResetMode() {
     document.getElementById("signup-display-name").value = "";
     const signupStatusEl = document.getElementById("signup-name-status");
     if (signupStatusEl) { signupStatusEl.textContent = ""; signupStatusEl.className = "name-availability-msg"; }
-    updateUI(!!currentUser, false);
+    if (wasRecovery) {
+        await supabase.auth.signOut();
+        currentUser = null; userDisplayName = ""; isAdminUser = false;
+        updateUI(false, false);
+        toggleAuthMode('login');
+        showTikTokToast("Reset Cancelled", "Please request a new reset link if needed.");
+    } else {
+        updateUI(!!currentUser, false);
+    }
 }
 
 async function handleLogout() { 
@@ -2574,35 +2611,52 @@ function handleDeepLinks() {
     const targetCreator = urlParams.get('creator');
 
     if (targetPostId) {
-        deepLinkHandled = true;
-        setTimeout(() => {
-            window.jumpToPost(targetPostId);
-        }, 350);
+        const cleanPostId = targetPostId.trim();
+        const targetEl = document.getElementById(`post-card-${cleanPostId}`);
+        if (targetEl) {
+            deepLinkHandled = true;
+            setTimeout(() => {
+                window.jumpToPost(cleanPostId);
+            }, 250);
+        }
     } else if (targetCreator) {
-        deepLinkHandled = true;
-        setTimeout(() => {
-            const needle = decodeURIComponent(targetCreator).trim();
-            const needleLower = needle.toLowerCase();
-            let matchedUid = "";
-            let matchedName = needle;
+        const needle = decodeURIComponent(targetCreator).trim();
+        const needleLower = needle.toLowerCase();
+        let matchedUid = "";
+        let matchedName = needle;
 
-            if (globalUserNames[needle]) {
-                matchedUid = needle;
-                matchedName = globalUserNames[needle];
-            } else {
-                const foundEntry = Object.entries(globalUserNames).find(([uid, name]) =>
-                    uid === needle || (name && name.toLowerCase() === needleLower)
-                );
-                if (foundEntry) {
-                    matchedUid = foundEntry[0];
-                    matchedName = foundEntry[1];
-                }
+        // 1. Check globalUserNames map
+        if (globalUserNames[needle]) {
+            matchedUid = needle;
+            matchedName = globalUserNames[needle];
+        } else {
+            const foundEntry = Object.entries(globalUserNames).find(([uid, name]) =>
+                uid === needle || (name && name.toLowerCase() === needleLower)
+            );
+            if (foundEntry) {
+                matchedUid = foundEntry[0];
+                matchedName = foundEntry[1];
             }
+        }
 
-            if (matchedUid) {
+        // 2. Fallback: search directly in rawPostsData
+        if (!matchedUid && rawPostsData.length > 0) {
+            const foundPost = rawPostsData.find(p =>
+                String(p.user_id || "") === needle ||
+                (p.author && p.author.trim().toLowerCase() === needleLower)
+            );
+            if (foundPost) {
+                matchedUid = String(foundPost.user_id || "");
+                matchedName = foundPost.author || needle;
+            }
+        }
+
+        if (matchedUid) {
+            deepLinkHandled = true;
+            setTimeout(() => {
                 window.openPublicProfile(safeB64Encode(matchedName), safeB64Encode(matchedUid));
-            }
-        }, 350);
+            }, 250);
+        }
     }
 }
 
