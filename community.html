@@ -13,7 +13,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
 <style>
 :root {
@@ -108,11 +107,9 @@ nav h1 span{background: var(--accent-gradient); -webkit-background-clip: text; -
 .notif-item { font-size: 12px; padding: 8px 0; border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
 .notif-item:last-child { border-bottom: none; }
 
-/* Reddit-style comfortable reading container */
 .container{max-width:860px;margin:28px auto;padding:0 16px;}
 .main-layout { display: flex; flex-direction: column; gap: 18px; }
 
-/* Polished Logged-in Account Card */
 .user-info {
     background: linear-gradient(135deg, rgba(255,77,0,0.06) 0%, rgba(255,255,255,0.02) 100%);
     padding: 18px;
@@ -414,7 +411,6 @@ button:hover {
     box-shadow: 0 4px 14px rgba(255, 77, 0, 0.25);
 }
 
-/* Reddit-style clean readable post card */
 .post-card {
     background: var(--bg-card);
     padding: 22px 26px;
@@ -470,7 +466,6 @@ button:hover {
     aspect-ratio: 1 / 1;
 }
 
-/* ✅ WhatsApp / Meta style scalloped Blue Tick SVG */
 .wa-verified-icon {
     display: inline-block;
     width: 16px;
@@ -537,7 +532,6 @@ body.light-theme .gear-tag-chip {
     color: #ffaa00; font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 20px;
 }
 
-/* Long-form reading friendly typography + Read more */
 .post-body-wrap {
     position: relative;
     margin-bottom: 16px;
@@ -647,7 +641,6 @@ body.light-theme .gear-tag-chip {
 }
 .photo-watermark span { color: var(--accent); }
 
-/* ✅ Facebook-Style Animated Reaction Picker */
 .reaction-picker-wrap {
     position: relative;
     display: inline-flex;
@@ -750,7 +743,6 @@ body.light-theme .reaction-picker-popup {
 }
 .pop-anim { animation: popBounce 0.35s ease; }
 
-/* ✅ Reaction Breakdown Modal Tabs & List */
 .reactor-tabs {
     display: flex;
     gap: 6px;
@@ -814,7 +806,6 @@ body.light-theme .reaction-picker-popup {
     font-size: 19px;
 }
 
-/* ✅ TikTok-style Report Modal Reasons & Success Toast */
 .report-reason-grid {
     display: flex;
     flex-direction: column;
@@ -921,7 +912,6 @@ body.light-theme .report-reason-opt {
     line-height: 1.4;
 }
 
-/* Reddit-style compact action bar */
 .actions-footer {
     display: flex;
     gap: 8px;
@@ -1034,7 +1024,6 @@ body.light-theme .comment-count-pill {
 .tag-click { color: var(--accent); cursor: pointer; font-weight: 600; }
 .tag-click:hover { text-decoration: underline; }
 
-/* Floating Scroll-to-Top Button */
 #scroll-top-btn {
     position: fixed;
     bottom: 22px;
@@ -1185,31 +1174,22 @@ body.light-theme .comment-count-pill {
                 <div id="main-auth-inputs">
                     <input id="auth-email" type="email" placeholder="Email Address">
                     
+                    <div id="signup-display-name-field">
+                        <input id="signup-display-name" type="text" placeholder="Unique Creator Display Name" oninput="checkNameAvailabilityLive('signup-display-name', 'signup-name-status', false)">
+                        <div id="signup-name-status" class="name-availability-msg"></div>
+                    </div>
+
                     <div class="password-field-wrapper">
                         <input id="auth-password" type="password" placeholder="Password">
                         <i class="fa-solid fa-eye toggle-password-eye" onclick="togglePasswordVisibility('auth-password', this)"></i>
                     </div>
 
-                    <div id="signup-confirm-password-block" class="hidden">
+                    <div id="signup-confirm-password-block">
                         <div class="password-field-wrapper">
                             <input id="auth-confirm-password" type="password" placeholder="Confirm Password">
                             <i class="fa-solid fa-eye toggle-password-eye" onclick="togglePasswordVisibility('auth-confirm-password', this)"></i>
                         </div>
                     </div>
-                </div>
-                
-                <div id="verification-otp-box" class="hidden" style="margin: 12px 0; padding: 18px; background: rgba(0,0,0,0.6); border-radius: 12px; border: 1px solid var(--accent);">
-                    <p id="otp-message-text" style="margin:0 0 10px 0; color: #00daff; font-size:13px; font-weight: 600;">📬 Enter the 6-Digit Code sent to your email:</p>
-                    <input id="verification-token" placeholder="X X X X X X" style="text-align: center; font-size: 18px; letter-spacing: 5px;">
-                    
-                    <div id="signup-display-name-block" class="hidden" style="margin-top: 12px;">
-                        <p style="margin:0 0 6px 0; color: var(--accent); font-size:12px; font-weight: 600;">✨ Enter Your Unique Creator Display Name (Required):</p>
-                        <input id="signup-display-name" type="text" placeholder="Unique Creator Name..." required oninput="checkNameAvailabilityLive('signup-display-name', 'signup-name-status', false)">
-                        <div id="signup-name-status" class="name-availability-msg"></div>
-                    </div>
-
-                    <button id="btn-verify-signup" onclick="handleVerifyOTP()" class="hidden" style="background:#00ff88; color:#000; width: 100%; margin-top:12px;">Verify & Complete Sign Up</button>
-                    <button id="btn-verify-reset" onclick="handleVerifyResetOTP()" class="hidden" style="width: 100%; margin-top:12px;">Verify Recovery Code</button>
                 </div>
 
                 <div id="reset-password-actions" class="hidden">
@@ -1218,7 +1198,7 @@ body.light-theme .comment-count-pill {
                         <input id="new-password-input" type="password" placeholder="New Password (At least 6 chars)">
                         <i class="fa-solid fa-eye toggle-password-eye" onclick="togglePasswordVisibility('new-password-input', this)"></i>
                     </div>
-                    <button onclick="handlePasswordUpdate()" style="background: #00ff88; color: #000; width: 100%; margin-top: 8px;">Save New Password</button>
+                    <button id="btn-save-new-password" onclick="handlePasswordUpdate()" style="background: #00ff88; color: #000; width: 100%; margin-top: 8px;">Save New Password</button>
                     <button onclick="cancelResetMode()" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); width: 100%; margin-top: 8px;">Cancel</button>
                 </div>
 
@@ -1355,12 +1335,10 @@ body.light-theme .comment-count-pill {
 
 </div>
 
-<!-- Scroll-to-Top Floating Button -->
 <button id="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top">
     <i class="fa-solid fa-arrow-up"></i>
 </button>
 
-<!-- Reactions Breakdown Modal (Shows who reacted with each emoji) -->
 <div id="reactions-modal" class="modal-overlay" onclick="if(event.target === this) closeReactionsModal()">
     <div class="dashboard-modal" style="max-width: 440px;">
         <h3>
@@ -1372,7 +1350,6 @@ body.light-theme .comment-count-pill {
     </div>
 </div>
 
-<!-- TikTok-Style Centered Report Post Modal -->
 <div id="report-post-modal" class="modal-overlay" onclick="if(event.target === this) closeReportModal()">
     <div class="dashboard-modal" style="max-width: 460px;">
         <h3>
@@ -1419,7 +1396,6 @@ body.light-theme .comment-count-pill {
     </div>
 </div>
 
-<!-- TikTok-Style Centered Success Pop-up Toast -->
 <div id="tiktok-toast" class="tiktok-toast-overlay">
     <div class="tiktok-toast-card">
         <div class="tiktok-toast-icon"><i class="fa-solid fa-check"></i></div>
@@ -1428,7 +1404,6 @@ body.light-theme .comment-count-pill {
     </div>
 </div>
 
-<!-- 👤 Own Profile Modal -->
 <div id="profile-dashboard-modal" class="modal-overlay">
     <div class="dashboard-modal">
         <h3>
@@ -1509,7 +1484,6 @@ body.light-theme .comment-count-pill {
     </div>
 </div>
 
-<!-- 👤 External Public Profile Modal -->
 <div id="public-profile-modal" class="modal-overlay">
     <div class="dashboard-modal">
         <h3>
@@ -1544,7 +1518,6 @@ body.light-theme .comment-count-pill {
     </div>
 </div>
 
-<!-- 🚫 Public Banned Creator Notice Modal -->
 <div id="banned-profile-modal" class="modal-overlay">
     <div class="dashboard-modal">
         <h3>
@@ -1577,7 +1550,6 @@ body.light-theme .comment-count-pill {
     </div>
 </div>
 
-<!-- ⚠️ Account Removal / Community Guidelines Notice Modal -->
 <div id="removal-notice-modal" class="modal-overlay">
     <div class="dashboard-modal">
         <h3>
@@ -1628,16 +1600,12 @@ body.light-theme .comment-count-pill {
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
-const EMAILJS_PUBLIC_KEY = "BfYhVgEzC9u9r-Zmm"; 
-const EMAILJS_SERVICE_ID = "service_gvkx9i8"; 
-const EMAILJS_SIGNUP_TEMPLATE_ID = "template_lfamcep"; 
-const EMAILJS_RESET_TEMPLATE_ID = "template_k5twnpu"; 
-
 const supabaseUrl = "https://xyclocphoiptjekwfjnc.supabase.co";
 const supabaseKey = "sb_publishable_M4-FbzuUKIxiBmRJicI1jA_zoCu9-IV";
 
-emailjs.init(EMAILJS_PUBLIC_KEY);
 const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+const ADMIN_EMAILS = ["methun2008216@gmail.com"];
 
 const REACTION_MAP = {
     love:  { emoji: "❤️", label: "Love" },
@@ -1655,11 +1623,11 @@ let editCommentId = null;
 let globalUserPostCounts = {}; 
 let globalUserLikesCounts = {}; 
 let globalUserAvatars = {};
-let globalUserNames = {}; // Public display names only (never emails)
+let globalUserNames = {};
 let globalUserVerified = {};
 let globalPostCommentCounts = {};
-let globalPostReactions = {}; // { postId: { counts: {fire: 1}, total: 1, myEmoji: 'fire', reactors: [{user_id, emoji}] } }
-let reactionsFetchGen = 0; // Prevents double-counting race conditions
+let globalPostReactions = {};
+let reactionsFetchGen = 0;
 let currentReportPostId = null;
 let selectedReportReason = "";
 let currentReactionsModalPostId = null;
@@ -1669,13 +1637,84 @@ let activeCategory = 'all';
 let isAdminUser = false;
 let nameCheckTimers = {};
 let renderGeneration = 0;
-let isPendingSignupOTP = false; // Blocks auto-login until OTP is verified
-let isPasswordRecoveryMode = false; // Server-side SMTP recovery flow
+let isPasswordRecoveryMode = false;
+let isRecoveryFlowActive = false;
 
 function safeB64Encode(str) { return btoa(unescape(encodeURIComponent(str))); }
 function safeB64Decode(str) { return decodeURIComponent(escape(atob(str))); }
 
-// Format Post Date nicely ("Just now", "5m ago", "2h ago", "Dec 25, 2026")
+function normalizeDisplayName(rawName) {
+    if (!rawName) return "";
+    return rawName.trim().replace(/\s+/g, " ");
+}
+
+function clearRecoveryUI() {
+    isPasswordRecoveryMode = false;
+    isRecoveryFlowActive = false;
+    document.getElementById("reset-password-actions")?.classList.add("hidden");
+    const newPwEl = document.getElementById("new-password-input");
+    if (newPwEl) newPwEl.value = "";
+    const titleEl = document.getElementById("auth-title");
+    if (titleEl) titleEl.innerText = "Community Portal";
+}
+
+function openRecoveryFormUI() {
+    isPasswordRecoveryMode = true;
+    isRecoveryFlowActive = true;
+    document.getElementById("auth-logged-out").classList.remove("hidden");
+    document.getElementById("auth-logged-in").classList.add("hidden");
+    document.getElementById("main-auth-inputs").classList.add("hidden");
+    document.getElementById("auth-action-buttons").classList.add("hidden");
+    document.getElementById("auth-title").innerText = "Set New Password";
+    document.getElementById("reset-password-actions").classList.remove("hidden");
+    document.getElementById("auth-section")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (window.location.hash || window.location.search.includes("code=") || window.location.search.includes("type=recovery")) {
+        const cleanUrl = `${window.location.origin}${window.location.pathname}${window.location.search.replace(/([?&])(code|type|error|error_code|error_description)=[^&]*/g, "").replace(/^&/, "?")}`;
+        window.history.replaceState({}, document.title, cleanUrl);
+    }
+}
+
+async function ensureProfileRowSynced(user) {
+    if (!user) return "";
+
+    let resolvedName = normalizeDisplayName(user.user_metadata?.display_name || "");
+
+    const { data: existingProfile, error: readError } = await supabase
+        .from("profiles")
+        .select("display_name")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (!readError && existingProfile?.display_name) {
+        resolvedName = normalizeDisplayName(existingProfile.display_name);
+    }
+
+    if (!resolvedName) {
+        userDisplayName = "";
+        return "";
+    }
+
+    userDisplayName = resolvedName;
+
+    if (!existingProfile || normalizeDisplayName(existingProfile.display_name || "") !== resolvedName) {
+        const { error: upsertError } = await supabase
+            .from("profiles")
+            .upsert(
+                { id: user.id, email: user.email, display_name: resolvedName },
+                { onConflict: "id" }
+            );
+        if (upsertError) {
+            console.error("Profile sync error:", upsertError);
+        }
+    }
+
+    if (normalizeDisplayName(user.user_metadata?.display_name || "") !== resolvedName) {
+        await supabase.auth.updateUser({ data: { display_name: resolvedName } });
+    }
+
+    return resolvedName;
+}
+
 function formatPostDate(isoStr) {
     if (!isoStr) return "";
     const date = new Date(isoStr);
@@ -1688,7 +1727,6 @@ function formatPostDate(isoStr) {
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-// WhatsApp / Meta style scalloped star-burst Blue Tick SVG
 function getBlueTickSVG(sizeClass = "") {
     return `<svg class="wa-verified-icon ${sizeClass}" viewBox="0 0 24 24" aria-label="Verified" role="img">
         <path fill="#1877f2" d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484z"/>
@@ -1703,7 +1741,6 @@ function getReadingTime(text) {
     return `${mins} min read`;
 }
 
-// Show TikTok-style centered toast pop-up
 let toastTimer = null;
 function showTikTokToast(title, msg) {
     const overlay = document.getElementById("tiktok-toast");
@@ -1716,14 +1753,13 @@ function showTikTokToast(title, msg) {
     }, 2400);
 }
 
-// Fetch all reactions atomically (FIXES the 1 -> 2 double count bug!)
 async function fetchPostReactions() {
     const myGen = ++reactionsFetchGen;
     const { data, error } = await supabase.from("post_reactions").select("post_id, user_id, emoji");
     if (error || !data || myGen !== reactionsFetchGen) return;
 
     const freshMap = {};
-    const seenPair = new Set(); // Extra guarantee: one reaction per (post_id, user_id)
+    const seenPair = new Set();
 
     data.forEach(r => {
         const pairKey = `${r.post_id}_${r.user_id}`;
@@ -1776,7 +1812,6 @@ function buildReactionBarHTML(postId) {
     `;
 }
 
-// Open Reactions Breakdown Modal with tabs per emoji
 window.openReactionsModal = function(postId, e) {
     if (e) e.stopPropagation();
     currentReactionsModalPostId = postId;
@@ -1891,7 +1926,6 @@ window.setPostReaction = async function(postId, emojiKey, e) {
     }
 };
 
-// Quick reply to a comment
 window.replyToComment = function(postId, encName) {
     if (!currentUser) return alert("Please log in to reply!");
     const name = safeB64Decode(encName);
@@ -1902,7 +1936,6 @@ window.replyToComment = function(postId, encName) {
     input.scrollIntoView({ behavior: "smooth", block: "center" });
 };
 
-// Centered TikTok-style Report Modal
 window.reportPost = function(postId) {
     if (!currentUser) return alert("Please log in to report a post.");
     currentReportPostId = postId;
@@ -1953,7 +1986,6 @@ window.submitPostReport = async function() {
     }
 };
 
-// Show/hide scroll-to-top button
 window.addEventListener("scroll", () => {
     const btn = document.getElementById("scroll-top-btn");
     if (!btn) return;
@@ -1961,7 +1993,6 @@ window.addEventListener("scroll", () => {
     else btn.classList.remove("show");
 });
 
-// Expand/Collapse Read more on long articles
 window.toggleReadMore = function(postId) {
     const bodyEl = document.getElementById(`post-body-${postId}`);
     const fadeEl = document.getElementById(`post-fade-${postId}`);
@@ -2026,17 +2057,20 @@ window.togglePasswordVisibility = function(inputId, eyeIcon) {
 window.toggleAuthMode = function(mode) {
     currentAuthMode = mode;
     const confirmBlock = document.getElementById("signup-confirm-password-block");
+    const displayNameField = document.getElementById("signup-display-name-field");
     const btnSignup = document.getElementById("btn-show-signup");
     const btnLogin = document.getElementById("btn-show-login");
 
     if (mode === 'signup') {
         confirmBlock.classList.remove("hidden");
+        displayNameField.classList.remove("hidden");
         btnSignup.style.background = "var(--accent-gradient)";
         btnLogin.style.background = "rgba(255,255,255,0.05)";
         btnSignup.setAttribute("onclick", "handleSignUp()");
         btnLogin.setAttribute("onclick", "toggleAuthMode('login')");
     } else {
         confirmBlock.classList.add("hidden");
+        displayNameField.classList.add("hidden");
         btnLogin.style.background = "var(--accent-gradient)";
         btnSignup.style.background = "rgba(255,255,255,0.05)";
         btnLogin.setAttribute("onclick", "handleLogin()");
@@ -2049,7 +2083,12 @@ async function checkAdminStatus(email) {
         isAdminUser = false;
         return false;
     }
-    const role = await getTeamMemberRole(email);
+    const lowerEmail = email.trim().toLowerCase();
+    if (ADMIN_EMAILS.includes(lowerEmail)) {
+        isAdminUser = true;
+        return true;
+    }
+    const role = await getTeamMemberRole(lowerEmail);
     isAdminUser = !!role;
     return isAdminUser;
 }
@@ -2146,15 +2185,27 @@ async function isUserBanned(userId) {
 }
 
 async function isDisplayNameTaken(nameToCheck, excludeUserId = null) {
+    const normalized = normalizeDisplayName(nameToCheck);
     const { data, error } = await supabase.rpc('is_display_name_taken', {
-        name_to_check: nameToCheck,
+        name_to_check: normalized,
         current_user_id: excludeUserId
     });
     if (error) {
         console.error("Name uniqueness check error:", error);
         throw new Error("Could not verify name availability. Please try again.");
     }
-    return data === true;
+    if (data === true) return true;
+
+    const targetLower = normalized.toLowerCase();
+    const excludeLower = (excludeUserId && currentUser && currentUser.id === excludeUserId)
+        ? normalizeDisplayName(userDisplayName).toLowerCase()
+        : null;
+    return Object.values(globalUserNames).some(existing => {
+        const normExisting = normalizeDisplayName(existing).toLowerCase();
+        if (!normExisting) return false;
+        if (excludeLower && normExisting === excludeLower) return false;
+        return normExisting === targetLower;
+    });
 }
 
 window.checkNameAvailabilityLive = function(inputId, statusId, excludeCurrentUser = false) {
@@ -2162,15 +2213,22 @@ window.checkNameAvailabilityLive = function(inputId, statusId, excludeCurrentUse
     const statusEl = document.getElementById(statusId);
     if (!inputEl || !statusEl) return;
 
-    const rawName = inputEl.value.trim();
+    const rawName = inputEl.value;
+    const normalizedName = normalizeDisplayName(rawName);
 
     if (nameCheckTimers[inputId]) {
         clearTimeout(nameCheckTimers[inputId]);
     }
 
-    if (!rawName) {
+    if (!normalizedName) {
         statusEl.textContent = "";
         statusEl.className = "name-availability-msg";
+        return;
+    }
+
+    if (rawName !== normalizedName) {
+        statusEl.textContent = "⚠️ Extra or leading/trailing spaces are not allowed.";
+        statusEl.className = "name-availability-msg taken";
         return;
     }
 
@@ -2179,13 +2237,13 @@ window.checkNameAvailabilityLive = function(inputId, statusId, excludeCurrentUse
 
     nameCheckTimers[inputId] = setTimeout(async () => {
         try {
-            const currentVal = inputEl.value.trim();
-            if (currentVal !== rawName) return;
+            const currentNorm = normalizeDisplayName(inputEl.value);
+            if (currentNorm !== normalizedName) return;
 
             const excludeId = (excludeCurrentUser && currentUser) ? currentUser.id : null;
-            const taken = await isDisplayNameTaken(rawName, excludeId);
+            const taken = await isDisplayNameTaken(normalizedName, excludeId);
 
-            if (inputEl.value.trim() !== rawName) return;
+            if (normalizeDisplayName(inputEl.value) !== normalizedName) return;
 
             if (taken) {
                 statusEl.textContent = "❌ This name is already taken. Please choose another.";
@@ -2195,7 +2253,7 @@ window.checkNameAvailabilityLive = function(inputId, statusId, excludeCurrentUse
                 statusEl.className = "name-availability-msg available";
             }
         } catch (err) {
-            if (inputEl.value.trim() !== rawName) return;
+            if (normalizeDisplayName(inputEl.value) !== normalizedName) return;
             statusEl.textContent = "⚠️ Could not check availability right now.";
             statusEl.className = "name-availability-msg taken";
         }
@@ -2230,29 +2288,23 @@ supabase
     })
     .subscribe();
 
-supabase.auth.onAuthStateChange(async (event, session) => {
-    // Server-side SMTP Password Recovery link opened
-    if (event === 'PASSWORD_RECOVERY' && session) {
-        isPasswordRecoveryMode = true;
-        currentUser = session.user;
-        document.getElementById("auth-logged-out").classList.remove("hidden");
-        document.getElementById("auth-logged-in").classList.add("hidden");
-        document.getElementById("main-auth-inputs").classList.add("hidden");
-        document.getElementById("auth-action-buttons").classList.add("hidden");
-        document.getElementById("verification-otp-box").classList.add("hidden");
-        document.getElementById("auth-title").innerText = "Set New Password";
-        document.getElementById("reset-password-actions").classList.remove("hidden");
-        return;
-    }
+const rawHash = window.location.hash || "";
+const hashParams = new URLSearchParams(rawHash.replace(/^#/, ""));
+const queryParams = new URLSearchParams(window.location.search);
+const hasRecoveryHint = hashParams.get("type") === "recovery" || queryParams.get("type") === "recovery" || !!queryParams.get("code");
+const recoveryErrorCode = hashParams.get("error_code") || queryParams.get("error");
 
-    // STRICT OTP GATE: Never auto-login while user is completing Sign Up OTP verification
-    if (isPendingSignupOTP || sessionStorage.getItem("pending_signup_otp")) {
-        currentUser = null;
-        userDisplayName = "";
-        isAdminUser = false;
-        if (session) {
-            await supabase.auth.signOut();
-        }
+if (recoveryErrorCode) {
+    setTimeout(() => showTikTokToast("Link Expired", "Please request a new link from Forgot? or Sign Up."), 200);
+}
+if (hasRecoveryHint) {
+    openRecoveryFormUI();
+}
+
+supabase.auth.onAuthStateChange(async (event, session) => {
+    if (event === 'PASSWORD_RECOVERY' && session) {
+        currentUser = session.user;
+        openRecoveryFormUI();
         return;
     }
 
@@ -2261,49 +2313,68 @@ supabase.auth.onAuthStateChange(async (event, session) => {
         currentUser = null;
         userDisplayName = "";
         isAdminUser = false;
+        clearRecoveryUI();
         updateUI(false);
         if (wasLoggedIn) {
             showRemovalNoticeModal();
         }
-    } else if (session) {
+        await loadPosts();
+        return;
+    }
+
+    if (session) {
         const banned = await isEmailBanned(session.user.email);
         if (banned) {
             await supabase.auth.signOut();
             currentUser = null;
             userDisplayName = "";
             isAdminUser = false;
+            clearRecoveryUI();
             updateUI(false);
             showRemovalNoticeModal();
+            await loadPosts();
             return;
         }
 
-        supabase.auth.getUser().then(async ({ data, error }) => {
-            if (isPendingSignupOTP || sessionStorage.getItem("pending_signup_otp")) {
-                return;
-            }
-            if (error || !data.user) {
-                supabase.auth.signOut();
-                currentUser = null;
-                userDisplayName = "";
-                isAdminUser = false;
-                updateUI(false);
-                showRemovalNoticeModal();
-            } else {
-                currentUser = session.user;
-                userDisplayName = currentUser.user_metadata?.display_name || "";
-                await checkAdminStatus(currentUser.email);
-                if (!isPasswordRecoveryMode) {
-                    updateUI(true);
-                }
-            }
-        });
+        const { data, error } = await supabase.auth.getUser();
+        if (error || !data.user) {
+            await supabase.auth.signOut();
+            currentUser = null;
+            userDisplayName = "";
+            isAdminUser = false;
+            clearRecoveryUI();
+            updateUI(false);
+            showRemovalNoticeModal();
+            await loadPosts();
+            return;
+        }
+
+        currentUser = data.user;
+        await ensureProfileRowSynced(currentUser);
+        await checkAdminStatus(currentUser.email);
+        if (event === 'SIGNED_IN' && !isRecoveryFlowActive) {
+            clearRecoveryUI();
+        }
+        if (isPasswordRecoveryMode || isRecoveryFlowActive) {
+            openRecoveryFormUI();
+        } else {
+            await updateUI(true);
+        }
+        await loadPosts();
     } else {
         currentUser = null;
         userDisplayName = "";
         isAdminUser = false;
         updateUI(false);
+        await loadPosts();
     }
-    loadPosts(); 
+});
+
+supabase.auth.getSession().then(({ data }) => {
+    if (data?.session && (hasRecoveryHint || isPasswordRecoveryMode)) {
+        currentUser = data.session.user;
+        openRecoveryFormUI();
+    }
 });
 
 window.showRemovalNoticeModal = function() {
@@ -2326,6 +2397,7 @@ async function updateUI(isLoggedIn) {
     const summaryAvatarIcon = document.getElementById("summary-avatar-icon");
 
     if(isLoggedIn) {
+        clearRecoveryUI();
         document.getElementById("auth-logged-out").classList.add("hidden");
         document.getElementById("auth-logged-in").classList.remove("hidden");
         document.getElementById("user-display-email").innerText = currentUser.email;
@@ -2371,8 +2443,7 @@ async function updateUI(isLoggedIn) {
         }
     } else {
         navProfileBtn.classList.add("hidden");
-        if (!document.getElementById("reset-password-actions").classList.contains("hidden")) return;
-        if (isPendingSignupOTP || sessionStorage.getItem("pending_signup_otp")) return;
+        if (isPasswordRecoveryMode || !document.getElementById("reset-password-actions").classList.contains("hidden")) return;
         document.getElementById("auth-logged-out").classList.remove("hidden");
         document.getElementById("auth-logged-in").classList.add("hidden");
         document.getElementById("write-article-box").classList.add("hidden");
@@ -2392,30 +2463,36 @@ async function handleLogin() {
         return;
     }
 
+    clearRecoveryUI();
+
     const { data, error } = await supabase.auth.signInWithPassword({ email: email, password: passwordValue });
     if(error) {
         alert("Login Failed: " + error.message);
     } else {
         currentUser = data.user;
-        userDisplayName = currentUser.user_metadata?.display_name || "";
+        await ensureProfileRowSynced(currentUser);
         await checkAdminStatus(currentUser.email);
         
         if(isAdminUser) {
-            alert("Welcome Admin! Logged in with Executive Administrator privileges.");
+            showTikTokToast("Welcome Admin", "Logged in with Executive Administrator privileges.");
         } else {
-            alert("Welcome Back! Logged in successfully.");
+            showTikTokToast("Welcome Back", "Logged in successfully.");
         }
 
-        updateUI(true);
-        loadPosts();
+        await updateUI(true);
+        await loadPosts();
         document.getElementById("auth-email").value = "";
         document.getElementById("auth-password").value = "";
     }
 }
 
 async function saveDisplayName() {
-    const chosenName = document.getElementById("custom-display-name").value.trim();
+    const rawName = document.getElementById("custom-display-name").value;
+    const chosenName = normalizeDisplayName(rawName);
     if(!chosenName) return alert("Please type a valid name!");
+    if(rawName !== chosenName) {
+        return alert("⚠️ Extra or leading/trailing spaces are not allowed in Creator Display Names.");
+    }
 
     try {
         const taken = await isDisplayNameTaken(chosenName, currentUser.id);
@@ -2450,9 +2527,9 @@ async function saveDisplayName() {
         statusEl.textContent = "";
         statusEl.className = "name-availability-msg";
     }
-    alert("✨ Display name updated successfully!");
-    updateUI(true);
-    loadPosts();
+    showTikTokToast("Name Saved", "Display name updated successfully.");
+    await updateUI(true);
+    await loadPosts();
 }
 
 function showNameEdit() {
@@ -2468,11 +2545,19 @@ function showNameEdit() {
 
 async function handleSignUp() {
     const email = document.getElementById("auth-email").value.trim();
+    const rawName = document.getElementById("signup-display-name").value;
+    const chosenName = normalizeDisplayName(rawName);
     const password = document.getElementById("auth-password").value.trim();
     const confirmPassword = document.getElementById("auth-confirm-password").value.trim();
 
-    if(!email || !password || !confirmPassword) return alert("Please fill in email, password, and confirm password fields.");
+    if(!email || !chosenName || !password || !confirmPassword) {
+        return alert("Please fill in email, unique display name, password, and confirm password.");
+    }
+    if(rawName !== chosenName) {
+        return alert("⚠️ Extra or leading/trailing spaces are not allowed in Creator Display Names.");
+    }
     if(password !== confirmPassword) return alert("Passwords do not match! Please re-check.");
+    if(password.length < 6) return alert("Password must be at least 6 characters.");
 
     const banned = await isEmailBanned(email);
     if(banned) {
@@ -2480,29 +2565,53 @@ async function handleSignUp() {
         return;
     }
 
-    // Activate OTP gate BEFORE calling supabase.auth.signUp to prevent auto-login
-    const uniqueVerificationCode = Math.floor(100000 + Math.random() * 900000).toString();
-    isPendingSignupOTP = true;
-    sessionStorage.setItem("pending_signup_email", email);
-    sessionStorage.setItem("pending_signup_password", password);
-    sessionStorage.setItem("pending_signup_otp", uniqueVerificationCode);
-
-    const { error } = await supabase.auth.signUp({ email, password });
-    if(error) {
-        isPendingSignupOTP = false;
-        sessionStorage.removeItem("pending_signup_email");
-        sessionStorage.removeItem("pending_signup_password");
-        sessionStorage.removeItem("pending_signup_otp");
-        return alert(error.message);
+    try {
+        const taken = await isDisplayNameTaken(chosenName, null);
+        if (taken) {
+            return alert("⚠️ This display name is already in use by another user. Please choose another!");
+        }
+    } catch (err) {
+        return alert(err.message);
     }
 
-    // Immediately force sign out so user cannot bypass OTP verification
-    await supabase.auth.signOut();
-    currentUser = null;
-    userDisplayName = "";
-    isAdminUser = false;
+    const signupBtn = document.getElementById("btn-show-signup");
+    if (signupBtn) {
+        signupBtn.disabled = true;
+        signupBtn.innerText = "Creating Account...";
+    }
 
-    document.getElementById("verification-token").value = ""; 
+    const redirectUrl = `${window.location.origin}${window.location.pathname}`;
+    const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+            emailRedirectTo: redirectUrl,
+            data: { display_name: chosenName }
+        }
+    });
+
+    if (signupBtn) {
+        signupBtn.disabled = false;
+        signupBtn.innerText = "Sign Up";
+    }
+
+    if(error) {
+        return alert("Sign Up Failed: " + error.message);
+    }
+
+    if (data?.session && data?.user) {
+        currentUser = data.user;
+        userDisplayName = chosenName;
+        await ensureProfileRowSynced(currentUser);
+        await checkAdminStatus(currentUser.email);
+        showTikTokToast("Account Created", `Welcome, ${chosenName}!`);
+        await updateUI(true);
+        await loadPosts();
+        return;
+    }
+
+    document.getElementById("auth-password").value = "";
+    document.getElementById("auth-confirm-password").value = "";
     document.getElementById("signup-display-name").value = "";
     const signupStatusEl = document.getElementById("signup-name-status");
     if (signupStatusEl) {
@@ -2510,131 +2619,10 @@ async function handleSignUp() {
         signupStatusEl.className = "name-availability-msg";
     }
 
-    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_SIGNUP_TEMPLATE_ID, { to_email: email, token_code: uniqueVerificationCode })
-    .then(() => {
-        alert("A 6-digit security code has been sent to your email. Please verify!");
-        document.getElementById("auth-logged-out").classList.remove("hidden");
-        document.getElementById("auth-logged-in").classList.add("hidden");
-        document.getElementById("write-article-box").classList.add("hidden");
-        document.getElementById("article-auth-fallback").classList.remove("hidden");
-        document.getElementById("main-auth-inputs").classList.add("hidden");
-        document.getElementById("auth-action-buttons").classList.add("hidden");
-        document.getElementById("otp-message-text").innerText = "📬 Enter the Sign Up Verification Code:";
-        document.getElementById("signup-display-name-block").classList.remove("hidden");
-        document.getElementById("btn-verify-signup").classList.remove("hidden");
-        document.getElementById("btn-verify-reset").classList.add("hidden");
-        document.getElementById("verification-otp-box").classList.remove("hidden");
-    })
-    .catch((err) => {
-        isPendingSignupOTP = false;
-        sessionStorage.clear();
-        alert("EmailJS Sign Up Delivery Error: " + JSON.stringify(err));
-    });
+    showTikTokToast("Confirm Your Email", "Check your inbox (or Spam folder) for the confirmation link.");
+    toggleAuthMode('login');
 }
 
-async function handleVerifyOTP() {
-    const userEnteredCode = document.getElementById("verification-token").value.trim();
-    const chosenName = document.getElementById("signup-display-name").value.trim();
-    const realEmail = sessionStorage.getItem("pending_signup_email");
-    const realPassword = sessionStorage.getItem("pending_signup_password");
-    const generatedOTP = sessionStorage.getItem("pending_signup_otp");
-
-    if (!userEnteredCode) {
-        return alert("Please enter the 6-digit verification code.");
-    }
-    if (!chosenName) {
-        return alert("⚠️ Please enter your unique Creator Display Name to complete registration!");
-    }
-
-    if (userEnteredCode === generatedOTP && realEmail) {
-        const banned = await isEmailBanned(realEmail);
-        if(banned) {
-            isPendingSignupOTP = false;
-            sessionStorage.clear();
-            showRemovalNoticeModal();
-            return;
-        }
-
-        try {
-            const taken = await isDisplayNameTaken(chosenName, null);
-            if (taken) {
-                return alert("⚠️ This display name is already in use by another user. Please choose a different unique name!");
-            }
-        } catch (err) {
-            return alert(err.message);
-        }
-
-        // Release OTP gate ONLY right before verified sign-in
-        isPendingSignupOTP = false;
-        sessionStorage.removeItem("pending_signup_otp");
-
-        const { data, error } = await supabase.auth.signInWithPassword({ email: realEmail, password: realPassword });
-        if (error) { 
-            isPendingSignupOTP = true;
-            sessionStorage.setItem("pending_signup_otp", generatedOTP);
-            return alert(error.message); 
-        }
-
-        const signedInUser = data.user;
-
-        try {
-            const takenFinal = await isDisplayNameTaken(chosenName, signedInUser.id);
-            if (takenFinal) {
-                isPendingSignupOTP = true;
-                sessionStorage.setItem("pending_signup_otp", generatedOTP);
-                await supabase.auth.signOut();
-                return alert("⚠️ This display name was just taken by another user. Please choose a different unique name!");
-            }
-        } catch (err) {
-            isPendingSignupOTP = true;
-            sessionStorage.setItem("pending_signup_otp", generatedOTP);
-            await supabase.auth.signOut();
-            return alert(err.message);
-        }
-
-        const { error: profileError } = await supabase
-            .from("profiles")
-            .upsert({ 
-                id: signedInUser.id, 
-                email: signedInUser.email, 
-                display_name: chosenName 
-            });
-
-        if (profileError) {
-            isPendingSignupOTP = true;
-            sessionStorage.setItem("pending_signup_otp", generatedOTP);
-            await supabase.auth.signOut();
-            if (profileError.code === '23505') {
-                return alert("⚠️ This display name is already in use by another user. Please choose another!");
-            }
-            return alert("Error saving profile: " + profileError.message);
-        }
-
-        await supabase.auth.updateUser({ data: { display_name: chosenName } });
-
-        currentUser = signedInUser;
-        userDisplayName = chosenName;
-        await checkAdminStatus(currentUser.email);
-        document.getElementById("verification-otp-box").classList.add("hidden");
-        document.getElementById("signup-display-name-block").classList.add("hidden");
-        document.getElementById("main-auth-inputs").classList.remove("hidden");
-        document.getElementById("auth-action-buttons").classList.remove("hidden");
-        document.getElementById("verification-token").value = ""; 
-        document.getElementById("signup-display-name").value = "";
-        const signupStatusEl = document.getElementById("signup-name-status");
-        if (signupStatusEl) {
-            signupStatusEl.textContent = "";
-            signupStatusEl.className = "name-availability-msg";
-        }
-        sessionStorage.clear();
-        showToast("Profile created! Welcome!");
-        updateUI(true);
-    } else { 
-        alert("Incorrect verification code. Please check your email again."); 
-    }
-}
-
-// 100% Server-Side SMTP Password Recovery Link
 async function showForgotPasswordPanel() {
     const email = document.getElementById("auth-email").value.trim();
     if (!email) return alert("Please type your Email address first in the input box!");
@@ -2653,7 +2641,7 @@ async function showForgotPasswordPanel() {
     if (error) {
         alert("Could not send recovery email: " + error.message);
     } else {
-        alert("A secure password reset link has been sent to your email via SMTP. Click the link in your inbox (or Spam folder) to set a new password.");
+        showTikTokToast("Reset Link Sent", "Check your inbox (or Spam folder) to reset your password.");
     }
 }
 
@@ -2661,57 +2649,80 @@ async function handlePasswordUpdate() {
     const newPassword = document.getElementById("new-password-input").value;
     if (!newPassword || newPassword.length < 6) return alert("Password must be at least 6 characters.");
 
+    const { data: sessData } = await supabase.auth.getSession();
+    if (!sessData?.session) {
+        return alert("No verified recovery session found. Please open the latest reset link from your email again.");
+    }
+
+    const recoveryEmail = sessData.session.user?.email || "";
+    const saveBtn = document.getElementById("btn-save-new-password");
+    if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.innerText = "Saving...";
+    }
+
     const { error } = await supabase.auth.updateUser({ password: newPassword });
 
     if (error) {
+        if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.innerText = "Save New Password";
+        }
         alert("Error updating password: " + error.message);
-    } else {
-        isPasswordRecoveryMode = false;
-        showTikTokToast("Password Updated", "You can now continue with your new password.");
-        document.getElementById("new-password-input").value = "";
-        document.getElementById("reset-password-actions").classList.add("hidden");
+        return;
+    }
+
+    isPasswordRecoveryMode = false;
+    isRecoveryFlowActive = false;
+    showTikTokToast("Password Updated", "Please log in with your email and new password.");
+
+    setTimeout(async () => {
+        if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.innerText = "Save New Password";
+        }
+        clearRecoveryUI();
+        document.getElementById("auth-password").value = "";
+        document.getElementById("auth-confirm-password").value = "";
         document.getElementById("main-auth-inputs").classList.remove("hidden");
         document.getElementById("auth-action-buttons").classList.remove("hidden");
-        document.getElementById("auth-title").innerText = "Community Portal";
-        if (currentUser) {
-            updateUI(true);
-        } else {
-            updateUI(false);
-        }
-    }
+
+        await supabase.auth.signOut();
+        currentUser = null;
+        userDisplayName = "";
+        isAdminUser = false;
+        updateUI(false);
+        toggleAuthMode('login');
+
+        const emailInput = document.getElementById("auth-email");
+        const passwordInput = document.getElementById("auth-password");
+        if (emailInput && recoveryEmail) emailInput.value = recoveryEmail;
+        if (passwordInput) passwordInput.focus();
+    }, 2400);
 }
 
 function cancelResetMode() {
-    isPasswordRecoveryMode = false;
-    document.getElementById("auth-title").innerText = "Community Portal";
+    clearRecoveryUI();
     document.getElementById("main-auth-inputs").classList.remove("hidden");
     document.getElementById("auth-action-buttons").classList.remove("hidden");
-    document.getElementById("reset-password-actions").classList.add("hidden");
-    document.getElementById("verification-otp-box").classList.add("hidden");
-    document.getElementById("signup-display-name-block").classList.add("hidden");
     document.getElementById("auth-email").value = "";
     document.getElementById("auth-password").value = "";
     document.getElementById("auth-confirm-password").value = "";
-    document.getElementById("verification-token").value = "";
     document.getElementById("signup-display-name").value = "";
-    document.getElementById("new-password-input").value = "";
     const signupStatusEl = document.getElementById("signup-name-status");
     if (signupStatusEl) {
         signupStatusEl.textContent = "";
         signupStatusEl.className = "name-availability-msg";
     }
-    sessionStorage.clear();
-    isPendingSignupOTP = false;
     updateUI(!!currentUser);
 }
 
 async function handleLogout() { 
+    clearRecoveryUI();
     await supabase.auth.signOut(); 
     currentUser = null;
     userDisplayName = "";
     isAdminUser = false;
-    isPendingSignupOTP = false;
-    isPasswordRecoveryMode = false;
     updateUI(false);
 }
 
@@ -2948,13 +2959,6 @@ async function loadPostsUI(data, sortBy = "latest") {
                     ${pinButtonHTML}
                     <button class="btn-control btn-control-edit" onclick="triggerEditPost(${post.id}, '${encTitle}', '${encCategory}', '${encContent}', '${post.video_url || ''}', '${encGear}')"><i class="fa-solid fa-pen"></i> Edit</button>
                     <button class="btn-control btn-control-delete" onclick="deletePost(${post.id})"><i class="fa-solid fa-trash"></i> Delete</button>
-                </div>
-            `;
-        } else if (isAdminUser) {
-            creatorControlsHTML = `
-                <div class="creator-control">
-                    <button class="btn-control btn-control-pin" onclick="togglePinPost(${post.id}, ${isPinned})"><i class="fa-solid fa-thumbtack"></i> ${isPinned ? 'Unpin' : 'Pin'}</button>
-                    <button class="btn-control btn-control-report" onclick="reportPost(${post.id})" title="Report post"><i class="fa-regular fa-flag"></i></button>
                 </div>
             `;
         } else {
@@ -3243,7 +3247,7 @@ window.shareArticle = function(encodedMessage) {
         localStorage.setItem(`user_share_count_${currentUser.id}`, shares);
 
         if (shares === 3) {
-            alert("🎉 Congratulations! You have shared 3 articles and completed the Share Task! (+60 XP)");
+            showTikTokToast("Task Complete", "You shared 3 articles (+60 XP).");
         }
     }
 
@@ -3258,7 +3262,7 @@ window.shareArticle = function(encodedMessage) {
 function copyToClipboardFallback(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-            alert('Article details and link copied to clipboard! Share it anywhere.');
+            showTikTokToast("Copied", "Article details and link copied.");
         }).catch(() => forceTextAreaCopy(text));
     } else {
         forceTextAreaCopy(text);
@@ -3273,7 +3277,7 @@ function forceTextAreaCopy(text) {
     textarea.focus();
     textarea.select();
     try {
-        if (document.execCommand('copy')) alert('Article details and link copied to clipboard!');
+        if (document.execCommand('copy')) showTikTokToast("Copied", "Article details and link copied.");
         else alert('Could not copy automatically. Please copy the link manually.');
     } catch (err) {
         alert('Sharing error occurred.');
@@ -3335,13 +3339,29 @@ async function createPost(){
     }
 
     if (editPostId) {
-        let updateData = { title, category, gear_tag: gearTag, content, video_url: videoUrl, author_avatar: userAvatar };
+        let updateData = { title, category, gear_tag: gearTag, content, video_url: videoUrl };
         if (imageUrls.length > 0) {
             updateData.image_urls = imageUrls;
             updateData.image_url = imageUrls[0];
         }
-        await supabase.from("posts").update(updateData).eq("id", editPostId);
-        alert("Article updated successfully!");
+        const { data: updatedRows, error: updateError } = await supabase
+            .from("posts")
+            .update(updateData)
+            .eq("id", editPostId)
+            .select();
+
+        if (updateError) {
+            publishBtn.disabled = false;
+            publishBtn.innerText = "Save Changes";
+            return alert("Update failed: " + updateError.message);
+        }
+        if (!updatedRows || updatedRows.length === 0) {
+            publishBtn.disabled = false;
+            publishBtn.innerText = "Save Changes";
+            return alert("Update failed: Permission denied by RLS policy (0 rows updated).");
+        }
+
+        showTikTokToast("Updated", "Article updated successfully.");
         editPostId = null;
         document.getElementById("form-panel-title").innerText = "Write New Article";
         publishBtn.innerText = "Publish Article";
@@ -3379,10 +3399,9 @@ async function createPost(){
     document.getElementById("video-url").value = "";
     clearSelectedImages();
     publishBtn.disabled = false;
-    loadPosts();
+    await loadPosts();
 }
 
-// Fixed Pin / Unpin using secure server-side RPC
 async function togglePinPost(postId, currentPinnedStatus) {
     if (!currentUser) return alert("Please log in first.");
     const stillAdmin = await checkAdminStatus(currentUser.email);
@@ -3426,10 +3445,27 @@ function triggerEditPost(id, encTitle, encCategory, encContent, videoUrl, encGea
 
 async function deletePost(id) {
     if (!confirm("Are you sure you want to permanently delete this article?")) return;
-    await supabase.from("comments").delete().eq("post_id", id);
-    await supabase.from("posts").delete().eq("id", id);
-    alert("Article deleted successfully!");
-    loadPosts();
+
+    const { error: commentDelErr } = await supabase.from("comments").delete().eq("post_id", id);
+    if (commentDelErr) {
+        console.warn("Could not delete comments first:", commentDelErr.message);
+    }
+
+    const { data: deletedRows, error: deleteError } = await supabase
+        .from("posts")
+        .delete()
+        .eq("id", id)
+        .select();
+
+    if (deleteError) {
+        return alert("Delete failed: " + deleteError.message);
+    }
+    if (!deletedRows || deletedRows.length === 0) {
+        return alert("Delete failed: Permission denied by RLS policy (0 rows deleted).");
+    }
+
+    showTikTokToast("Deleted", "Article deleted successfully.");
+    await loadPosts();
 }
 
 async function addComment(postId, encTitle){
@@ -3453,18 +3489,28 @@ async function addComment(postId, encTitle){
     const articleTitle = safeB64Decode(encTitle || "");
 
     if (editCommentId) {
-        await supabase.from("comments").update({ comment: commentText }).eq("id", editCommentId);
-        alert("Response updated successfully!");
+        const { data: updatedComments, error: cUpdateErr } = await supabase
+            .from("comments")
+            .update({ comment: commentText })
+            .eq("id", editCommentId)
+            .select();
+
+        if (cUpdateErr || !updatedComments || updatedComments.length === 0) {
+            return alert("Comment update failed: " + (cUpdateErr?.message || "Permission denied by RLS policy."));
+        }
+
+        showTikTokToast("Updated", "Response updated successfully.");
         editCommentId = null;
         const btn = document.getElementById("cbtn-"+postId);
         if(btn) btn.innerText = "Reply";
     } else {
-        await supabase.from("comments").insert([{ post_id: postId, name: commenterName, user_id: currentUser.id, comment: commentText }]);
+        const { error: cInsertErr } = await supabase.from("comments").insert([{ post_id: postId, name: commenterName, user_id: currentUser.id, comment: commentText }]);
+        if (cInsertErr) return alert("Comment failed: " + cInsertErr.message);
         addNotification(`💬 ${commenterName} commented on article: "${articleTitle.substring(0, 20)}..."`);
     }
     
     commentInput.value = "";
-    loadComments(postId);
+    await loadComments(postId);
 }
 
 async function loadComments(postId){
@@ -3541,13 +3587,20 @@ window.triggerEditComment = function(postId, commentId, encComment) {
     }
 };
 
-window.deleteComment = function(postId, commentId) {
+window.deleteComment = async function(postId, commentId) {
     if (!confirm("Delete this response permanently?")) return;
-    supabase.from("comments").delete().eq("id", commentId)
-    .then(() => {
-        alert("Response removed.");
-        loadComments(postId);
-    });
+    const { data: deletedRows, error } = await supabase
+        .from("comments")
+        .delete()
+        .eq("id", commentId)
+        .select();
+
+    if (error || !deletedRows || deletedRows.length === 0) {
+        return alert("Delete comment failed: " + (error?.message || "Permission denied by RLS policy."));
+    }
+
+    showTikTokToast("Removed", "Response removed.");
+    await loadComments(postId);
 };
 
 async function likePost(id, currentLikes){
@@ -3683,7 +3736,7 @@ window.uploadProfilePicture = async function(event) {
     const fileExt = file.name.split('.').pop();
     const filePath = `avatars/${currentUser.id}_${Date.now()}.${fileExt}`;
 
-    alert("Uploading new profile picture...");
+    showTikTokToast("Uploading", "Uploading new profile picture...");
     const { error: uploadError } = await supabase.storage.from('post-images').upload(filePath, file);
 
     if (uploadError) return alert("Avatar Upload Error: " + uploadError.message);
@@ -3699,7 +3752,7 @@ window.uploadProfilePicture = async function(event) {
         alert("Error saving profile picture: " + updateError.message);
     } else {
         await supabase.from("posts").update({ author_avatar: newAvatarUrl }).eq("user_id", currentUser.id);
-        alert("🎉 Profile picture updated successfully! Task Completed! (+20 XP)");
+        showTikTokToast("Avatar Updated", "Profile picture saved (+20 XP).");
         await updateUI(true);
         openProfileDashboard();
         loadPosts();
@@ -3708,7 +3761,6 @@ window.uploadProfilePicture = async function(event) {
 
 window.handleLogin = handleLogin;
 window.handleSignUp = handleSignUp;
-window.handleVerifyOTP = handleVerifyOTP;
 window.showForgotPasswordPanel = showForgotPasswordPanel;
 window.handlePasswordUpdate = handlePasswordUpdate;
 window.cancelResetMode = cancelResetMode;
