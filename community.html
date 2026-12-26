@@ -265,7 +265,7 @@ body.light-theme .user-action-btn.secondary {
         align-items: center;
     }
     .dash-stats-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 8px;
     }
     .stat-card { padding: 12px 6px; }
@@ -371,6 +371,21 @@ button:hover {
 .auth-msg { color: var(--text-muted); text-align: center; padding: 18px; font-size: 14px; background: var(--bg-card); border-radius: 14px; border: 1px solid var(--border-color); }
 .hidden { display: none !important; }
 .search-hide { display: none !important; }
+
+/* TikTok-inspired auth panel & toast transitions */
+@keyframes tiktokSlideIn {
+    0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+    65% { opacity: 1; transform: translateY(-2px) scale(1.006); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.tiktok-auth-animate { animation: tiktokSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes tiktokRingPulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.55), 0 0 0 0 rgba(255, 0, 85, 0.45); }
+    50% { box-shadow: 0 0 0 10px rgba(0, 255, 136, 0), 0 0 0 18px rgba(0, 218, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0), 0 0 0 0 rgba(0, 218, 255, 0); }
+}
+.tiktok-toast-overlay.show .tiktok-toast-icon { animation: tiktokRingPulse 1.15s ease-out 1; }
 
 .name-availability-msg {
     font-size: 12px;
@@ -532,418 +547,84 @@ body.light-theme .gear-tag-chip {
     color: #ffaa00; font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 20px;
 }
 
-.post-body-wrap {
-    position: relative;
-    margin-bottom: 16px;
-}
-.post-body {
-    color: var(--text-body);
-    font-size: 15.5px;
-    line-height: 1.78;
-    letter-spacing: 0.1px;
-    white-space: pre-wrap;
-    word-break: break-word;
-}
-.post-body.collapsed {
-    max-height: 145px;
-    overflow: hidden;
-}
-.post-body-fade {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 62px;
-    background: linear-gradient(to bottom, transparent, var(--bg-card));
-    pointer-events: none;
-}
-.post-card:hover .post-body-fade {
-    background: linear-gradient(to bottom, transparent, var(--bg-card-hover));
-}
-.read-more-btn {
-    background: transparent;
-    border: none;
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 700;
-    padding: 4px 0;
-    margin-top: 4px;
-    cursor: pointer;
-    box-shadow: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-.read-more-btn:hover {
-    text-decoration: underline;
-    transform: none;
-    box-shadow: none;
-}
+.post-body-wrap { position: relative; margin-bottom: 16px; }
+.post-body { color: var(--text-body); font-size: 15.5px; line-height: 1.78; letter-spacing: 0.1px; white-space: pre-wrap; word-break: break-word; }
+.post-body.collapsed { max-height: 145px; overflow: hidden; }
+.post-body-fade { position: absolute; bottom: 0; left: 0; right: 0; height: 62px; background: linear-gradient(to bottom, transparent, var(--bg-card)); pointer-events: none; }
+.post-card:hover .post-body-fade { background: linear-gradient(to bottom, transparent, var(--bg-card-hover)); }
+.read-more-btn { background: transparent; border: none; color: var(--accent); font-size: 13px; font-weight: 700; padding: 4px 0; margin-top: 4px; cursor: pointer; box-shadow: none; display: inline-flex; align-items: center; gap: 5px; }
+.read-more-btn:hover { text-decoration: underline; transform: none; box-shadow: none; }
 
-.video-embed-container {
-    position: relative; 
-    padding-bottom: 56.25%;
-    height: 0; 
-    overflow: hidden;
-    width: 100%; 
-    border-radius: 12px; 
-    margin-bottom: 16px; 
-    border: 1px solid var(--border-color);
-    background: #000;
-}
-.video-embed-container iframe {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
-}
+.video-embed-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; width: 100%; border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--border-color); background: #000; }
+.video-embed-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
-.media-container {
-    position: relative; width: 100%; background: #000; border-radius: 12px;
-    margin-bottom: 16px; border: 1px solid var(--border-color); overflow: hidden;
-    display: flex; justify-content: center; align-items: center;
-}
+.media-container { position: relative; width: 100%; background: #000; border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--border-color); overflow: hidden; display: flex; justify-content: center; align-items: center; }
 .media-container img { width: 100%; max-height: 520px; object-fit: contain; display: block; }
 
-.carousel-container {
-    position: relative; width: 100%; background: #000; border-radius: 12px;
-    margin-bottom: 16px; border: 1px solid var(--border-color); overflow: hidden;
-}
-.carousel-track-wrapper {
-    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
-    scrollbar-width: none; -ms-overflow-style: none;
-}
+.carousel-container { position: relative; width: 100%; background: #000; border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--border-color); overflow: hidden; }
+.carousel-track-wrapper { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; }
 .carousel-track-wrapper::-webkit-scrollbar { display: none; }
-.carousel-slide {
-    min-width: 100%; scroll-snap-align: start; display: flex;
-    justify-content: center; align-items: center; max-height: 520px; background: #000;
-}
+.carousel-slide { min-width: 100%; scroll-snap-align: start; display: flex; justify-content: center; align-items: center; max-height: 520px; background: #000; }
 .carousel-slide img { width: 100%; max-height: 520px; object-fit: contain; display: block; }
-.carousel-btn {
-    position: absolute; top: 50%; transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff; width: 34px; height: 34px; border-radius: 50%; display: flex;
-    align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: 0.2s; padding: 0;
-}
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: 0.2s; padding: 0; }
 .carousel-btn:hover { background: var(--accent); border-color: var(--accent); }
 .carousel-prev { left: 10px; }
 .carousel-next { right: 10px; }
-.carousel-dots {
-    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-    display: flex; gap: 6px; z-index: 10;
-}
+.carousel-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 10; }
 .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); cursor: pointer; transition: 0.2s; }
 .carousel-dot.active { background: var(--accent); width: 20px; border-radius: 4px; }
 
-.photo-watermark {
-    position: absolute; bottom: 12px; right: 12px; background: rgba(0, 0, 0, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; padding: 5px 12px;
-    font-size: 11px; font-weight: 700; border-radius: 8px; backdrop-filter: blur(6px);
-    letter-spacing: 0.4px; display: flex; align-items: center; gap: 5px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.45); pointer-events: none;
-}
+.photo-watermark { position: absolute; bottom: 12px; right: 12px; background: rgba(0, 0, 0, 0.72); border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; padding: 5px 12px; font-size: 11px; font-weight: 700; border-radius: 8px; backdrop-filter: blur(6px); letter-spacing: 0.4px; display: flex; align-items: center; gap: 5px; box-shadow: 0 4px 12px rgba(0,0,0,0.45); pointer-events: none; }
 .photo-watermark span { color: var(--accent); }
 
-.reaction-picker-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-}
-.react-main-btn {
-    color: var(--text-muted);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 50px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border-color);
-    transition: all 0.2s ease;
-    user-select: none;
-}
+.reaction-picker-wrap { position: relative; display: inline-flex; align-items: center; gap: 4px; }
+.react-main-btn { color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 50px; background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); transition: all 0.2s ease; user-select: none; }
 body.light-theme .react-main-btn { background: rgba(0,0,0,0.04); }
-.react-main-btn:hover {
-    color: var(--accent);
-    border-color: rgba(255,77,0,0.35);
-    background: rgba(255,77,0,0.08);
-}
-.react-main-btn.reacted {
-    border-color: var(--accent);
-    background: rgba(255,77,0,0.14);
-    color: var(--text-main);
-}
-.reaction-picker-popup {
-    position: absolute;
-    bottom: 42px;
-    left: 0;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 10px;
-    background: #1c1c22;
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 50px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.65);
-    z-index: 50;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px) scale(0.85);
-    transform-origin: left bottom;
-    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.2s;
-}
-body.light-theme .reaction-picker-popup {
-    background: #ffffff;
-    border-color: rgba(0,0,0,0.12);
-    box-shadow: 0 10px 26px rgba(0,0,0,0.18);
-}
-.reaction-picker-wrap:hover .reaction-picker-popup,
-.reaction-picker-wrap.open .reaction-picker-popup {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0) scale(1);
-}
-.reaction-emoji-opt {
-    font-size: 22px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
-}
-.reaction-emoji-opt:hover {
-    transform: scale(1.38) translateY(-6px);
-    background: rgba(255,255,255,0.1);
-}
-.reaction-summary-bar {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    color: var(--text-muted);
-    padding: 5px 10px;
-    border-radius: 50px;
-    cursor: pointer;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--border-color);
-    transition: 0.2s;
-}
-.reaction-summary-bar:hover {
-    border-color: var(--accent);
-    color: var(--text-main);
-    background: rgba(255,77,0,0.08);
-}
-@keyframes popBounce {
-    0% { transform: scale(1); }
-    45% { transform: scale(1.35); }
-    100% { transform: scale(1); }
-}
+.react-main-btn:hover { color: var(--accent); border-color: rgba(255,77,0,0.35); background: rgba(255,77,0,0.08); }
+.react-main-btn.reacted { border-color: var(--accent); background: rgba(255,77,0,0.14); color: var(--text-main); }
+.reaction-picker-popup { position: absolute; bottom: 42px; left: 0; display: flex; align-items: center; gap: 6px; padding: 7px 10px; background: #1c1c22; border: 1px solid rgba(255,255,255,0.15); border-radius: 50px; box-shadow: 0 12px 30px rgba(0,0,0,0.65); z-index: 50; opacity: 0; visibility: hidden; transform: translateY(10px) scale(0.85); transform-origin: left bottom; transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.2s; }
+body.light-theme .reaction-picker-popup { background: #ffffff; border-color: rgba(0,0,0,0.12); box-shadow: 0 10px 26px rgba(0,0,0,0.18); }
+.reaction-picker-wrap:hover .reaction-picker-popup, .reaction-picker-wrap.open .reaction-picker-popup { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.reaction-emoji-opt { font-size: 22px; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s; }
+.reaction-emoji-opt:hover { transform: scale(1.38) translateY(-6px); background: rgba(255,255,255,0.1); }
+.reaction-summary-bar { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); padding: 5px 10px; border-radius: 50px; cursor: pointer; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); transition: 0.2s; }
+.reaction-summary-bar:hover { border-color: var(--accent); color: var(--text-main); background: rgba(255,77,0,0.08); }
+@keyframes popBounce { 0% { transform: scale(1); } 45% { transform: scale(1.35); } 100% { transform: scale(1); } }
 .pop-anim { animation: popBounce 0.35s ease; }
 
-.reactor-tabs {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border-color);
-    scrollbar-width: none;
-}
+.reactor-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); scrollbar-width: none; }
 .reactor-tabs::-webkit-scrollbar { display: none; }
-.reactor-tab-btn {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border-color);
-    color: var(--text-muted);
-    padding: 6px 12px;
-    border-radius: 50px;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    box-shadow: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-.reactor-tab-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-}
+.reactor-tab-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-muted); padding: 6px 12px; border-radius: 50px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; box-shadow: none; display: inline-flex; align-items: center; gap: 5px; }
+.reactor-tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .reactor-tab-btn:hover { transform: none; box-shadow: none; }
-.reactor-list-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 6px;
-    border-bottom: 1px solid var(--border-color);
-}
+.reactor-list-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 6px; border-bottom: 1px solid var(--border-color); }
 .reactor-list-item:last-child { border-bottom: none; }
-.reactor-user-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-}
-.reactor-user-left img {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1.5px solid var(--border-color);
-}
-.reactor-user-name {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--text-main);
-    display: inline-flex;
-    align-items: center;
-}
-.reactor-emoji-badge {
-    font-size: 19px;
-}
+.reactor-user-left { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.reactor-user-left img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--border-color); }
+.reactor-user-name { font-size: 13.5px; font-weight: 600; color: var(--text-main); display: inline-flex; align-items: center; }
+.reactor-emoji-badge { font-size: 19px; }
 
-.report-reason-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 14px 0;
-}
-.report-reason-opt {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 13px 16px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border-color);
-    color: var(--text-main);
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-}
-body.light-theme .report-reason-opt {
-    background: rgba(0,0,0,0.03);
-}
-.report-reason-opt:hover {
-    border-color: rgba(255,77,0,0.45);
-    background: rgba(255,77,0,0.06);
-}
-.report-reason-opt.selected {
-    border-color: var(--accent);
-    background: rgba(255,77,0,0.14);
-}
-.report-radio-circle {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 2px solid var(--text-muted);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-.report-reason-opt.selected .report-radio-circle {
-    border-color: var(--accent);
-    background: var(--accent);
-}
-.report-reason-opt.selected .report-radio-circle::after {
-    content: '';
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #fff;
-}
+.report-reason-grid { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+.report-reason-opt { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); color: var(--text-main); font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+body.light-theme .report-reason-opt { background: rgba(0,0,0,0.03); }
+.report-reason-opt:hover { border-color: rgba(255,77,0,0.45); background: rgba(255,77,0,0.06); }
+.report-reason-opt.selected { border-color: var(--accent); background: rgba(255,77,0,0.14); }
+.report-radio-circle { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--text-muted); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.report-reason-opt.selected .report-radio-circle { border-color: var(--accent); background: var(--accent); }
+.report-reason-opt.selected .report-radio-circle::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
 
-.tiktok-toast-overlay {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 3000;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.22s ease;
-}
-.tiktok-toast-overlay.show {
-    opacity: 1;
-}
-.tiktok-toast-card {
-    background: rgba(20, 20, 24, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 20px;
-    padding: 24px 32px;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(16px);
-    transform: scale(0.85);
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    max-width: 280px;
-}
-.tiktok-toast-overlay.show .tiktok-toast-card {
-    transform: scale(1);
-}
-.tiktok-toast-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: rgba(0, 255, 136, 0.15);
-    border: 2px solid #00ff88;
-    color: #00ff88;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    margin: 0 auto 12px auto;
-}
-.tiktok-toast-card h4 {
-    font-size: 16px;
-    color: #fff;
-    margin-bottom: 4px;
-}
-.tiktok-toast-card p {
-    font-size: 12.5px;
-    color: #94a3b8;
-    line-height: 1.4;
-}
+.tiktok-toast-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 3000; pointer-events: none; opacity: 0; transition: opacity 0.22s ease; }
+.tiktok-toast-overlay.show { opacity: 1; }
+.tiktok-toast-card { background: rgba(20, 20, 24, 0.96); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; padding: 24px 32px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); backdrop-filter: blur(16px); transform: scale(0.85); transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); max-width: 280px; }
+.tiktok-toast-overlay.show .tiktok-toast-card { transform: scale(1); }
+.tiktok-toast-icon { width: 52px; height: 52px; border-radius: 50%; background: rgba(0, 255, 136, 0.15); border: 2px solid #00ff88; color: #00ff88; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px auto; }
+.tiktok-toast-card h4 { font-size: 16px; color: #fff; margin-bottom: 4px; }
+.tiktok-toast-card p { font-size: 12.5px; color: #94a3b8; line-height: 1.4; }
 
-.actions-footer {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    border-top: 1px solid var(--border-color);
-    padding-top: 12px;
-    flex-wrap: wrap;
-}
-.like-trigger, .bookmark-trigger, .comment-count-pill {
-    color: var(--text-muted);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 6px 11px;
-    border-radius: 50px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border-color);
-    transition: 0.2s;
-}
-body.light-theme .like-trigger,
-body.light-theme .bookmark-trigger,
-body.light-theme .comment-count-pill {
-    background: rgba(0,0,0,0.04);
-}
-.like-trigger:hover, .bookmark-trigger:hover, .comment-count-pill:hover {
-    color: var(--accent);
-    border-color: rgba(255,77,0,0.35);
-    background: rgba(255,77,0,0.08);
-}
+.actions-footer { display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--border-color); padding-top: 12px; flex-wrap: wrap; }
+.like-trigger, .bookmark-trigger, .comment-count-pill { color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 50px; background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); transition: 0.2s; }
+body.light-theme .like-trigger, body.light-theme .bookmark-trigger, body.light-theme .comment-count-pill { background: rgba(0,0,0,0.04); }
+.like-trigger:hover, .bookmark-trigger:hover, .comment-count-pill:hover { color: var(--accent); border-color: rgba(255,77,0,0.35); background: rgba(255,77,0,0.08); }
 .like-trigger i { color: var(--accent); }
 .bookmark-trigger.saved i { color: var(--accent); }
 
@@ -956,54 +637,14 @@ body.light-theme .comment-count-pill {
 .btn-control-report:hover { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #f87171; }
 
 .comments-segment { margin-top: 16px; background: rgba(0, 0, 0, 0.16); padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border-color); }
-.comment-node { 
-    font-size: 13.5px; padding: 10px 12px; margin-bottom: 8px; background: var(--bg-card); 
-    border-radius: 10px; border: 1px solid var(--border-color); color: var(--text-body); 
-    line-height: 1.55; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-}
+.comment-node { font-size: 13.5px; padding: 10px 12px; margin-bottom: 8px; background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border-color); color: var(--text-body); line-height: 1.55; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .comment-node:last-child { margin-bottom: 0; }
-.comment-avatar-btn {
-    width: 28px;
-    height: 28px;
-    min-width: 28px;
-    min-height: 28px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1.5px solid var(--border-color);
-    cursor: pointer;
-    flex-shrink: 0;
-    margin-top: 2px;
-    background: #111;
-    aspect-ratio: 1 / 1;
-}
-.comment-main-wrap {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    flex: 1;
-    min-width: 0;
-}
-.comment-author-name {
-    color: var(--text-main);
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-}
+.comment-avatar-btn { width: 28px; height: 28px; min-width: 28px; min-height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--border-color); cursor: pointer; flex-shrink: 0; margin-top: 2px; background: #111; aspect-ratio: 1 / 1; }
+.comment-main-wrap { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 0; }
+.comment-author-name { color: var(--text-main); font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; }
 .comment-author-name:hover { text-decoration: underline; }
 .comment-text-line { margin-top: 2px; white-space: pre-wrap; word-break: break-word; }
-.comment-reply-btn {
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 3px 0 0 0;
-    margin-top: 2px;
-    box-shadow: none;
-}
+.comment-reply-btn { background: transparent; border: none; color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; padding: 3px 0 0 0; margin-top: 2px; box-shadow: none; }
 .comment-reply-btn:hover { color: var(--accent); text-decoration: underline; transform: none; box-shadow: none; }
 .comment-controls { display: flex; gap: 4px; flex-shrink: 0; }
 .btn-comment-control { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 12px; padding: 4px 6px; box-shadow: none; }
@@ -1024,82 +665,56 @@ body.light-theme .comment-count-pill {
 .tag-click { color: var(--accent); cursor: pointer; font-weight: 600; }
 .tag-click:hover { text-decoration: underline; }
 
-#scroll-top-btn {
-    position: fixed;
-    bottom: 22px;
-    right: 20px;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    padding: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-    font-size: 16px;
-}
+#scroll-top-btn { position: fixed; bottom: 22px; right: 20px; width: 42px; height: 42px; border-radius: 50%; padding: 0; display: none; align-items: center; justify-content: center; z-index: 999; font-size: 16px; }
 #scroll-top-btn.show { display: flex; }
 
-.modal-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px);
-    z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px;
-    opacity: 0; pointer-events: none; transition: 0.25s ease;
-}
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: 0.25s ease; }
 .modal-overlay.active { opacity: 1; pointer-events: auto; }
-.dashboard-modal {
-    background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px;
-    width: 100%; max-width: 620px; padding: 26px; box-shadow: 0 25px 50px rgba(0,0,0,0.8);
-    position: relative; max-height: 90vh; overflow-y: auto; color: var(--text-main);
-}
+.dashboard-modal { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; width: 100%; max-width: 620px; padding: 26px; box-shadow: 0 25px 50px rgba(0,0,0,0.8); position: relative; max-height: 90vh; overflow-y: auto; color: var(--text-main); }
 .dashboard-modal h3 { font-size: 19px; font-weight: 700; color: var(--text-main); margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; }
 .close-modal-btn { background: transparent; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; box-shadow: none; padding: 4px 8px; }
 .close-modal-btn:hover { color: var(--text-main); transform: none; box-shadow: none; }
 
-.dash-profile-header {
-    display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,0.03);
-    padding: 18px; border-radius: 14px; border: 1px solid var(--border-color); margin-bottom: 18px;
-}
-.dash-avatar-wrapper {
-    position: relative;
-    width: 76px;
-    height: 76px;
-    min-width: 76px;
-    min-height: 76px;
-    flex-shrink: 0;
-    aspect-ratio: 1 / 1;
-}
-.dash-avatar-wrapper img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--accent);
-    display: block;
-}
-.dash-avatar-upload-btn {
-    position: absolute; bottom: 0; right: 0; background: var(--accent); color: #fff;
-    width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center;
-    justify-content: center; font-size: 12px; cursor: pointer; border: 2px solid #0f0f12;
-}
+.dash-profile-header { display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,0.03); padding: 18px; border-radius: 14px; border: 1px solid var(--border-color); margin-bottom: 14px; }
+.dash-avatar-wrapper { position: relative; width: 76px; height: 76px; min-width: 76px; min-height: 76px; flex-shrink: 0; aspect-ratio: 1 / 1; }
+.dash-avatar-wrapper img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); display: block; }
+.dash-avatar-upload-btn { position: absolute; bottom: 0; right: 0; background: var(--accent); color: #fff; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; border: 2px solid #0f0f12; }
 
-.dash-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
-.stat-card {
-    background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); padding: 14px;
-    border-radius: 12px; text-align: center;
-}
-.stat-card h4 { font-size: 20px; color: var(--accent); font-weight: 800; }
-.stat-card p { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-top: 4px; letter-spacing: 0.5px; }
+.dash-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 600px) { .dash-stats-grid { grid-template-columns: repeat(2, 1fr); } }
+.stat-card { background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); padding: 12px 8px; border-radius: 12px; text-align: center; }
+.stat-card h4 { font-size: 19px; color: var(--accent); font-weight: 800; }
+.stat-card p { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; margin-top: 3px; letter-spacing: 0.4px; }
 
-.dash-tab-bar { display: flex; gap: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+.xp-progress-box { background: rgba(0,0,0,0.22); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+.xp-progress-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+.xp-progress-top strong { color: #00ff88; }
+.xp-bar-track { width: 100%; height: 8px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+body.light-theme .xp-bar-track { background: rgba(0,0,0,0.1); }
+.xp-bar-fill { height: 100%; background: var(--accent-gradient); border-radius: 99px; transition: width 0.5s ease; }
+
+.dash-tab-bar { display: flex; gap: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; flex-wrap: wrap; }
 .dash-tab { padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; border-radius: 8px; color: var(--text-muted); }
 .dash-tab.active { background: var(--accent); color: #fff; }
 
 .tasks-container { background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); padding: 16px; border-radius: 14px; }
-.task-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; }
+.task-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; gap: 8px; }
 .task-item:last-child { border-bottom: none; }
-.task-status { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; }
+.task-status { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; white-space: nowrap; }
 .task-status.completed { background: rgba(0,255,136,0.15); color: #00ff88; border: 1px solid rgba(0,255,136,0.3); }
 .task-status.pending { background: rgba(255,255,255,0.05); color: var(--text-muted); }
+
+.profile-meta-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 12.5px; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; }
+.profile-meta-card strong { color: var(--text-main); }
+
+.profile-share-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.profile-share-btn { padding: 7px 14px; font-size: 12px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-color); color: var(--text-main); box-shadow: none; display: inline-flex; align-items: center; gap: 6px; }
+.profile-share-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.pub-article-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border-color); gap: 10px; }
+.pub-article-item:last-child { border-bottom: none; }
+.pub-article-title { font-size: 13px; font-weight: 600; color: var(--text-main); }
+.pub-article-meta { font-size: 11px; color: var(--text-muted); }
 
 .cinematic-marquee { width: 100%; background: #030303; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); overflow: hidden; padding: 16px 0; margin-top: 50px; display: flex; }
 .marquee-content { display: flex; white-space: nowrap; gap: 50px; animation: scroll-left 25s linear infinite; }
@@ -1107,27 +722,9 @@ body.light-theme .comment-count-pill {
 .marquee-item span { color: var(--accent); }
 @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-.guidelines-card {
-    background: rgba(255, 0, 0, 0.05);
-    border: 1px solid rgba(255, 77, 0, 0.3);
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 15px;
-}
-.guideline-list {
-    margin-top: 10px;
-    padding-left: 20px;
-    font-size: 13px;
-    color: var(--text-muted);
-    line-height: 1.6;
-}
-.contact-info-box {
-    background: rgba(0, 0, 0, 0.3);
-    padding: 15px;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    margin-top: 15px;
-}
+.guidelines-card { background: rgba(255, 0, 0, 0.05); border: 1px solid rgba(255, 77, 0, 0.3); padding: 15px; border-radius: 12px; margin-bottom: 15px; }
+.guideline-list { margin-top: 10px; padding-left: 20px; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.contact-info-box { background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); margin-top: 15px; }
 </style>
 </head>
 
@@ -1404,7 +1001,7 @@ body.light-theme .comment-count-pill {
     </div>
 </div>
 
-<div id="profile-dashboard-modal" class="modal-overlay">
+<div id="profile-dashboard-modal" class="modal-overlay" onclick="if(event.target === this) closeProfileDashboard()">
     <div class="dashboard-modal">
         <h3>
             <span><i class="fa-solid fa-id-card" style="color:var(--accent);"></i> Creator Dashboard</span>
@@ -1423,26 +1020,52 @@ body.light-theme .comment-count-pill {
                 <h4 id="dash-user-name" style="font-size:18px; color:var(--text-main);">Creator Name</h4>
                 <p id="dash-user-email" style="font-size:12px; color:var(--text-muted); margin-top:2px;">email@domain.com</p>
                 <div id="dash-badges-container" style="margin-top: 8px; display:flex; gap:6px; flex-wrap:wrap;"></div>
+                <div class="profile-share-row">
+                    <button type="button" class="profile-share-btn" id="dash-copy-link-btn">
+                        <i class="fa-solid fa-link"></i> Copy Profile Link
+                    </button>
+                </div>
             </div>
+        </div>
+
+        <div class="profile-meta-card">
+            <div id="dash-security-status"><i class="fa-solid fa-shield-check" style="color:#00ff88;"></i> Security: <strong>Verified by Confirm Email</strong></div>
+            <div id="dash-member-since"><i class="fa-regular fa-calendar-check" style="color:#ff944d;"></i> Member Since: <strong>—</strong></div>
+            <div id="dash-rank-category"><i class="fa-solid fa-trophy" style="color:gold;"></i> Rank: <strong>—</strong></div>
         </div>
 
         <div class="dash-stats-grid">
             <div class="stat-card">
                 <h4 id="dash-stat-posts">0</h4>
-                <p>Articles Published</p>
+                <p>Articles</p>
             </div>
             <div class="stat-card">
                 <h4 id="dash-stat-likes">0</h4>
-                <p>Total Likes Received</p>
+                <p>Likes</p>
             </div>
             <div class="stat-card">
-                <h4 id="dash-stat-level">Lvl 1</h4>
-                <p id="dash-stat-xp" style="font-size:10px; color:#00ff88;">0 XP</p>
+                <h4 id="dash-stat-comments">0</h4>
+                <p>Comments</p>
+            </div>
+            <div class="stat-card">
+                <h4 id="dash-stat-reactions">0</h4>
+                <p>Reactions</p>
+            </div>
+        </div>
+
+        <div class="xp-progress-box">
+            <div class="xp-progress-top">
+                <span id="dash-level-label">Level 1 • Creator</span>
+                <strong id="dash-xp-label">0 / 40 XP</strong>
+            </div>
+            <div class="xp-bar-track">
+                <div class="xp-bar-fill" id="dash-xp-bar" style="width: 0%;"></div>
             </div>
         </div>
 
         <div class="dash-tab-bar">
             <div class="dash-tab active" id="tab-tasks-btn" onclick="switchDashTab('tasks')">Tasks</div>
+            <div class="dash-tab" id="tab-articles-btn" onclick="switchDashTab('articles')">My Articles 📝</div>
             <div class="dash-tab" id="tab-saved-btn" onclick="switchDashTab('saved')">Saved Articles 🔖</div>
         </div>
 
@@ -1460,6 +1083,10 @@ body.light-theme .comment-count-pill {
                 <span id="task-first-post-status" class="task-status pending">Pending</span>
             </div>
             <div class="task-item">
+                <span><i class="fa-solid fa-comments"></i> Post 5 Comments (+40 XP)</span>
+                <span id="task-comments-5-status" class="task-status pending">Pending</span>
+            </div>
+            <div class="task-item">
                 <span><i class="fa-solid fa-share-nodes"></i> Share 3 Articles (+60 XP)</span>
                 <span id="task-share-3-status" class="task-status pending">Pending</span>
             </div>
@@ -1470,6 +1097,15 @@ body.light-theme .comment-count-pill {
             <div class="task-item">
                 <span><i class="fa-solid fa-heart"></i> Get 10 Total Article Likes (+100 XP)</span>
                 <span id="task-likes-status" class="task-status pending">Pending</span>
+            </div>
+        </div>
+
+        <div id="dash-articles-view" class="tasks-container hidden">
+            <h4 style="font-size: 14px; color: var(--text-main); margin-bottom: 12px;">
+                <i class="fa-solid fa-newspaper" style="color:var(--accent);"></i> My Published Articles
+            </h4>
+            <div id="my-articles-list">
+                <p style="font-size:12px; color:var(--text-muted);">No articles published yet.</p>
             </div>
         </div>
 
@@ -1484,7 +1120,7 @@ body.light-theme .comment-count-pill {
     </div>
 </div>
 
-<div id="public-profile-modal" class="modal-overlay">
+<div id="public-profile-modal" class="modal-overlay" onclick="if(event.target === this) closePublicProfile()">
     <div class="dashboard-modal">
         <h3>
             <span><i class="fa-solid fa-user-circle" style="color:var(--accent);"></i> Creator Profile</span>
@@ -1498,21 +1134,54 @@ body.light-theme .comment-count-pill {
             <div>
                 <h4 id="pub-user-name" style="font-size:18px; color:var(--text-main);">Creator Name</h4>
                 <div id="pub-badges-container" style="margin-top: 8px; display:flex; gap:6px; flex-wrap:wrap;"></div>
+                <div class="profile-share-row">
+                    <button type="button" class="profile-share-btn" id="pub-copy-link-btn">
+                        <i class="fa-solid fa-link"></i> Copy Profile Link
+                    </button>
+                </div>
             </div>
+        </div>
+
+        <div class="profile-meta-card">
+            <div id="pub-member-since"><i class="fa-regular fa-calendar-check" style="color:#ff944d;"></i> Active Since: <strong>—</strong></div>
+            <div id="pub-rank-category"><i class="fa-solid fa-trophy" style="color:gold;"></i> Rank: <strong>—</strong></div>
         </div>
 
         <div class="dash-stats-grid">
             <div class="stat-card">
                 <h4 id="pub-stat-posts">0</h4>
-                <p>Articles Published</p>
+                <p>Articles</p>
             </div>
             <div class="stat-card">
                 <h4 id="pub-stat-likes">0</h4>
-                <p>Total Likes</p>
+                <p>Likes</p>
             </div>
             <div class="stat-card">
-                <h4 id="pub-stat-level">Lvl 1</h4>
-                <p style="font-size:10px; color:#00ff88;">Active Member</p>
+                <h4 id="pub-stat-comments">0</h4>
+                <p>Comments</p>
+            </div>
+            <div class="stat-card">
+                <h4 id="pub-stat-reactions">0</h4>
+                <p>Reactions</p>
+            </div>
+        </div>
+
+        <div class="xp-progress-box">
+            <div class="xp-progress-top">
+                <span id="pub-level-label">Level 1 • Creator</span>
+                <strong id="pub-xp-label">0 / 40 XP</strong>
+            </div>
+            <div class="xp-bar-track">
+                <div class="xp-bar-fill" id="pub-xp-bar" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <div class="tasks-container">
+            <h4 style="font-size: 14px; color: var(--text-main); margin-bottom: 8px;">
+                <i class="fa-solid fa-newspaper" style="color:var(--accent);"></i> Published Articles
+            </h4>
+            <div id="pub-articles-list">
+                <p style="font-size:12px; color:var(--text-muted);">No articles published yet.</p>
             </div>
         </div>
     </div>
@@ -1606,6 +1275,7 @@ const supabaseKey = "sb_publishable_M4-FbzuUKIxiBmRJicI1jA_zoCu9-IV";
 const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 
 const ADMIN_EMAILS = ["methun2008216@gmail.com"];
+const LIVE_COMMUNITY_URL = "https://www.nextframedigital.lk/community.html";
 
 const REACTION_MAP = {
     love:  { emoji: "❤️", label: "Love" },
@@ -1620,8 +1290,11 @@ let currentUser = null;
 let userDisplayName = "";
 let editPostId = null;
 let editCommentId = null;
-let globalUserPostCounts = {}; 
-let globalUserLikesCounts = {}; 
+let globalUserPostCounts = {};
+let globalUserLikesCounts = {};
+let globalUserCommentCounts = {};
+let globalUserReactionsReceived = {};
+let globalUserFirstSeen = {};
 let globalUserAvatars = {};
 let globalUserNames = {};
 let globalUserVerified = {};
@@ -1631,7 +1304,7 @@ let reactionsFetchGen = 0;
 let currentReportPostId = null;
 let selectedReportReason = "";
 let currentReactionsModalPostId = null;
-let currentAuthMode = 'signup'; 
+let currentAuthMode = 'signup';
 let rawPostsData = [];
 let activeCategory = 'all';
 let isAdminUser = false;
@@ -1639,6 +1312,21 @@ let nameCheckTimers = {};
 let renderGeneration = 0;
 let isPasswordRecoveryMode = false;
 let isRecoveryFlowActive = false;
+let deepLinkHandled = false;
+
+function getAuthRedirectUrl() {
+    if (window.location.hostname.endsWith("nextframedigital.lk")) {
+        return `${window.location.origin}${window.location.pathname}`;
+    }
+    return LIVE_COMMUNITY_URL;
+}
+
+function getShareBaseUrl() {
+    if (window.location.hostname.endsWith("nextframedigital.lk")) {
+        return `${window.location.origin}${window.location.pathname}`;
+    }
+    return LIVE_COMMUNITY_URL;
+}
 
 function safeB64Encode(str) { return btoa(unescape(encodeURIComponent(str))); }
 function safeB64Decode(str) { return decodeURIComponent(escape(atob(str))); }
@@ -1646,6 +1334,100 @@ function safeB64Decode(str) { return decodeURIComponent(escape(atob(str))); }
 function normalizeDisplayName(rawName) {
     if (!rawName) return "";
     return rawName.trim().replace(/\s+/g, " ");
+}
+
+function formatFullDate(isoStr) {
+    if (!isoStr) return "—";
+    const d = new Date(isoStr);
+    if (isNaN(d.getTime())) return "—";
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function formatAccountAge(isoStr) {
+    if (!isoStr) return "";
+    const d = new Date(isoStr);
+    if (isNaN(d.getTime())) return "";
+    const diffDays = Math.floor((Date.now() - d.getTime()) / (1000 * 60 * 60 * 24));
+    if (diffDays <= 0) return "Joined Today";
+    if (diffDays === 1) return "1 day";
+    if (diffDays < 30) return `${diffDays} days`;
+    const months = Math.floor(diffDays / 30);
+    if (months < 12) return months === 1 ? "1 month" : `${months} months`;
+    const years = Math.floor(months / 12);
+    return years === 1 ? "1 year" : `${years} years`;
+}
+
+function getCreatorRankAndCategory(userId) {
+    const scoreMap = {};
+    const catCount = {};
+    rawPostsData.forEach(p => {
+        if (!p.user_id) return;
+        scoreMap[p.user_id] = (scoreMap[p.user_id] || 0) + 2 + (p.likes || 0);
+        if (p.user_id === userId && p.category) {
+            catCount[p.category] = (catCount[p.category] || 0) + 1;
+        }
+    });
+    const sorted = Object.entries(scoreMap).sort((a, b) => b[1] - a[1]);
+    const idx = sorted.findIndex(([uid]) => uid === userId);
+    const rankText = idx >= 0 ? `#${idx + 1} of ${sorted.length}` : "Unranked";
+    const topCatEntry = Object.entries(catCount).sort((a, b) => b[1] - a[1])[0];
+    const topCategory = topCatEntry ? topCatEntry[0] : "All-Rounder";
+    const userPosts = rawPostsData.filter(p => p.user_id === userId);
+    const avgLikes = userPosts.length > 0
+        ? (userPosts.reduce((s, p) => s + (p.likes || 0), 0) / userPosts.length).toFixed(1)
+        : "0";
+    return { rankText, topCategory, avgLikes };
+}
+
+function getLevelTitle(level) {
+    if (level >= 10) return "Community Legend";
+    if (level >= 7) return "Master Creator";
+    if (level >= 4) return "Pro Contributor";
+    if (level >= 2) return "Rising Creator";
+    return "Creator";
+}
+
+function calculateCreatorStats(userId, opts = {}) {
+    const postCount = globalUserPostCounts[userId] || 0;
+    const totalLikes = globalUserLikesCounts[userId] || 0;
+    const commentCount = globalUserCommentCounts[userId] || 0;
+    const reactionsReceived = globalUserReactionsReceived[userId] || 0;
+    const hasAvatar = opts.hasAvatar !== undefined ? opts.hasAvatar : !!globalUserAvatars[userId];
+    const shareCount = opts.shareCount !== undefined ? opts.shareCount : 0;
+
+    let totalXP = (postCount * 50) + (totalLikes * 10) + (commentCount * 5);
+    if (hasAvatar) totalXP += 20;
+    if (postCount >= 1) totalXP += 50;
+    if (commentCount >= 5) totalXP += 40;
+    if (shareCount >= 3) totalXP += 60;
+    if (postCount >= 3) totalXP += 100;
+    if (totalLikes >= 10) totalXP += 100;
+
+    const level = Math.floor(Math.sqrt(totalXP / 10)) + 1;
+    const currentLevelFloorXP = Math.pow(level - 1, 2) * 10;
+    const nextLevelXP = Math.pow(level, 2) * 10;
+    const range = Math.max(1, nextLevelXP - currentLevelFloorXP);
+    const pct = Math.min(100, Math.max(0, Math.round(((totalXP - currentLevelFloorXP) / range) * 100)));
+
+    return {
+        postCount,
+        totalLikes,
+        commentCount,
+        reactionsReceived,
+        totalXP,
+        level,
+        title: getLevelTitle(level),
+        nextLevelXP,
+        progressPct: pct
+    };
+}
+
+function triggerAuthAnim(elId) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.classList.remove("tiktok-auth-animate");
+    void el.offsetWidth;
+    el.classList.add("tiktok-auth-animate");
 }
 
 function clearRecoveryUI() {
@@ -1667,6 +1449,7 @@ function openRecoveryFormUI() {
     document.getElementById("auth-action-buttons").classList.add("hidden");
     document.getElementById("auth-title").innerText = "Set New Password";
     document.getElementById("reset-password-actions").classList.remove("hidden");
+    triggerAuthAnim("auth-section");
     document.getElementById("auth-section")?.scrollIntoView({ behavior: "smooth", block: "center" });
     if (window.location.hash || window.location.search.includes("code=") || window.location.search.includes("type=recovery")) {
         const cleanUrl = `${window.location.origin}${window.location.pathname}${window.location.search.replace(/([?&])(code|type|error|error_code|error_description)=[^&]*/g, "").replace(/^&/, "?")}`;
@@ -1678,6 +1461,15 @@ async function ensureProfileRowSynced(user) {
     if (!user) return "";
 
     let resolvedName = normalizeDisplayName(user.user_metadata?.display_name || "");
+
+    if (!resolvedName && user.email) {
+        try {
+            const pendingMap = JSON.parse(sessionStorage.getItem("pending_signup_names") || "{}");
+            if (pendingMap[user.email.toLowerCase()]) {
+                resolvedName = normalizeDisplayName(pendingMap[user.email.toLowerCase()]);
+            }
+        } catch (_) {}
+    }
 
     const { data: existingProfile, error: readError } = await supabase
         .from("profiles")
@@ -1746,6 +1538,8 @@ function showTikTokToast(title, msg) {
     const overlay = document.getElementById("tiktok-toast");
     document.getElementById("tiktok-toast-title").innerText = title;
     document.getElementById("tiktok-toast-msg").innerText = msg;
+    overlay.classList.remove("show");
+    void overlay.offsetWidth;
     overlay.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
@@ -1760,6 +1554,9 @@ async function fetchPostReactions() {
 
     const freshMap = {};
     const seenPair = new Set();
+    const postOwnerMap = {};
+    rawPostsData.forEach(p => { if (p.id !== undefined && p.user_id) postOwnerMap[p.id] = p.user_id; });
+    const receivedMap = {};
 
     data.forEach(r => {
         const pairKey = `${r.post_id}_${r.user_id}`;
@@ -1774,12 +1571,18 @@ async function fetchPostReactions() {
         entry.total += 1;
         entry.reactors.push({ user_id: r.user_id, emoji: r.emoji });
 
+        const ownerId = postOwnerMap[r.post_id];
+        if (ownerId) {
+            receivedMap[ownerId] = (receivedMap[ownerId] || 0) + 1;
+        }
+
         if (currentUser && r.user_id === currentUser.id) {
             entry.myEmoji = r.emoji;
         }
     });
 
     globalPostReactions = freshMap;
+    globalUserReactionsReceived = receivedMap;
 }
 
 function buildReactionBarHTML(postId) {
@@ -2013,6 +1816,23 @@ window.toggleReadMore = function(postId) {
     }
 };
 
+window.jumpToPost = function(postId) {
+    closeProfileDashboard();
+    closePublicProfile();
+    activeCategory = "all";
+    document.querySelectorAll(".filter-pill").forEach((p, idx) => p.classList.toggle("active", idx === 0));
+    const searchInput = document.getElementById("search-articles-input");
+    if (searchInput) searchInput.value = "";
+    applyAllFilters();
+
+    const targetEl = document.getElementById(`post-card-${postId}`);
+    if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        targetEl.classList.add("highlight-target");
+        setTimeout(() => targetEl.classList.remove("highlight-target"), 4000);
+    }
+};
+
 window.toggleTheme = function() {
     document.body.classList.toggle("light-theme");
     const icon = document.getElementById("theme-icon");
@@ -2076,6 +1896,7 @@ window.toggleAuthMode = function(mode) {
         btnLogin.setAttribute("onclick", "handleLogin()");
         btnSignup.setAttribute("onclick", "toggleAuthMode('signup')");
     }
+    triggerAuthAnim("main-auth-inputs");
 };
 
 async function checkAdminStatus(email) {
@@ -2113,22 +1934,14 @@ async function getTeamMemberRoleByUserId(userId) {
 
 async function getContributorBadge(userIdOrKey, totalLikes = 0) {
     if (!userIdOrKey) return null;
-    
     const isTeam = await getTeamMemberRoleByUserId(userIdOrKey);
     if (isTeam) return null;
-    
     const count = globalUserPostCounts[userIdOrKey] || 0;
     const likes = totalLikes || (globalUserLikesCounts[userIdOrKey] || 0);
-    
-    if (count >= 10 || likes >= 25) {
-        return { title: "Community Legend", icon: "fa-crown" };
-    } else if (count >= 5 || likes >= 10) {
-        return { title: "Master Creator", icon: "fa-award" };
-    } else if (count >= 3) {
-        return { title: "Top Contributor", icon: "fa-fire" };
-    } else if (count >= 1) {
-        return { title: "Newbie Creator", icon: "fa-seedling" };
-    }
+    if (count >= 10 || likes >= 25) return { title: "Community Legend", icon: "fa-crown" };
+    if (count >= 5 || likes >= 10) return { title: "Master Creator", icon: "fa-award" };
+    if (count >= 3) return { title: "Top Contributor", icon: "fa-fire" };
+    if (count >= 1) return { title: "Newbie Creator", icon: "fa-seedling" };
     return null;
 }
 
@@ -2168,20 +1981,14 @@ window.clearSelectedImages = function() {
 
 async function isEmailBanned(email) {
     if(!email) return false;
-    const { data, error } = await supabase.rpc('is_email_banned', {
-        email_to_check: email.trim()
-    });
-    if (error) return false;
-    return data === true;
+    const { data, error } = await supabase.rpc('is_email_banned', { email_to_check: email.trim() });
+    return error ? false : data === true;
 }
 
 async function isUserBanned(userId) {
     if(!userId) return false;
-    const { data, error } = await supabase.rpc('is_user_banned', {
-        target_user_id: userId
-    });
-    if (error) return false;
-    return data === true;
+    const { data, error } = await supabase.rpc('is_user_banned', { target_user_id: userId });
+    return error ? false : data === true;
 }
 
 async function isDisplayNameTaken(nameToCheck, excludeUserId = null) {
@@ -2215,17 +2022,13 @@ window.checkNameAvailabilityLive = function(inputId, statusId, excludeCurrentUse
 
     const rawName = inputEl.value;
     const normalizedName = normalizeDisplayName(rawName);
-
-    if (nameCheckTimers[inputId]) {
-        clearTimeout(nameCheckTimers[inputId]);
-    }
+    if (nameCheckTimers[inputId]) clearTimeout(nameCheckTimers[inputId]);
 
     if (!normalizedName) {
         statusEl.textContent = "";
         statusEl.className = "name-availability-msg";
         return;
     }
-
     if (rawName !== normalizedName) {
         statusEl.textContent = "⚠️ Extra or leading/trailing spaces are not allowed.";
         statusEl.className = "name-availability-msg taken";
@@ -2239,20 +2042,12 @@ window.checkNameAvailabilityLive = function(inputId, statusId, excludeCurrentUse
         try {
             const currentNorm = normalizeDisplayName(inputEl.value);
             if (currentNorm !== normalizedName) return;
-
             const excludeId = (excludeCurrentUser && currentUser) ? currentUser.id : null;
             const taken = await isDisplayNameTaken(normalizedName, excludeId);
-
             if (normalizeDisplayName(inputEl.value) !== normalizedName) return;
-
-            if (taken) {
-                statusEl.textContent = "❌ This name is already taken. Please choose another.";
-                statusEl.className = "name-availability-msg taken";
-            } else {
-                statusEl.textContent = "✅ This name is available!";
-                statusEl.className = "name-availability-msg available";
-            }
-        } catch (err) {
+            statusEl.textContent = taken ? "❌ This name is already taken. Please choose another." : "✅ This name is available!";
+            statusEl.className = taken ? "name-availability-msg taken" : "name-availability-msg available";
+        } catch (_) {
             if (normalizeDisplayName(inputEl.value) !== normalizedName) return;
             statusEl.textContent = "⚠️ Could not check availability right now.";
             statusEl.className = "name-availability-msg taken";
@@ -2267,17 +2062,13 @@ supabase
             const banned = await isEmailBanned(currentUser.email);
             if (banned) {
                 await supabase.auth.signOut();
-                currentUser = null;
-                userDisplayName = "";
-                isAdminUser = false;
+                currentUser = null; userDisplayName = ""; isAdminUser = false;
                 updateUI(false);
                 showRemovalNoticeModal();
             }
         }
     })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => {
-        loadPosts();
-    })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => loadPosts())
     .on('postgres_changes', { event: '*', schema: 'public', table: 'post_reactions' }, async (payload) => {
         const pid = payload.new?.post_id || payload.old?.post_id;
         await fetchPostReactions();
@@ -2291,7 +2082,13 @@ supabase
 const rawHash = window.location.hash || "";
 const hashParams = new URLSearchParams(rawHash.replace(/^#/, ""));
 const queryParams = new URLSearchParams(window.location.search);
-const hasRecoveryHint = hashParams.get("type") === "recovery" || queryParams.get("type") === "recovery" || !!queryParams.get("code");
+const hasRecoveryHint =
+    hashParams.get("type") === "recovery" ||
+    queryParams.get("type") === "recovery" ||
+    (rawHash.includes("access_token=") && rawHash.includes("recovery"));
+const hasSignupConfirmHint =
+    hashParams.get("type") === "signup" ||
+    queryParams.get("type") === "signup";
 const recoveryErrorCode = hashParams.get("error_code") || queryParams.get("error");
 
 if (recoveryErrorCode) {
@@ -2310,14 +2107,10 @@ supabase.auth.onAuthStateChange(async (event, session) => {
 
     if (event === 'USER_DELETED' || (currentUser && !session && event === 'AUTO SIGNED_OUT')) {
         const wasLoggedIn = !!currentUser;
-        currentUser = null;
-        userDisplayName = "";
-        isAdminUser = false;
+        currentUser = null; userDisplayName = ""; isAdminUser = false;
         clearRecoveryUI();
         updateUI(false);
-        if (wasLoggedIn) {
-            showRemovalNoticeModal();
-        }
+        if (wasLoggedIn) showRemovalNoticeModal();
         await loadPosts();
         return;
     }
@@ -2326,9 +2119,7 @@ supabase.auth.onAuthStateChange(async (event, session) => {
         const banned = await isEmailBanned(session.user.email);
         if (banned) {
             await supabase.auth.signOut();
-            currentUser = null;
-            userDisplayName = "";
-            isAdminUser = false;
+            currentUser = null; userDisplayName = ""; isAdminUser = false;
             clearRecoveryUI();
             updateUI(false);
             showRemovalNoticeModal();
@@ -2339,9 +2130,7 @@ supabase.auth.onAuthStateChange(async (event, session) => {
         const { data, error } = await supabase.auth.getUser();
         if (error || !data.user) {
             await supabase.auth.signOut();
-            currentUser = null;
-            userDisplayName = "";
-            isAdminUser = false;
+            currentUser = null; userDisplayName = ""; isAdminUser = false;
             clearRecoveryUI();
             updateUI(false);
             showRemovalNoticeModal();
@@ -2352,19 +2141,27 @@ supabase.auth.onAuthStateChange(async (event, session) => {
         currentUser = data.user;
         await ensureProfileRowSynced(currentUser);
         await checkAdminStatus(currentUser.email);
+
         if (event === 'SIGNED_IN' && !isRecoveryFlowActive) {
             clearRecoveryUI();
-        }
-        if (isPasswordRecoveryMode || isRecoveryFlowActive) {
+            // Show TikTok welcome animation ONLY when arriving from a signup email link
+            if (hasSignupConfirmHint) {
+                showTikTokToast("Account Verified!", `Welcome, ${userDisplayName || currentUser.email.split('@')[0]}!`);
+                await updateUI(true, true);
+                if (window.history.replaceState) {
+                    window.history.replaceState({}, document.title, window.location.pathname + window.location.search.replace(/([?&])(code|type)=[^&]*/g, "").replace(/^&/, "?"));
+                }
+            } else {
+                await updateUI(true, false);
+            }
+        } else if (isPasswordRecoveryMode || isRecoveryFlowActive) {
             openRecoveryFormUI();
         } else {
-            await updateUI(true);
+            await updateUI(true, false);
         }
         await loadPosts();
     } else {
-        currentUser = null;
-        userDisplayName = "";
-        isAdminUser = false;
+        currentUser = null; userDisplayName = ""; isAdminUser = false;
         updateUI(false);
         await loadPosts();
     }
@@ -2377,19 +2174,11 @@ supabase.auth.getSession().then(({ data }) => {
     }
 });
 
-window.showRemovalNoticeModal = function() {
-    document.getElementById("removal-notice-modal").classList.add("active");
-};
+window.showRemovalNoticeModal = () => document.getElementById("removal-notice-modal").classList.add("active");
+window.closeRemovalNotice = () => document.getElementById("removal-notice-modal").classList.remove("active");
+window.closeBannedProfileModal = () => document.getElementById("banned-profile-modal").classList.remove("active");
 
-window.closeRemovalNotice = function() {
-    document.getElementById("removal-notice-modal").classList.remove("active");
-};
-
-window.closeBannedProfileModal = function() {
-    document.getElementById("banned-profile-modal").classList.remove("active");
-};
-
-async function updateUI(isLoggedIn) {
+async function updateUI(isLoggedIn, animate = false) {
     const navProfileBtn = document.getElementById("nav-user-profile-btn");
     const navAvatarImg = document.getElementById("nav-avatar-img");
     const navAvatarIcon = document.getElementById("nav-avatar-icon");
@@ -2400,6 +2189,7 @@ async function updateUI(isLoggedIn) {
         clearRecoveryUI();
         document.getElementById("auth-logged-out").classList.add("hidden");
         document.getElementById("auth-logged-in").classList.remove("hidden");
+        if (animate) triggerAuthAnim("auth-logged-in");
         document.getElementById("user-display-email").innerText = currentUser.email;
         document.getElementById("summary-display-name").innerText = userDisplayName || currentUser.email.split('@')[0];
         document.getElementById("write-article-box").classList.remove("hidden");
@@ -2408,30 +2198,20 @@ async function updateUI(isLoggedIn) {
 
         const customAvatar = currentUser.user_metadata?.avatar_url;
         if (customAvatar) {
-            navAvatarImg.src = customAvatar;
-            navAvatarImg.classList.remove("hidden");
-            navAvatarIcon.classList.add("hidden");
-            summaryAvatarImg.src = customAvatar;
-            summaryAvatarImg.classList.remove("hidden");
-            summaryAvatarIcon.classList.add("hidden");
+            navAvatarImg.src = customAvatar; navAvatarImg.classList.remove("hidden"); navAvatarIcon.classList.add("hidden");
+            summaryAvatarImg.src = customAvatar; summaryAvatarImg.classList.remove("hidden"); summaryAvatarIcon.classList.add("hidden");
         } else {
-            navAvatarImg.classList.add("hidden");
-            navAvatarIcon.classList.remove("hidden");
-            summaryAvatarImg.classList.add("hidden");
-            summaryAvatarIcon.classList.remove("hidden");
+            navAvatarImg.classList.add("hidden"); navAvatarIcon.classList.remove("hidden");
+            summaryAvatarImg.classList.add("hidden"); summaryAvatarIcon.classList.remove("hidden");
         }
         
         const teamRole = await getTeamMemberRole(currentUser.email);
         const contributorRole = await getContributorBadge(currentUser.id);
         const previewContainer = document.getElementById("account-badge-preview");
         
-        if (teamRole) {
-            previewContainer.innerHTML = `<span class="badge-team"><i class="fa-solid ${teamRole.icon}"></i> ${teamRole.title}</span>`;
-        } else if (contributorRole) {
-            previewContainer.innerHTML = `<span class="badge-contributor"><i class="fa-solid ${contributorRole.icon}"></i> ${contributorRole.title}</span>`;
-        } else {
-            previewContainer.innerHTML = "";
-        }
+        if (teamRole) previewContainer.innerHTML = `<span class="badge-team"><i class="fa-solid ${teamRole.icon}"></i> ${teamRole.title}</span>`;
+        else if (contributorRole) previewContainer.innerHTML = `<span class="badge-contributor"><i class="fa-solid ${contributorRole.icon}"></i> ${contributorRole.title}</span>`;
+        else previewContainer.innerHTML = "";
 
         if (userDisplayName) {
             document.getElementById("name-setup").classList.add("hidden");
@@ -2458,28 +2238,19 @@ async function handleLogin() {
     if(!email || !passwordValue) return alert("Please enter both email and password.");
 
     const banned = await isEmailBanned(email);
-    if(banned) {
-        showRemovalNoticeModal();
-        return;
-    }
+    if(banned) { showRemovalNoticeModal(); return; }
 
     clearRecoveryUI();
 
-    const { data, error } = await supabase.auth.signInWithPassword({ email: email, password: passwordValue });
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password: passwordValue });
     if(error) {
         alert("Login Failed: " + error.message);
     } else {
         currentUser = data.user;
         await ensureProfileRowSynced(currentUser);
         await checkAdminStatus(currentUser.email);
-        
-        if(isAdminUser) {
-            showTikTokToast("Welcome Admin", "Logged in with Executive Administrator privileges.");
-        } else {
-            showTikTokToast("Welcome Back", "Logged in successfully.");
-        }
-
-        await updateUI(true);
+        showTikTokToast(isAdminUser ? "Welcome Admin" : "Welcome Back", isAdminUser ? "Logged in with Executive Administrator privileges." : "Logged in successfully.");
+        await updateUI(true, true);
         await loadPosts();
         document.getElementById("auth-email").value = "";
         document.getElementById("auth-password").value = "";
@@ -2490,32 +2261,16 @@ async function saveDisplayName() {
     const rawName = document.getElementById("custom-display-name").value;
     const chosenName = normalizeDisplayName(rawName);
     if(!chosenName) return alert("Please type a valid name!");
-    if(rawName !== chosenName) {
-        return alert("⚠️ Extra or leading/trailing spaces are not allowed in Creator Display Names.");
-    }
+    if(rawName !== chosenName) return alert("⚠️ Extra or leading/trailing spaces are not allowed in Creator Display Names.");
 
     try {
         const taken = await isDisplayNameTaken(chosenName, currentUser.id);
-        if (taken) {
-            return alert("⚠️ This display name is already in use by another user. Please choose another!");
-        }
-    } catch (err) {
-        return alert(err.message);
-    }
+        if (taken) return alert("⚠️ This display name is already in use by another user. Please choose another!");
+    } catch (err) { return alert(err.message); }
 
-    const { error: profileError } = await supabase
-        .from("profiles")
-        .upsert({ 
-            id: currentUser.id, 
-            email: currentUser.email, 
-            display_name: chosenName 
-        });
-
+    const { error: profileError } = await supabase.from("profiles").upsert({ id: currentUser.id, email: currentUser.email, display_name: chosenName });
     if (profileError) {
-        if (profileError.code === '23505') {
-            return alert("⚠️ This display name is already in use by another user. Please choose another!");
-        }
-        return alert(profileError.message);
+        return alert(profileError.code === '23505' ? "⚠️ This display name is already in use by another user. Please choose another!" : profileError.message);
     }
 
     await supabase.auth.updateUser({ data: { display_name: chosenName } });
@@ -2523,12 +2278,9 @@ async function saveDisplayName() {
 
     userDisplayName = chosenName;
     const statusEl = document.getElementById("custom-name-status");
-    if (statusEl) {
-        statusEl.textContent = "";
-        statusEl.className = "name-availability-msg";
-    }
+    if (statusEl) { statusEl.textContent = ""; statusEl.className = "name-availability-msg"; }
     showTikTokToast("Name Saved", "Display name updated successfully.");
-    await updateUI(true);
+    await updateUI(true, false);
     await loadPosts();
 }
 
@@ -2537,10 +2289,7 @@ function showNameEdit() {
     document.getElementById("name-setup").classList.remove("hidden");
     document.getElementById("name-confirmed").classList.add("hidden");
     const statusEl = document.getElementById("custom-name-status");
-    if (statusEl) {
-        statusEl.textContent = "";
-        statusEl.className = "name-availability-msg";
-    }
+    if (statusEl) { statusEl.textContent = ""; statusEl.className = "name-availability-msg"; }
 }
 
 async function handleSignUp() {
@@ -2550,53 +2299,54 @@ async function handleSignUp() {
     const password = document.getElementById("auth-password").value.trim();
     const confirmPassword = document.getElementById("auth-confirm-password").value.trim();
 
-    if(!email || !chosenName || !password || !confirmPassword) {
-        return alert("Please fill in email, unique display name, password, and confirm password.");
-    }
-    if(rawName !== chosenName) {
-        return alert("⚠️ Extra or leading/trailing spaces are not allowed in Creator Display Names.");
-    }
+    if(!email || !chosenName || !password || !confirmPassword) return alert("Please fill in email, unique display name, password, and confirm password.");
+    if(rawName !== chosenName) return alert("⚠️ Extra or leading/trailing spaces are not allowed in Creator Display Names.");
     if(password !== confirmPassword) return alert("Passwords do not match! Please re-check.");
     if(password.length < 6) return alert("Password must be at least 6 characters.");
 
     const banned = await isEmailBanned(email);
-    if(banned) {
-        showRemovalNoticeModal();
-        return;
-    }
+    if(banned) { showRemovalNoticeModal(); return; }
 
     try {
         const taken = await isDisplayNameTaken(chosenName, null);
-        if (taken) {
-            return alert("⚠️ This display name is already in use by another user. Please choose another!");
-        }
-    } catch (err) {
-        return alert(err.message);
-    }
+        if (taken) return alert("⚠️ This display name is already in use by another user. Please choose another!");
+    } catch (err) { return alert(err.message); }
 
     const signupBtn = document.getElementById("btn-show-signup");
-    if (signupBtn) {
-        signupBtn.disabled = true;
-        signupBtn.innerText = "Creating Account...";
-    }
+    if (signupBtn) { signupBtn.disabled = true; signupBtn.innerText = "Creating Account..."; }
 
-    const redirectUrl = `${window.location.origin}${window.location.pathname}`;
+    try {
+        const pendingMap = JSON.parse(sessionStorage.getItem("pending_signup_names") || "{}");
+        pendingMap[email.toLowerCase()] = chosenName;
+        sessionStorage.setItem("pending_signup_names", JSON.stringify(pendingMap));
+    } catch (_) {}
+
+    const redirectUrl = getAuthRedirectUrl();
     const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: {
-            emailRedirectTo: redirectUrl,
-            data: { display_name: chosenName }
-        }
+        options: { emailRedirectTo: redirectUrl, data: { display_name: chosenName } }
     });
 
-    if (signupBtn) {
-        signupBtn.disabled = false;
-        signupBtn.innerText = "Sign Up";
+    if (signupBtn) { signupBtn.disabled = false; signupBtn.innerText = "Sign Up"; }
+    if (error) {
+        const msg = (error.message || "").toLowerCase();
+        if (msg.includes("already registered") || msg.includes("already exists") || msg.includes("user already")) {
+            showTikTokToast("Already Registered", "This email is already registered. Please log in.");
+            toggleAuthMode('login');
+            document.getElementById("auth-email").value = email;
+            document.getElementById("auth-password").focus();
+            return alert("⚠️ This email is already registered! Please log in with your password (or use Forgot? if you don't remember it).");
+        }
+        return alert("Sign Up Failed: " + error.message);
     }
 
-    if(error) {
-        return alert("Sign Up Failed: " + error.message);
+    if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        showTikTokToast("Already Registered", "This email is already registered. Please log in.");
+        toggleAuthMode('login');
+        document.getElementById("auth-email").value = email;
+        document.getElementById("auth-password").focus();
+        return alert("⚠️ This email is already registered! Please log in with your password (or use Forgot? if you don't remember it).");
     }
 
     if (data?.session && data?.user) {
@@ -2605,7 +2355,7 @@ async function handleSignUp() {
         await ensureProfileRowSynced(currentUser);
         await checkAdminStatus(currentUser.email);
         showTikTokToast("Account Created", `Welcome, ${chosenName}!`);
-        await updateUI(true);
+        await updateUI(true, true);
         await loadPosts();
         return;
     }
@@ -2614,13 +2364,11 @@ async function handleSignUp() {
     document.getElementById("auth-confirm-password").value = "";
     document.getElementById("signup-display-name").value = "";
     const signupStatusEl = document.getElementById("signup-name-status");
-    if (signupStatusEl) {
-        signupStatusEl.textContent = "";
-        signupStatusEl.className = "name-availability-msg";
-    }
+    if (signupStatusEl) { signupStatusEl.textContent = ""; signupStatusEl.className = "name-availability-msg"; }
 
     showTikTokToast("Confirm Your Email", "Check your inbox (or Spam folder) for the confirmation link.");
     toggleAuthMode('login');
+    document.getElementById("auth-email").value = email;
 }
 
 async function showForgotPasswordPanel() {
@@ -2628,21 +2376,12 @@ async function showForgotPasswordPanel() {
     if (!email) return alert("Please type your Email address first in the input box!");
 
     const banned = await isEmailBanned(email);
-    if(banned) {
-        showRemovalNoticeModal();
-        return;
-    }
+    if(banned) { showRemovalNoticeModal(); return; }
 
-    const redirectUrl = `${window.location.origin}${window.location.pathname}`;
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: redirectUrl
-    });
-
-    if (error) {
-        alert("Could not send recovery email: " + error.message);
-    } else {
-        showTikTokToast("Reset Link Sent", "Check your inbox (or Spam folder) to reset your password.");
-    }
+    const redirectUrl = getAuthRedirectUrl();
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: redirectUrl });
+    if (error) alert("Could not send recovery email: " + error.message);
+    else showTikTokToast("Reset Link Sent", "Check your inbox (or Spam folder) to reset your password.");
 }
 
 async function handlePasswordUpdate() {
@@ -2650,37 +2389,24 @@ async function handlePasswordUpdate() {
     if (!newPassword || newPassword.length < 6) return alert("Password must be at least 6 characters.");
 
     const { data: sessData } = await supabase.auth.getSession();
-    if (!sessData?.session) {
-        return alert("No verified recovery session found. Please open the latest reset link from your email again.");
-    }
+    if (!sessData?.session) return alert("No verified recovery session found. Please open the latest reset link from your email again.");
 
     const recoveryEmail = sessData.session.user?.email || "";
     const saveBtn = document.getElementById("btn-save-new-password");
-    if (saveBtn) {
-        saveBtn.disabled = true;
-        saveBtn.innerText = "Saving...";
-    }
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.innerText = "Saving..."; }
 
     const { error } = await supabase.auth.updateUser({ password: newPassword });
-
     if (error) {
-        if (saveBtn) {
-            saveBtn.disabled = false;
-            saveBtn.innerText = "Save New Password";
-        }
-        alert("Error updating password: " + error.message);
-        return;
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.innerText = "Save New Password"; }
+        return alert("Error updating password: " + error.message);
     }
 
     isPasswordRecoveryMode = false;
     isRecoveryFlowActive = false;
-    showTikTokToast("Password Updated", "Please log in with your email and new password.");
+    showTikTokToast("Password Updated", "Reset closed. Enter your new password to log in.");
 
     setTimeout(async () => {
-        if (saveBtn) {
-            saveBtn.disabled = false;
-            saveBtn.innerText = "Save New Password";
-        }
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.innerText = "Save New Password"; }
         clearRecoveryUI();
         document.getElementById("auth-password").value = "";
         document.getElementById("auth-confirm-password").value = "";
@@ -2688,9 +2414,7 @@ async function handlePasswordUpdate() {
         document.getElementById("auth-action-buttons").classList.remove("hidden");
 
         await supabase.auth.signOut();
-        currentUser = null;
-        userDisplayName = "";
-        isAdminUser = false;
+        currentUser = null; userDisplayName = ""; isAdminUser = false;
         updateUI(false);
         toggleAuthMode('login');
 
@@ -2698,7 +2422,7 @@ async function handlePasswordUpdate() {
         const passwordInput = document.getElementById("auth-password");
         if (emailInput && recoveryEmail) emailInput.value = recoveryEmail;
         if (passwordInput) passwordInput.focus();
-    }, 2400);
+    }, 1200);
 }
 
 function cancelResetMode() {
@@ -2710,19 +2434,14 @@ function cancelResetMode() {
     document.getElementById("auth-confirm-password").value = "";
     document.getElementById("signup-display-name").value = "";
     const signupStatusEl = document.getElementById("signup-name-status");
-    if (signupStatusEl) {
-        signupStatusEl.textContent = "";
-        signupStatusEl.className = "name-availability-msg";
-    }
-    updateUI(!!currentUser);
+    if (signupStatusEl) { signupStatusEl.textContent = ""; signupStatusEl.className = "name-availability-msg"; }
+    updateUI(!!currentUser, false);
 }
 
 async function handleLogout() { 
     clearRecoveryUI();
     await supabase.auth.signOut(); 
-    currentUser = null;
-    userDisplayName = "";
-    isAdminUser = false;
+    currentUser = null; userDisplayName = ""; isAdminUser = false;
     updateUI(false);
 }
 
@@ -2733,13 +2452,11 @@ function applyAllFilters() {
     posts.forEach(post => {
         const cat = post.getAttribute("data-category") || "";
         const categoryMatch = (activeCategory === "all" || cat === activeCategory);
-
         const titleText = (post.querySelector("h2")?.innerText || "").toLowerCase();
         const bodyText = (post.querySelector(".post-body")?.innerText || "").toLowerCase();
         const authorText = (post.getAttribute("data-author") || "").toLowerCase();
         const gearText = (post.getAttribute("data-gear") || "").toLowerCase();
-        const categoryText = cat.toLowerCase();
-        const searchMatch = (query === "" || titleText.includes(query) || bodyText.includes(query) || authorText.includes(query) || gearText.includes(query) || categoryText.includes(query));
+        const searchMatch = (query === "" || titleText.includes(query) || bodyText.includes(query) || authorText.includes(query) || gearText.includes(query) || cat.toLowerCase().includes(query));
 
         post.classList.toggle("filter-hide", !categoryMatch);
         post.classList.toggle("search-hide", !searchMatch);
@@ -2748,34 +2465,21 @@ function applyAllFilters() {
 
 function filterCategoryFeed(category, element) {
     activeCategory = category;
-    const pills = document.querySelectorAll(".filter-pill");
-    pills.forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
     if (element) element.classList.add("active");
     applyAllFilters();
 }
 
-function filterSearchPosts() {
-    applyAllFilters();
-}
-
-window.filterByTag = function(tag) {
-    const searchInput = document.getElementById("search-articles-input");
-    searchInput.value = tag;
-    applyAllFilters();
-    searchInput.scrollIntoView({ behavior: 'smooth' });
-};
-
-window.sortPostsFeed = function() {
-    const sortVal = document.getElementById("sort-posts-select").value;
-    loadPostsUI(rawPostsData, sortVal);
-};
+function filterSearchPosts() { applyAllFilters(); }
+window.filterByTag = (tag) => { const s = document.getElementById("search-articles-input"); s.value = tag; applyAllFilters(); s.scrollIntoView({ behavior: 'smooth' }); };
+window.sortPostsFeed = () => loadPostsUI(rawPostsData, document.getElementById("sort-posts-select").value);
 
 function updateLeaderboard(posts) {
     const creators = {};
     posts.forEach(p => {
         const name = p.author || 'Anonymous';
         const uid = p.user_id || '';
-        if(!creators[name]) creators[name] = { name: name, posts: 0, likes: 0, user_id: uid, verified: false };
+        if(!creators[name]) creators[name] = { name, posts: 0, likes: 0, user_id: uid, verified: false };
         creators[name].posts += 1;
         creators[name].likes += (p.likes || 0);
         if (p.verified === true) creators[name].verified = true;
@@ -2784,58 +2488,41 @@ function updateLeaderboard(posts) {
     const sorted = Object.values(creators).sort((a,b) => (b.likes + b.posts * 2) - (a.likes + a.posts * 2)).slice(0, 5);
     const container = document.getElementById("leaderboard-container");
     container.innerHTML = "";
-
     sorted.forEach((c, idx) => {
         const encUserId = safeB64Encode(c.user_id || "");
         const encName = safeB64Encode(c.name || "");
         const blueTick = c.verified ? getBlueTickSVG("sm") : "";
-        container.innerHTML += `
-            <li class="leaderboard-item" style="cursor:pointer;" onclick="openPublicProfile('${encName}', '${encUserId}')">
-                <span class="rank-num">#${idx + 1}</span>
-                <div class="leaderboard-info">
-                    <span class="leaderboard-name">${c.name}${blueTick}</span>
-                    <span class="leaderboard-stats">${c.posts} Articles • ${c.likes} Likes</span>
-                </div>
-            </li>
-        `;
+        container.innerHTML += `<li class="leaderboard-item" style="cursor:pointer;" onclick="openPublicProfile('${encName}', '${encUserId}')"><span class="rank-num">#${idx + 1}</span><div class="leaderboard-info"><span class="leaderboard-name">${c.name}${blueTick}</span><span class="leaderboard-stats">${c.posts} Articles • ${c.likes} Likes</span></div></li>`;
     });
 }
 
 function getEmbedVideoHTML(url) {
     if (!url) return "";
-    let embedUrl = "";
-    
-    const ytRegExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-    const ytMatch = url.match(ytRegExp);
-
-    if (ytMatch && ytMatch[2].length === 11) {
-        embedUrl = `https://www.youtube.com/embed/${ytMatch[2]}?rel=0`;
-    } else if (url.includes("vimeo.com")) {
-        const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
-        if (vimeoMatch) embedUrl = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
-    }
-
-    if (embedUrl) {
-        return `<div class="video-embed-container"><iframe src="${embedUrl}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>`;
+    const ytMatch = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|watch\?v=|\&v=)([^#\&\?]*).*/);
+    if (ytMatch && ytMatch[2].length === 11) return `<div class="video-embed-container"><iframe src="https://www.youtube.com/embed/${ytMatch[2]}?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>`;
+    if (url.includes("vimeo.com")) {
+        const vMatch = url.match(/vimeo\.com\/(\d+)/);
+        if (vMatch) return `<div class="video-embed-container"><iframe src="https://player.vimeo.com/video/${vMatch[1]}" allowfullscreen></iframe></div>`;
     }
     return "";
 }
 
 function formatHashtags(text) {
-    if(!text) return "";
-    return text.replace(/#(\w+)/g, '<span class="tag-click" onclick="filterByTag(\'#$1\')">#$1</span>');
+    return text ? text.replace(/#(\w+)/g, '<span class="tag-click" onclick="filterByTag(\'#$1\')">#$1</span>') : "";
 }
 
 async function fetchCommentCounts() {
     globalPostCommentCounts = {};
+    globalUserCommentCounts = {};
     const { data, error } = await supabase.from("comments").select("post_id, user_id, name");
     if (error || !data) return;
     data.forEach(c => {
         if (c.post_id !== null && c.post_id !== undefined) {
             globalPostCommentCounts[c.post_id] = (globalPostCommentCounts[c.post_id] || 0) + 1;
         }
-        if (c.user_id && c.name && !globalUserNames[c.user_id]) {
-            globalUserNames[c.user_id] = c.name;
+        if (c.user_id) {
+            globalUserCommentCounts[c.user_id] = (globalUserCommentCounts[c.user_id] || 0) + 1;
+            if (c.name && !globalUserNames[c.user_id]) globalUserNames[c.user_id] = c.name;
         }
     });
 }
@@ -2845,33 +2532,34 @@ async function loadPosts() {
     if(error) return console.log(error);
 
     rawPostsData = data || [];
-    
     globalUserPostCounts = {};
     globalUserLikesCounts = {};
+    globalUserFirstSeen = {};
     globalUserAvatars = {};
     globalUserNames = {};
     globalUserVerified = {};
 
-    if (data) {
-        data.forEach(p => {
-            if (p.user_id) {
-                const uid = p.user_id;
-                globalUserPostCounts[uid] = (globalUserPostCounts[uid] || 0) + 1;
-                globalUserLikesCounts[uid] = (globalUserLikesCounts[uid] || 0) + (p.likes || 0);
-                if (p.author_avatar) globalUserAvatars[uid] = p.author_avatar;
-                if (p.author) globalUserNames[uid] = p.author;
-                if (p.verified === true) globalUserVerified[uid] = true;
+    data.forEach(p => {
+        if (p.user_id) {
+            const uid = p.user_id;
+            globalUserPostCounts[uid] = (globalUserPostCounts[uid] || 0) + 1;
+            globalUserLikesCounts[uid] = (globalUserLikesCounts[uid] || 0) + (p.likes || 0);
+            if (p.author_avatar) globalUserAvatars[uid] = p.author_avatar;
+            if (p.author) globalUserNames[uid] = p.author;
+            if (p.verified === true) globalUserVerified[uid] = true;
+            if (p.created_at) {
+                const prev = globalUserFirstSeen[uid];
+                if (!prev || new Date(p.created_at) < new Date(prev)) {
+                    globalUserFirstSeen[uid] = p.created_at;
+                }
             }
-        });
-    }
+        }
+    });
 
     await Promise.all([fetchCommentCounts(), fetchPostReactions()]);
-
     if (currentUser) {
         await checkAdminStatus(currentUser.email);
-        if (!isPasswordRecoveryMode) {
-            await updateUI(true);
-        }
+        if (!isPasswordRecoveryMode) await updateUI(true, false);
     }
 
     updateLeaderboard(rawPostsData);
@@ -2879,48 +2567,72 @@ async function loadPosts() {
     await loadPostsUI(rawPostsData, sortVal);
 }
 
+function handleDeepLinks() {
+    if (deepLinkHandled) return;
+    const urlParams = new URLSearchParams(window.location.search);
+    const targetPostId = urlParams.get('post');
+    const targetCreator = urlParams.get('creator');
+
+    if (targetPostId) {
+        deepLinkHandled = true;
+        setTimeout(() => {
+            window.jumpToPost(targetPostId);
+        }, 350);
+    } else if (targetCreator) {
+        deepLinkHandled = true;
+        setTimeout(() => {
+            const needle = decodeURIComponent(targetCreator).trim();
+            const needleLower = needle.toLowerCase();
+            let matchedUid = "";
+            let matchedName = needle;
+
+            if (globalUserNames[needle]) {
+                matchedUid = needle;
+                matchedName = globalUserNames[needle];
+            } else {
+                const foundEntry = Object.entries(globalUserNames).find(([uid, name]) =>
+                    uid === needle || (name && name.toLowerCase() === needleLower)
+                );
+                if (foundEntry) {
+                    matchedUid = foundEntry[0];
+                    matchedName = foundEntry[1];
+                }
+            }
+
+            if (matchedUid) {
+                window.openPublicProfile(safeB64Encode(matchedName), safeB64Encode(matchedUid));
+            }
+        }, 350);
+    }
+}
+
 async function loadPostsUI(data, sortBy = "latest") {
     const myGen = ++renderGeneration;
     const box = document.getElementById("posts");
-
     if (!data || data.length === 0) {
-        if (myGen === renderGeneration) {
-            box.innerHTML = `<div class="auth-msg">No discussions or articles found yet. Be the first to publish one!</div>`;
-        }
+        if (myGen === renderGeneration) box.innerHTML = `<div class="auth-msg">No discussions or articles found yet. Be the first to publish one!</div>`;
         return;
     }
 
     let uniquePosts = [];
     const seenIds = new Set();
-    for (const post of data) {
-        if (!seenIds.has(post.id)) {
-            seenIds.add(post.id);
-            uniquePosts.push(post);
-        }
-    }
+    for (const post of data) { if (!seenIds.has(post.id)) { seenIds.add(post.id); uniquePosts.push(post); } }
 
     uniquePosts.sort((a, b) => {
         const pinDiff = (b.is_pinned === true ? 1 : 0) - (a.is_pinned === true ? 1 : 0);
         if (pinDiff !== 0) return pinDiff;
-
-        if (sortBy === "liked") {
-            return (b.likes || 0) - (a.likes || 0) || (b.id - a.id);
-        }
-        if (sortBy === "commented") {
-            const cA = globalPostCommentCounts[a.id] || 0;
-            const cB = globalPostCommentCounts[b.id] || 0;
-            return cB - cA || (b.id - a.id);
-        }
+        if (sortBy === "liked") return (b.likes || 0) - (a.likes || 0) || (b.id - a.id);
+        if (sortBy === "commented") return (globalPostCommentCounts[b.id] || 0) - (globalPostCommentCounts[a.id] || 0) || (b.id - a.id);
         return b.id - a.id;
     });
 
     let fullHTML = "";
     const commentPostIds = [];
+    const shareBase = getShareBaseUrl();
 
     for(const post of uniquePosts){
         const teamInfo = await getTeamMemberRoleByUserId(post.user_id);
         const contributorInfo = await getContributorBadge(post.user_id, post.likes || 0);
-
         if (myGen !== renderGeneration) return;
 
         const isVerified = post.verified === true || !!teamInfo;
@@ -2928,160 +2640,73 @@ async function loadPostsUI(data, sortBy = "latest") {
         const commentCount = globalPostCommentCounts[post.id] || 0;
         const readTime = getReadingTime(post.content);
         const formattedDate = formatPostDate(post.created_at);
-        const dateChipHTML = formattedDate ? `<span>•</span><span class="post-date-chip" title="${new Date(post.created_at).toLocaleString()}"><i class="fa-regular fa-calendar"></i> ${formattedDate}</span>` : "";
+        const dateChipHTML = formattedDate ? `<span>•</span><span class="post-date-chip"><i class="fa-regular fa-calendar"></i> ${formattedDate}</span>` : "";
         const gearHTML = post.gear_tag ? `<div class="gear-tag-chip"><i class="fa-solid fa-camera"></i> ${post.gear_tag}</div>` : "";
-
         const authorAvatarUrl = post.author_avatar || globalUserAvatars[post.user_id] || "https://via.placeholder.com/150/111/fff?text=User";
 
         const commentFormHTML = currentUser 
-            ? `<div class="comment-form-block">
-                <input id="cmsg-${post.id}" placeholder="Write a response...">
-                <button id="cbtn-${post.id}" onclick="addComment(${post.id}, '${safeB64Encode(post.title || '')}')">Reply</button>
-               </div>`
+            ? `<div class="comment-form-block"><input id="cmsg-${post.id}" placeholder="Write a response..."><button id="cbtn-${post.id}" onclick="addComment(${post.id}, '${safeB64Encode(post.title || '')}')">Reply</button></div>`
             : `<div class="auth-msg" style="font-size:12px; padding: 10px 0 0 0; text-align:left; background:none; border:none;">🔒 Log in to respond to this discussion.</div>`;
 
         let creatorControlsHTML = "";
-        let isOwnerOrAdmin = currentUser && (post.user_id === currentUser.id || post.author === userDisplayName || isAdminUser);
-        
+        const isOwnerOrAdmin = currentUser && (post.user_id === currentUser.id || post.author === userDisplayName || isAdminUser);
         if (isOwnerOrAdmin) {
-            const encTitle = safeB64Encode(post.title || "");
-            const encContent = safeB64Encode(post.content || "");
-            const encCategory = safeB64Encode(post.category || "");
-            const encGear = safeB64Encode(post.gear_tag || "");
-
-            let pinButtonHTML = "";
-            if (isAdminUser) {
-                pinButtonHTML = `<button class="btn-control btn-control-pin" onclick="togglePinPost(${post.id}, ${isPinned})"><i class="fa-solid fa-thumbtack"></i> ${isPinned ? 'Unpin' : 'Pin'}</button>`;
-            }
-
-            creatorControlsHTML = `
-                <div class="creator-control">
-                    ${pinButtonHTML}
-                    <button class="btn-control btn-control-edit" onclick="triggerEditPost(${post.id}, '${encTitle}', '${encCategory}', '${encContent}', '${post.video_url || ''}', '${encGear}')"><i class="fa-solid fa-pen"></i> Edit</button>
-                    <button class="btn-control btn-control-delete" onclick="deletePost(${post.id})"><i class="fa-solid fa-trash"></i> Delete</button>
-                </div>
-            `;
+            const pinButtonHTML = isAdminUser ? `<button class="btn-control btn-control-pin" onclick="togglePinPost(${post.id}, ${isPinned})"><i class="fa-solid fa-thumbtack"></i> ${isPinned ? 'Unpin' : 'Pin'}</button>` : "";
+            creatorControlsHTML = `<div class="creator-control">${pinButtonHTML}<button class="btn-control btn-control-edit" onclick="triggerEditPost(${post.id}, '${safeB64Encode(post.title || '')}', '${safeB64Encode(post.category || '')}', '${safeB64Encode(post.content || '')}', '${post.video_url || ''}', '${safeB64Encode(post.gear_tag || '')}')"><i class="fa-solid fa-pen"></i> Edit</button><button class="btn-control btn-control-delete" onclick="deletePost(${post.id})"><i class="fa-solid fa-trash"></i> Delete</button></div>`;
         } else {
-            creatorControlsHTML = `
-                <div class="creator-control">
-                    <button class="btn-control btn-control-report" onclick="reportPost(${post.id})" title="Report post"><i class="fa-regular fa-flag"></i></button>
-                </div>
-            `;
+            creatorControlsHTML = `<div class="creator-control"><button class="btn-control btn-control-report" onclick="reportPost(${post.id})" title="Report post"><i class="fa-regular fa-flag"></i></button></div>`;
         }
 
-        let verifiedBadgeHTML = isVerified ? `<span class="badge">${getBlueTickSVG("sm")} Verified Creator</span>` : "";
-        let teamBadgeHTML = teamInfo ? `<span class="badge-team"><i class="fa-solid ${teamInfo.icon}"></i> ${teamInfo.title}</span>` : "";
-        let contributorBadgeHTML = (!teamInfo && contributorInfo) ? `<span class="badge-contributor"><i class="fa-solid ${contributorInfo.icon}"></i> ${contributorInfo.title}</span>` : "";
-        let pinnedBadgeHTML = isPinned ? `<span class="badge-pinned"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : "";
-        
         let postMediaHTML = getEmbedVideoHTML(post.video_url);
-
+        const authorWatermarkName = post.author || "Next Frame Digital";
         if (post.image_urls && Array.isArray(post.image_urls) && post.image_urls.length > 0) {
-            const authorWatermarkName = post.author || "Next Frame Digital";
             if (post.image_urls.length === 1) {
-                postMediaHTML += `
-                    <div class="media-container">
-                        <img src="${post.image_urls[0]}" alt="Production Post Image">
-                        <div class="photo-watermark">
-                            <i class="fa-solid fa-camera-retro"></i> <span>${authorWatermarkName}</span>
-                        </div>
-                    </div>`;
+                postMediaHTML += `<div class="media-container"><img src="${post.image_urls[0]}" alt="Production Post Image"><div class="photo-watermark"><i class="fa-solid fa-camera-retro"></i> <span>${authorWatermarkName}</span></div></div>`;
             } else {
-                let slidesHTML = "";
-                let dotsHTML = "";
-                post.image_urls.forEach((url, idx) => {
-                    slidesHTML += `<div class="carousel-slide"><img src="${url}" alt="Slide ${idx + 1}"></div>`;
-                    dotsHTML += `<div class="carousel-dot ${idx === 0 ? 'active' : ''}" onclick="currentSlide(${post.id}, ${idx})"></div>`;
-                });
-                postMediaHTML += `
-                    <div class="carousel-container" id="carousel-${post.id}">
-                        <div class="carousel-track-wrapper" id="track-${post.id}">
-                            ${slidesHTML}
-                        </div>
-                        <button class="carousel-btn carousel-prev" onclick="moveCarousel(${post.id}, -1)"><i class="fa-solid fa-chevron-left"></i></button>
-                        <button class="carousel-btn carousel-next" onclick="moveCarousel(${post.id}, 1)"><i class="fa-solid fa-chevron-right"></i></button>
-                        <div class="carousel-dots" id="dots-${post.id}">
-                            ${dotsHTML}
-                        </div>
-                        <div class="photo-watermark">
-                            <i class="fa-solid fa-camera-retro"></i> <span>${authorWatermarkName}</span>
-                        </div>
-                    </div>`;
+                const slidesHTML = post.image_urls.map((url, idx) => `<div class="carousel-slide"><img src="${url}" alt="Slide ${idx + 1}"></div>`).join("");
+                const dotsHTML = post.image_urls.map((_, idx) => `<div class="carousel-dot ${idx === 0 ? 'active' : ''}" onclick="currentSlide(${post.id}, ${idx})"></div>`).join("");
+                postMediaHTML += `<div class="carousel-container" id="carousel-${post.id}"><div class="carousel-track-wrapper" id="track-${post.id}">${slidesHTML}</div><button class="carousel-btn carousel-prev" onclick="moveCarousel(${post.id}, -1)"><i class="fa-solid fa-chevron-left"></i></button><button class="carousel-btn carousel-next" onclick="moveCarousel(${post.id}, 1)"><i class="fa-solid fa-chevron-right"></i></button><div class="carousel-dots" id="dots-${post.id}">${dotsHTML}</div><div class="photo-watermark"><i class="fa-solid fa-camera-retro"></i> <span>${authorWatermarkName}</span></div></div>`;
             }
         } else if (post.image_url) {
-            const authorWatermarkName = post.author || "Next Frame Digital";
-            postMediaHTML += `
-                <div class="media-container">
-                    <img src="${post.image_url}" alt="Production Post Image">
-                    <div class="photo-watermark">
-                        <i class="fa-solid fa-camera-retro"></i> <span>${authorWatermarkName}</span>
-                    </div>
-                </div>`;
+            postMediaHTML += `<div class="media-container"><img src="${post.image_url}" alt="Production Post Image"><div class="photo-watermark"><i class="fa-solid fa-camera-retro"></i> <span>${authorWatermarkName}</span></div></div>`;
         }
 
         const isSaved = isArticleSaved(post.id);
-        const shareMessage = `🎬 "${post.title}" by ${post.author || 'Creator'} (${post.category})\n\nExplore insights, creative media stories, and production updates from Next Frame Digital - Frame Masters Community.\n\nRead more here: ${window.location.origin}${window.location.pathname}?post=${post.id}`;
-
-        const encAuthorName = safeB64Encode(post.author || 'Anonymous');
-        const encAuthorUserId = safeB64Encode(post.user_id || '');
-        const inlineTick = isVerified ? getBlueTickSVG() : "";
-
+        const articleUrl = `${shareBase}?post=${post.id}`;
+        const shareMessage = `🎬 "${post.title}" by ${post.author || 'Creator'} (${post.category})\n\nRead more here: ${articleUrl}`;
         const isLongPost = (post.content || "").length > 280;
         const bodyHTML = isLongPost
-            ? `<div class="post-body-wrap">
-                    <div class="post-body collapsed" id="post-body-${post.id}">${formatHashtags(post.content)}</div>
-                    <div class="post-body-fade" id="post-fade-${post.id}"></div>
-                    <button type="button" class="read-more-btn" id="read-more-btn-${post.id}" onclick="toggleReadMore(${post.id})">Read more <i class="fa-solid fa-chevron-down"></i></button>
-               </div>`
+            ? `<div class="post-body-wrap"><div class="post-body collapsed" id="post-body-${post.id}">${formatHashtags(post.content)}</div><div class="post-body-fade" id="post-fade-${post.id}"></div><button type="button" class="read-more-btn" id="read-more-btn-${post.id}" onclick="toggleReadMore(${post.id})">Read more <i class="fa-solid fa-chevron-down"></i></button></div>`
             : `<div class="post-body-wrap"><div class="post-body" id="post-body-${post.id}">${formatHashtags(post.content)}</div></div>`;
 
         fullHTML += `
             <div class="post-card ${isPinned ? 'pinned-post' : ''}" id="post-card-${post.id}" data-category="${post.category}" data-author="${post.author || ''}" data-gear="${post.gear_tag || ''}">
                 <div class="meta-row">
-                    <div class="author-meta-box" onclick="openPublicProfile('${encAuthorName}', '${encAuthorUserId}')" title="View Creator Profile">
+                    <div class="author-meta-box" onclick="openPublicProfile('${safeB64Encode(post.author || 'Anonymous')}', '${safeB64Encode(post.user_id || '')}')">
                         <img src="${authorAvatarUrl}" class="author-avatar-img" alt="Author Avatar">
-                        <span><strong>${post.author || 'Anonymous'}</strong>${inlineTick}</span>
+                        <span><strong>${post.author || 'Anonymous'}</strong>${isVerified ? getBlueTickSVG() : ""}</span>
                     </div>
-                    <span>•</span>
-                    <span class="tag-click" onclick="filterByTag('#${post.category}')">#${post.category}</span>
-                    ${dateChipHTML}
-                    <span>•</span>
-                    <span class="reading-time-chip"><i class="fa-regular fa-clock"></i> ${readTime}</span>
-                    ${pinnedBadgeHTML}
-                    ${verifiedBadgeHTML}
-                    ${teamBadgeHTML}
-                    ${contributorBadgeHTML}
+                    <span>•</span><span class="tag-click" onclick="filterByTag('#${post.category}')">#${post.category}</span>${dateChipHTML}<span>•</span><span class="reading-time-chip"><i class="fa-regular fa-clock"></i> ${readTime}</span>
+                    ${isPinned ? `<span class="badge-pinned"><i class="fa-solid fa-thumbtack"></i> Pinned</span>` : ""}
+                    ${isVerified ? `<span class="badge">${getBlueTickSVG("sm")} Verified Creator</span>` : ""}
+                    ${teamInfo ? `<span class="badge-team"><i class="fa-solid ${teamInfo.icon}"></i> ${teamInfo.title}</span>` : ""}
+                    ${(!teamInfo && contributorInfo) ? `<span class="badge-contributor"><i class="fa-solid ${contributorInfo.icon}"></i> ${contributorInfo.title}</span>` : ""}
                 </div>
-                <h2>${post.title}</h2>
-                ${gearHTML}
-                ${postMediaHTML}
-                ${bodyHTML}
-                
+                <h2>${post.title}</h2>${gearHTML}${postMediaHTML}${bodyHTML}
                 <div class="actions-footer">
-                    <div class="like-trigger" onclick="likePost(${post.id}, ${post.likes || 0})">
-                        <i class="fa-solid fa-heart"></i> <span>${post.likes || 0}</span>
-                    </div>
+                    <div class="like-trigger" onclick="likePost(${post.id}, ${post.likes || 0})"><i class="fa-solid fa-heart"></i> <span>${post.likes || 0}</span></div>
                     <span id="rslot-${post.id}">${buildReactionBarHTML(post.id)}</span>
-                    <div class="comment-count-pill" onclick="document.getElementById('comments-${post.id}').scrollIntoView({behavior:'smooth', block:'center'})">
-                        <i class="fa-regular fa-comment"></i> <span id="ccount-${post.id}">${commentCount}</span>
-                    </div>
-                    <div class="bookmark-trigger ${isSaved ? 'saved' : ''}" id="bm-btn-${post.id}" onclick="toggleBookmarkArticle(${post.id}, '${safeB64Encode(post.title || '')}')">
-                        <i class="fa-solid fa-bookmark"></i> <span>${isSaved ? 'Saved' : 'Save'}</span>
-                    </div>
-                    <button class="btn-control" onclick="shareArticle(\`${encodeURIComponent(shareMessage)}\`)"><i class="fa-solid fa-share-nodes"></i> Share</button>
+                    <div class="comment-count-pill" onclick="document.getElementById('comments-${post.id}').scrollIntoView({behavior:'smooth', block:'center'})"><i class="fa-regular fa-comment"></i> <span id="ccount-${post.id}">${commentCount}</span></div>
+                    <div class="bookmark-trigger ${isSaved ? 'saved' : ''}" id="bm-btn-${post.id}" onclick="toggleBookmarkArticle(${post.id}, '${safeB64Encode(post.title || '')}')"><i class="fa-solid fa-bookmark"></i> <span>${isSaved ? 'Saved' : 'Save'}</span></div>
+                    <button class="btn-control" onclick="shareArticle(\`${encodeURIComponent(shareMessage)}\`, '${articleUrl}')"><i class="fa-solid fa-share-nodes"></i> Share</button>
                     ${creatorControlsHTML}
                 </div>
-
-                <div class="comments-segment">
-                    <div id="comments-${post.id}"></div>
-                    ${commentFormHTML}
-                </div>
+                <div class="comments-segment"><div id="comments-${post.id}"></div>${commentFormHTML}</div>
             </div>`;
         commentPostIds.push(post.id);
     }
 
     if (myGen !== renderGeneration) return;
-
     box.innerHTML = fullHTML;
     applyAllFilters();
 
@@ -3090,101 +2715,80 @@ async function loadPostsUI(data, sortBy = "latest") {
         await loadComments(pid);
     }
 
-    if (myGen !== renderGeneration) return;
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const targetPostId = urlParams.get('post');
-    if (targetPostId) {
-        setTimeout(() => {
-            const targetEl = document.getElementById(`post-card-${targetPostId}`);
-            if (targetEl) {
-                targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                targetEl.classList.add('highlight-target');
-                setTimeout(() => targetEl.classList.remove('highlight-target'), 4000);
-            }
-        }, 500);
-    }
+    handleDeepLinks();
 }
 
 window.openPublicProfile = async function(encName, encUserId) {
     const authorName = safeB64Decode(encName);
     const authorUserId = safeB64Decode(encUserId);
+    if (await isUserBanned(authorUserId)) { document.getElementById("banned-profile-modal").classList.add("active"); return; }
+    if (currentUser && currentUser.id === authorUserId) { openProfileDashboard(); return; }
 
-    const banned = await isUserBanned(authorUserId);
-    if (banned) {
-        document.getElementById("banned-profile-modal").classList.add("active");
-        return;
-    }
+    document.getElementById("pub-avatar-img").src = globalUserAvatars[authorUserId] || "https://via.placeholder.com/150/111/fff?text=User";
 
-    if (currentUser && currentUser.id === authorUserId) {
-        openProfileDashboard();
-        return;
-    }
+    const stats = calculateCreatorStats(authorUserId, { hasAvatar: !!globalUserAvatars[authorUserId] });
+    document.getElementById("pub-stat-posts").innerText = stats.postCount;
+    document.getElementById("pub-stat-likes").innerText = stats.totalLikes;
+    document.getElementById("pub-stat-comments").innerText = stats.commentCount;
+    document.getElementById("pub-stat-reactions").innerText = stats.reactionsReceived;
+    document.getElementById("pub-level-label").innerText = `Level ${stats.level} • ${stats.title}`;
+    document.getElementById("pub-xp-label").innerText = `${stats.totalXP} / ${stats.nextLevelXP} XP`;
+    document.getElementById("pub-xp-bar").style.width = `${stats.progressPct}%`;
 
-    const avatarUrl = globalUserAvatars[authorUserId] || "https://via.placeholder.com/150/111/fff?text=User";
-    document.getElementById("pub-avatar-img").src = avatarUrl;
+    const firstSeen = globalUserFirstSeen[authorUserId];
+    const pubAge = firstSeen ? ` (${formatAccountAge(firstSeen)})` : "";
+    document.getElementById("pub-member-since").innerHTML = `<i class="fa-regular fa-calendar-check" style="color:#ff944d;"></i> Active Since: <strong>${firstSeen ? formatFullDate(firstSeen) + pubAge : "Community Member"}</strong>`;
+    const pubExtra = getCreatorRankAndCategory(authorUserId);
+    document.getElementById("pub-rank-category").innerHTML = `<i class="fa-solid fa-trophy" style="color:gold;"></i> Rank: <strong>${pubExtra.rankText}</strong> • Focus: <strong>${pubExtra.topCategory}</strong> • Avg Likes: <strong>${pubExtra.avgLikes}</strong>`;
 
-    const postsCount = globalUserPostCounts[authorUserId] || 0;
-    const likesCount = globalUserLikesCounts[authorUserId] || 0;
+    const copyBtn = document.getElementById("pub-copy-link-btn");
+    if (copyBtn) copyBtn.onclick = () => window.copyProfileShareLink(authorUserId, authorName);
 
-    document.getElementById("pub-stat-posts").innerText = postsCount;
-    document.getElementById("pub-stat-likes").innerText = likesCount;
-
-    let calculatedLevel = Math.floor(Math.sqrt(((postsCount * 50) + (likesCount * 10)) / 10)) + 1;
-    document.getElementById("pub-stat-level").innerText = `Lvl ${calculatedLevel}`;
-
-    const badgesBox = document.getElementById("pub-badges-container");
-    badgesBox.innerHTML = "";
-    
+    const badgesBox = document.getElementById("pub-badges-container"); badgesBox.innerHTML = "";
     const teamRole = await getTeamMemberRoleByUserId(authorUserId);
-    const contributorBadge = await getContributorBadge(authorUserId, likesCount);
+    const contributorBadge = await getContributorBadge(authorUserId, stats.totalLikes);
     const isVerifiedCreator = !!globalUserVerified[authorUserId] || !!teamRole;
 
-    if (isVerifiedCreator) {
-        document.getElementById("pub-user-name").innerHTML = `${authorName}${getBlueTickSVG()}`;
-        badgesBox.innerHTML += `<span class="badge">${getBlueTickSVG("sm")} Verified Creator</span>`;
-    } else {
-        document.getElementById("pub-user-name").innerText = authorName;
-    }
-
+    document.getElementById("pub-user-name").innerHTML = isVerifiedCreator ? `${authorName}${getBlueTickSVG()}` : authorName;
+    if (isVerifiedCreator) badgesBox.innerHTML += `<span class="badge">${getBlueTickSVG("sm")} Verified Creator</span>`;
     if (teamRole) badgesBox.innerHTML += `<span class="badge-team"><i class="fa-solid ${teamRole.icon}"></i> ${teamRole.title}</span>`;
     if (contributorBadge) badgesBox.innerHTML += `<span class="badge-contributor"><i class="fa-solid ${contributorBadge.icon}"></i> ${contributorBadge.title}</span>`;
 
+    const pubArticlesBox = document.getElementById("pub-articles-list");
+    const userArticles = rawPostsData.filter(p => p.user_id === authorUserId).slice(0, 6);
+    pubArticlesBox.innerHTML = userArticles.length === 0
+        ? `<p style="font-size:12px; color:var(--text-muted);">No articles published yet.</p>`
+        : userArticles.map(p => `
+            <div class="pub-article-item">
+                <div>
+                    <div class="pub-article-title">${p.title}</div>
+                    <div class="pub-article-meta">#${p.category} • ${p.likes || 0} Likes • ${formatPostDate(p.created_at)}</div>
+                </div>
+                <button onclick="jumpToPost(${p.id})" style="padding:5px 12px; font-size:11px; flex-shrink:0;">View</button>
+            </div>
+        `).join("");
+
     document.getElementById("public-profile-modal").classList.add("active");
 };
-
-window.closePublicProfile = function() {
-    document.getElementById("public-profile-modal").classList.remove("active");
-};
+window.closePublicProfile = () => document.getElementById("public-profile-modal").classList.remove("active");
 
 function isArticleSaved(postId) {
     if (!currentUser) return false;
-    const saved = JSON.parse(localStorage.getItem(`saved_articles_${currentUser.id}`) || "[]");
-    return saved.some(item => item.id === postId);
+    return JSON.parse(localStorage.getItem(`saved_articles_${currentUser.id}`) || "[]").some(item => item.id === postId);
 }
 
 window.toggleBookmarkArticle = function(postId, encTitle) {
     if (!currentUser) return alert("Please log in to save articles!");
     const key = `saved_articles_${currentUser.id}`;
     let saved = JSON.parse(localStorage.getItem(key) || "[]");
-    const index = saved.findIndex(item => item.id === postId);
-
+    const idx = saved.findIndex(item => item.id === postId);
     const btn = document.getElementById(`bm-btn-${postId}`);
-
-    if (index > -1) {
-        saved.splice(index, 1);
-        showTikTokToast("Removed", "Article removed from Saved Articles.");
-        if(btn) {
-            btn.classList.remove("saved");
-            btn.querySelector("span").innerText = "Save";
-        }
+    if (idx > -1) {
+        saved.splice(idx, 1); showTikTokToast("Removed", "Article removed from Saved Articles.");
+        if(btn) { btn.classList.remove("saved"); btn.querySelector("span").innerText = "Save"; }
     } else {
-        saved.push({ id: postId, title: safeB64Decode(encTitle) });
-        showTikTokToast("Saved!", "Article added to your Dashboard.");
-        if(btn) {
-            btn.classList.add("saved");
-            btn.querySelector("span").innerText = "Saved";
-        }
+        saved.push({ id: postId, title: safeB64Decode(encTitle) }); showTikTokToast("Saved!", "Article added to your Dashboard.");
+        if(btn) { btn.classList.add("saved"); btn.querySelector("span").innerText = "Saved"; }
     }
     localStorage.setItem(key, JSON.stringify(saved));
     renderSavedArticlesList();
@@ -3192,114 +2796,57 @@ window.toggleBookmarkArticle = function(postId, encTitle) {
 
 function renderSavedArticlesList() {
     if (!currentUser) return;
-    const key = `saved_articles_${currentUser.id}`;
-    const saved = JSON.parse(localStorage.getItem(key) || "[]");
+    const saved = JSON.parse(localStorage.getItem(`saved_articles_${currentUser.id}`) || "[]");
     const container = document.getElementById("saved-articles-list");
-
-    if (saved.length === 0) {
-        container.innerHTML = `<p style="font-size:12px; color:var(--text-muted);">No saved articles yet.</p>`;
-        return;
-    }
-
-    container.innerHTML = "";
-    saved.forEach(item => {
-        container.innerHTML += `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-color);">
-                <span style="font-size:13px; font-weight:600; color:var(--text-main);">${item.title}</span>
-                <button onclick="window.location.href='?post=${item.id}'" style="padding:4px 10px; font-size:11px;">View</button>
-            </div>
-        `;
-    });
+    container.innerHTML = saved.length === 0
+        ? `<p style="font-size:12px; color:var(--text-muted);">No saved articles yet.</p>`
+        : saved.map(item => `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-color);"><span style="font-size:13px; font-weight:600; color:var(--text-main);">${item.title}</span><button onclick="jumpToPost(${item.id})" style="padding:4px 10px; font-size:11px;">View</button></div>`).join("");
 }
 
-window.moveCarousel = function(postId, direction) {
-    const track = document.getElementById(`track-${postId}`);
-    if(!track) return;
-    const slideWidth = track.clientWidth;
-    track.scrollBy({ left: direction * slideWidth, behavior: 'smooth' });
-    setTimeout(() => updateCarouselDots(postId), 300);
-}
-
-window.currentSlide = function(postId, index) {
-    const track = document.getElementById(`track-${postId}`);
-    if(!track) return;
-    const slideWidth = track.clientWidth;
-    track.scrollTo({ left: index * slideWidth, behavior: 'smooth' });
-    setTimeout(() => updateCarouselDots(postId), 300);
-}
-
+window.moveCarousel = (postId, dir) => { const t = document.getElementById(`track-${postId}`); if(t) { t.scrollBy({ left: dir * t.clientWidth, behavior: 'smooth' }); setTimeout(() => updateCarouselDots(postId), 300); } };
+window.currentSlide = (postId, idx) => { const t = document.getElementById(`track-${postId}`); if(t) { t.scrollTo({ left: idx * t.clientWidth, behavior: 'smooth' }); setTimeout(() => updateCarouselDots(postId), 300); } };
 function updateCarouselDots(postId) {
-    const track = document.getElementById(`track-${postId}`);
-    const dotsContainer = document.getElementById(`dots-${postId}`);
-    if(!track || !dotsContainer) return;
-    const index = Math.round(track.scrollLeft / track.clientWidth);
-    const dots = dotsContainer.children;
-    for(let i=0; i<dots.length; i++) {
-        if(i === index) dots[i].classList.add('active');
-        else dots[i].classList.remove('active');
-    }
+    const t = document.getElementById(`track-${postId}`); const d = document.getElementById(`dots-${postId}`);
+    if(!t || !d) return;
+    const idx = Math.round(t.scrollLeft / t.clientWidth);
+    Array.from(d.children).forEach((el, i) => el.classList.toggle('active', i === idx));
 }
 
-window.shareArticle = function(encodedMessage) {
+window.shareArticle = function(encodedMessage, articleUrl) {
     const message = decodeURIComponent(encodedMessage);
     if (currentUser) {
-        let shares = parseInt(localStorage.getItem(`user_share_count_${currentUser.id}`) || "0") + 1;
+        const shares = parseInt(localStorage.getItem(`user_share_count_${currentUser.id}`) || "0") + 1;
         localStorage.setItem(`user_share_count_${currentUser.id}`, shares);
-
-        if (shares === 3) {
-            showTikTokToast("Task Complete", "You shared 3 articles (+60 XP).");
-        }
+        if (shares === 3) showTikTokToast("Task Complete", "You shared 3 articles (+60 XP).");
     }
-
-    if (navigator.share) {
-        navigator.share({ title: 'Next Frame Digital Community', text: message, url: window.location.href })
-        .catch(() => copyToClipboardFallback(message));
-    } else {
-        copyToClipboardFallback(message);
-    }
+    if (navigator.share) navigator.share({ title: 'Next Frame Digital Community', text: message, url: articleUrl || window.location.href }).catch(() => copyToClipboardFallback(message));
+    else copyToClipboardFallback(message);
 };
 
-function copyToClipboardFallback(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-            showTikTokToast("Copied", "Article details and link copied.");
-        }).catch(() => forceTextAreaCopy(text));
-    } else {
-        forceTextAreaCopy(text);
-    }
+window.copyProfileShareLink = function(userId, displayName) {
+    const idOrName = userId || displayName || "";
+    if (!idOrName) return;
+    const url = `${getShareBaseUrl()}?creator=${encodeURIComponent(idOrName)}`;
+    copyToClipboardFallback(url, "Profile link copied!");
+};
+
+function copyToClipboardFallback(text, toastMsg = "Article details and link copied.") {
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => showTikTokToast("Copied", toastMsg)).catch(() => forceTextAreaCopy(text, toastMsg));
+    else forceTextAreaCopy(text, toastMsg);
 }
 
-function forceTextAreaCopy(text) {
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    textarea.style.position = "fixed"; 
-    document.body.appendChild(textarea);
-    textarea.focus();
-    textarea.select();
-    try {
-        if (document.execCommand('copy')) showTikTokToast("Copied", "Article details and link copied.");
-        else alert('Could not copy automatically. Please copy the link manually.');
-    } catch (err) {
-        alert('Sharing error occurred.');
-    }
-    document.body.removeChild(textarea);
+function forceTextAreaCopy(text, toastMsg = "Article details and link copied.") {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand('copy'); showTikTokToast("Copied", toastMsg); } catch (_) {}
+    document.body.removeChild(ta);
 }
 
 async function createPost(){
     if(!currentUser) return alert("You must be logged in to post!");
-
-    const banned = await isEmailBanned(currentUser.email);
-    if(banned) {
-        await supabase.auth.signOut();
-        currentUser = null;
-        userDisplayName = "";
-        isAdminUser = false;
-        updateUI(false);
-        showRemovalNoticeModal();
-        return;
-    }
-
+    if(await isEmailBanned(currentUser.email)) { await supabase.auth.signOut(); currentUser = null; userDisplayName = ""; isAdminUser = false; updateUI(false); showRemovalNoticeModal(); return; }
     if(!userDisplayName) return alert("Please save a Display Name first!");
+
     const title = document.getElementById("title").value.trim();
     const category = document.getElementById("category").value;
     const gearTag = document.getElementById("gear-tag").value.trim();
@@ -3313,119 +2860,41 @@ async function createPost(){
     const imageFiles = document.getElementById("post-image-file").files;
     const publishBtn = document.getElementById("publishBtn");
 
-    if (imageFiles && imageFiles.length > 0) {
-        publishBtn.innerText = "Uploading Photos & Publishing...";
-        publishBtn.disabled = true;
-
-        const limit = Math.min(imageFiles.length, 4);
-        for (let i = 0; i < limit; i++) {
-            const imageFile = imageFiles[i];
-            const maxSize = 2 * 1024 * 1024;
-            if (imageFile.size > maxSize) {
-                alert(`Image ${imageFile.name} is larger than 2MB and will be skipped.`);
-                continue;
-            }
-
-            const fileExt = imageFile.name.split('.').pop();
-            const fileName = `${Date.now()}_${i}.${fileExt}`;
-            const filePath = `post-images/${fileName}`;
-
-            const { error: uploadError } = await supabase.storage.from('post-images').upload(filePath, imageFile);
-            if (!uploadError) {
-                const { data: publicURLData } = supabase.storage.from('post-images').getPublicUrl(filePath);
-                imageUrls.push(publicURLData.publicUrl);
-            }
+    if (imageFiles?.length > 0) {
+        publishBtn.innerText = "Uploading Photos & Publishing..."; publishBtn.disabled = true;
+        for (let i = 0; i < Math.min(imageFiles.length, 4); i++) {
+            const f = imageFiles[i];
+            if (f.size > 2 * 1024 * 1024) { alert(`Image ${f.name} is larger than 2MB and will be skipped.`); continue; }
+            const path = `post-images/${Date.now()}_${i}.${f.name.split('.').pop()}`;
+            const { error: upErr } = await supabase.storage.from('post-images').upload(path, f);
+            if (!upErr) imageUrls.push(supabase.storage.from('post-images').getPublicUrl(path).data.publicUrl);
         }
     }
 
     if (editPostId) {
-        let updateData = { title, category, gear_tag: gearTag, content, video_url: videoUrl };
-        if (imageUrls.length > 0) {
-            updateData.image_urls = imageUrls;
-            updateData.image_url = imageUrls[0];
-        }
-        const { data: updatedRows, error: updateError } = await supabase
-            .from("posts")
-            .update(updateData)
-            .eq("id", editPostId)
-            .select();
-
-        if (updateError) {
-            publishBtn.disabled = false;
-            publishBtn.innerText = "Save Changes";
-            return alert("Update failed: " + updateError.message);
-        }
-        if (!updatedRows || updatedRows.length === 0) {
-            publishBtn.disabled = false;
-            publishBtn.innerText = "Save Changes";
-            return alert("Update failed: Permission denied by RLS policy (0 rows updated).");
-        }
-
+        const updateData = { title, category, gear_tag: gearTag, content, video_url: videoUrl };
+        if (imageUrls.length > 0) { updateData.image_urls = imageUrls; updateData.image_url = imageUrls[0]; }
+        const { data: updatedRows, error: updateError } = await supabase.from("posts").update(updateData).eq("id", editPostId).select();
+        publishBtn.disabled = false;
+        if (updateError || !updatedRows?.length) { publishBtn.innerText = "Save Changes"; return alert("Update failed: " + (updateError?.message || "Permission denied by RLS policy.")); }
         showTikTokToast("Updated", "Article updated successfully.");
-        editPostId = null;
-        document.getElementById("form-panel-title").innerText = "Write New Article";
-        publishBtn.innerText = "Publish Article";
+        editPostId = null; document.getElementById("form-panel-title").innerText = "Write New Article"; publishBtn.innerText = "Publish Article";
     } else {
-        const { error: insertError } = await supabase.from("posts").insert([{ 
-            title, 
-            author: userDisplayName, 
-            user_id: currentUser.id, 
-            author_email: currentUser.email, 
-            author_avatar: userAvatar,
-            category, 
-            gear_tag: gearTag,
-            content, 
-            video_url: videoUrl,
-            image_urls: imageUrls,
-            image_url: imageUrls.length > 0 ? imageUrls[0] : "",
-            likes: 0, 
-            verified: isTeamMember ? true : false,
-            is_pinned: false
-        }]);
-        
-        if (insertError) {
-            alert("Error publishing article: " + insertError.message);
-            publishBtn.disabled = false;
-            publishBtn.innerText = "Publish Article";
-            return;
-        }
-
+        const { error: insertError } = await supabase.from("posts").insert([{ title, author: userDisplayName, user_id: currentUser.id, author_email: currentUser.email, author_avatar: userAvatar, category, gear_tag: gearTag, content, video_url: videoUrl, image_urls: imageUrls, image_url: imageUrls[0] || "", likes: 0, verified: !!isTeamMember, is_pinned: false }]);
+        if (insertError) { publishBtn.disabled = false; publishBtn.innerText = "Publish Article"; return alert("Error publishing article: " + insertError.message); }
         showTikTokToast("Published!", "Your article is now live.");
     }
 
-    document.getElementById("title").value = "";
-    document.getElementById("gear-tag").value = "";
-    document.getElementById("content").value = "";
-    document.getElementById("video-url").value = "";
-    clearSelectedImages();
-    publishBtn.disabled = false;
+    document.getElementById("title").value = ""; document.getElementById("gear-tag").value = ""; document.getElementById("content").value = ""; document.getElementById("video-url").value = "";
+    clearSelectedImages(); publishBtn.disabled = false;
     await loadPosts();
 }
 
 async function togglePinPost(postId, currentPinnedStatus) {
-    if (!currentUser) return alert("Please log in first.");
-    const stillAdmin = await checkAdminStatus(currentUser.email);
-    if (!stillAdmin) return alert("Unauthorized access! Admin privileges required.");
-
-    const newStatus = currentPinnedStatus === true ? false : true;
-    const { data, error } = await supabase.rpc("admin_toggle_pin_post", {
-        p_post_id: postId,
-        p_new_status: newStatus
-    });
-
-    if (error) {
-        alert("Error updating pinned status: " + error.message);
-        return;
-    }
-
-    if (!data) {
-        alert("Post not found.");
-        return;
-    }
-
-    const localPost = rawPostsData.find(p => p.id === postId);
-    if (localPost) localPost.is_pinned = newStatus;
-
+    if (!currentUser || !(await checkAdminStatus(currentUser.email))) return alert("Unauthorized access! Admin privileges required.");
+    const newStatus = !currentPinnedStatus;
+    const { data, error } = await supabase.rpc("admin_toggle_pin_post", { p_post_id: postId, p_new_status: newStatus });
+    if (error || !data) return alert(error?.message || "Post not found.");
     showTikTokToast(newStatus ? "Pinned!" : "Unpinned", newStatus ? "Article pinned to top." : "Article unpinned.");
     await loadPosts();
 }
@@ -3436,7 +2905,6 @@ function triggerEditPost(id, encTitle, encCategory, encContent, videoUrl, encGea
     document.getElementById("content").value = safeB64Decode(encContent);
     document.getElementById("video-url").value = videoUrl || "";
     document.getElementById("gear-tag").value = encGear ? safeB64Decode(encGear) : "";
-    
     editPostId = id;
     document.getElementById("form-panel-title").innerText = "Edit Your Article 🔄";
     document.getElementById("publishBtn").innerText = "Save Changes";
@@ -3445,60 +2913,25 @@ function triggerEditPost(id, encTitle, encCategory, encContent, videoUrl, encGea
 
 async function deletePost(id) {
     if (!confirm("Are you sure you want to permanently delete this article?")) return;
-
-    const { error: commentDelErr } = await supabase.from("comments").delete().eq("post_id", id);
-    if (commentDelErr) {
-        console.warn("Could not delete comments first:", commentDelErr.message);
-    }
-
-    const { data: deletedRows, error: deleteError } = await supabase
-        .from("posts")
-        .delete()
-        .eq("id", id)
-        .select();
-
-    if (deleteError) {
-        return alert("Delete failed: " + deleteError.message);
-    }
-    if (!deletedRows || deletedRows.length === 0) {
-        return alert("Delete failed: Permission denied by RLS policy (0 rows deleted).");
-    }
-
+    await supabase.from("comments").delete().eq("post_id", id);
+    const { data: deletedRows, error: deleteError } = await supabase.from("posts").delete().eq("id", id).select();
+    if (deleteError || !deletedRows?.length) return alert("Delete failed: " + (deleteError?.message || "Permission denied by RLS policy."));
     showTikTokToast("Deleted", "Article deleted successfully.");
     await loadPosts();
 }
 
 async function addComment(postId, encTitle){
     if(!currentUser) return alert("You must be logged in to comment!");
-
-    const banned = await isEmailBanned(currentUser.email);
-    if(banned) {
-        await supabase.auth.signOut();
-        currentUser = null;
-        userDisplayName = "";
-        isAdminUser = false;
-        updateUI(false);
-        showRemovalNoticeModal();
-        return;
-    }
+    if(await isEmailBanned(currentUser.email)) { await supabase.auth.signOut(); currentUser = null; userDisplayName = ""; isAdminUser = false; updateUI(false); showRemovalNoticeModal(); return; }
 
     const commenterName = userDisplayName || currentUser.email.split('@')[0];
     const commentInput = document.getElementById("cmsg-"+postId);
     const commentText = commentInput.value.trim();
     if(!commentText) return alert("Comment cannot be empty.");
-    const articleTitle = safeB64Decode(encTitle || "");
 
     if (editCommentId) {
-        const { data: updatedComments, error: cUpdateErr } = await supabase
-            .from("comments")
-            .update({ comment: commentText })
-            .eq("id", editCommentId)
-            .select();
-
-        if (cUpdateErr || !updatedComments || updatedComments.length === 0) {
-            return alert("Comment update failed: " + (cUpdateErr?.message || "Permission denied by RLS policy."));
-        }
-
+        const { data: updatedComments, error: cUpdateErr } = await supabase.from("comments").update({ comment: commentText }).eq("id", editCommentId).select();
+        if (cUpdateErr || !updatedComments?.length) return alert("Comment update failed: " + (cUpdateErr?.message || "Permission denied by RLS policy."));
         showTikTokToast("Updated", "Response updated successfully.");
         editCommentId = null;
         const btn = document.getElementById("cbtn-"+postId);
@@ -3506,275 +2939,172 @@ async function addComment(postId, encTitle){
     } else {
         const { error: cInsertErr } = await supabase.from("comments").insert([{ post_id: postId, name: commenterName, user_id: currentUser.id, comment: commentText }]);
         if (cInsertErr) return alert("Comment failed: " + cInsertErr.message);
-        addNotification(`💬 ${commenterName} commented on article: "${articleTitle.substring(0, 20)}..."`);
+        addNotification(`💬 ${commenterName} commented on article: "${safeB64Decode(encTitle || "").substring(0, 20)}..."`);
     }
-    
     commentInput.value = "";
+    await fetchCommentCounts();
     await loadComments(postId);
 }
 
 async function loadComments(postId){
     const { data, error } = await supabase.from("comments").select("*").eq("post_id", postId).order("id", { ascending: true });
-    if(error) return console.log(error);
-
+    if(error) return;
     const cBox = document.getElementById("comments-" + postId);
     if (!cBox) return;
-    cBox.innerHTML = "";
-    if (!data) return;
 
-    const uniqueComments = [];
-    const seenCommentIds = new Set();
-    for (const c of data) {
-        if (!seenCommentIds.has(c.id)) {
-            seenCommentIds.add(c.id);
-            uniqueComments.push(c);
-        }
-    }
-
-    globalPostCommentCounts[postId] = uniqueComments.length;
+    const seen = new Set();
+    const unique = (data || []).filter(c => (seen.has(c.id) ? false : (seen.add(c.id), true)));
+    globalPostCommentCounts[postId] = unique.length;
     const countEl = document.getElementById("ccount-" + postId);
-    if (countEl) countEl.innerText = uniqueComments.length;
+    if (countEl) countEl.innerText = unique.length;
 
-    let commentsHTML = "";
-    for (const comment of uniqueComments) {
-        if (comment.user_id && comment.name && !globalUserNames[comment.user_id]) {
-            globalUserNames[comment.user_id] = comment.name;
-        }
-        let commentControlsHTML = "";
-        let canManageComment = currentUser && (comment.user_id === currentUser.id || comment.name === userDisplayName || isAdminUser);
-        if (canManageComment) {
-            const encComment = safeB64Encode(comment.comment || "");
-            commentControlsHTML = `
-                <div class="comment-controls">
-                    <button class="btn-comment-control btn-comment-edit" onclick="triggerEditComment(${postId}, ${comment.id}, '${encComment}')"><i class="fa-solid fa-pen"></i></button>
-                    <button class="btn-comment-control btn-comment-delete" onclick="deleteComment(${postId}, ${comment.id})"><i class="fa-solid fa-trash"></i></button>
-                </div>
-            `;
-        }
-
+    cBox.innerHTML = unique.map(comment => {
+        if (comment.user_id && comment.name && !globalUserNames[comment.user_id]) globalUserNames[comment.user_id] = comment.name;
+        const canManage = currentUser && (comment.user_id === currentUser.id || comment.name === userDisplayName || isAdminUser);
+        const controls = canManage ? `<div class="comment-controls"><button class="btn-comment-control btn-comment-edit" onclick="triggerEditComment(${postId}, ${comment.id}, '${safeB64Encode(comment.comment || '')}')"><i class="fa-solid fa-pen"></i></button><button class="btn-comment-control btn-comment-delete" onclick="deleteComment(${postId}, ${comment.id})"><i class="fa-solid fa-trash"></i></button></div>` : "";
         const cAvatar = globalUserAvatars[comment.user_id] || "https://via.placeholder.com/150/111/fff?text=User";
-        const isCommenterVerified = !!globalUserVerified[comment.user_id];
-        const cBlueTick = isCommenterVerified ? getBlueTickSVG("sm") : "";
+        const cTick = globalUserVerified[comment.user_id] ? getBlueTickSVG("sm") : "";
         const encCName = safeB64Encode(comment.name || "User");
-        const encCUserId = safeB64Encode(comment.user_id || "");
-
-        commentsHTML += `
-            <div class="comment-node">
-                <div class="comment-main-wrap">
-                    <img src="${cAvatar}" class="comment-avatar-btn" alt="${comment.name}" onclick="openPublicProfile('${encCName}', '${encCUserId}')" title="View Profile">
-                    <div>
-                        <span class="comment-author-name" onclick="openPublicProfile('${encCName}', '${encCUserId}')">${comment.name}${cBlueTick}</span>
-                        <div class="comment-text-line">${comment.comment}</div>
-                        <button type="button" class="comment-reply-btn" onclick="replyToComment(${postId}, '${encCName}')"><i class="fa-solid fa-reply"></i> Reply</button>
-                    </div>
-                </div>
-                ${commentControlsHTML}
-            </div>
-        `;
-    }
-    cBox.innerHTML = commentsHTML;
+        return `<div class="comment-node"><div class="comment-main-wrap"><img src="${cAvatar}" class="comment-avatar-btn" onclick="openPublicProfile('${encCName}', '${safeB64Encode(comment.user_id || '')}')"><div><span class="comment-author-name" onclick="openPublicProfile('${encCName}', '${safeB64Encode(comment.user_id || '')}')">${comment.name}${cTick}</span><div class="comment-text-line">${comment.comment}</div><button type="button" class="comment-reply-btn" onclick="replyToComment(${postId}, '${encCName}')"><i class="fa-solid fa-reply"></i> Reply</button></div></div>${controls}</div>`;
+    }).join("");
 }
 
-window.triggerEditComment = function(postId, commentId, encComment) {
-    const decodedComment = safeB64Decode(encComment);
+window.triggerEditComment = (postId, commentId, encComment) => {
     const input = document.getElementById("cmsg-" + postId);
     const btn = document.getElementById("cbtn-" + postId);
-    if(input && btn) {
-        input.value = decodedComment;
-        btn.innerText = "Save";
-        editCommentId = commentId;
-        input.focus();
-    }
+    if(input && btn) { input.value = safeB64Decode(encComment); btn.innerText = "Save"; editCommentId = commentId; input.focus(); }
 };
 
-window.deleteComment = async function(postId, commentId) {
+window.deleteComment = async (postId, commentId) => {
     if (!confirm("Delete this response permanently?")) return;
-    const { data: deletedRows, error } = await supabase
-        .from("comments")
-        .delete()
-        .eq("id", commentId)
-        .select();
-
-    if (error || !deletedRows || deletedRows.length === 0) {
-        return alert("Delete comment failed: " + (error?.message || "Permission denied by RLS policy."));
-    }
-
+    const { data: deletedRows, error } = await supabase.from("comments").delete().eq("id", commentId).select();
+    if (error || !deletedRows?.length) return alert("Delete comment failed: " + (error?.message || "Permission denied by RLS policy."));
     showTikTokToast("Removed", "Response removed.");
+    await fetchCommentCounts();
     await loadComments(postId);
 };
 
 async function likePost(id, currentLikes){
-    if (currentUser) {
-        const banned = await isEmailBanned(currentUser.email);
-        if(banned) {
-            await supabase.auth.signOut();
-            currentUser = null;
-            userDisplayName = "";
-            isAdminUser = false;
-            updateUI(false);
-            showRemovalNoticeModal();
-            return;
-        }
-    }
-
-    const likedStorageKey = `liked_post_${id}`;
-    if(localStorage.getItem(likedStorageKey)) {
-        return alert("You have already liked this article.");
-    }
+    const key = `liked_post_${id}`;
+    if(localStorage.getItem(key)) return alert("You have already liked this article.");
     const { error } = await supabase.from("posts").update({ likes: currentLikes + 1 }).eq("id", id);
-    if(!error) {
-        localStorage.setItem(likedStorageKey, "true");
-        loadPosts();
-    }
+    if(!error) { localStorage.setItem(key, "true"); loadPosts(); }
 }
 
 window.switchDashTab = function(tabName) {
-    const tasksView = document.getElementById("dash-tasks-view");
-    const savedView = document.getElementById("dash-saved-view");
-    const tasksBtn = document.getElementById("tab-tasks-btn");
-    const savedBtn = document.getElementById("tab-saved-btn");
-
-    if (tabName === 'tasks') {
-        tasksView.classList.remove("hidden");
-        savedView.classList.add("hidden");
-        tasksBtn.classList.add("active");
-        savedBtn.classList.remove("active");
-    } else {
-        tasksView.classList.add("hidden");
-        savedView.classList.remove("hidden");
-        savedBtn.classList.add("active");
-        tasksBtn.classList.remove("active");
-        renderSavedArticlesList();
-    }
+    ["tasks", "articles", "saved"].forEach(t => {
+        document.getElementById(`dash-${t}-view`)?.classList.toggle("hidden", t !== tabName);
+        document.getElementById(`tab-${t}-btn`)?.classList.toggle("active", t === tabName);
+    });
+    if (tabName === "saved") renderSavedArticlesList();
+    if (tabName === "articles") renderMyArticlesList();
 };
+
+function renderMyArticlesList() {
+    if (!currentUser) return;
+    const container = document.getElementById("my-articles-list");
+    if (!container) return;
+    const myArticles = rawPostsData.filter(p => p.user_id === currentUser.id);
+    container.innerHTML = myArticles.length === 0
+        ? `<p style="font-size:12px; color:var(--text-muted);">No articles published yet.</p>`
+        : myArticles.map(p => `
+            <div class="pub-article-item">
+                <div>
+                    <div class="pub-article-title">${p.title}</div>
+                    <div class="pub-article-meta">#${p.category} • ${p.likes || 0} Likes • ${globalPostCommentCounts[p.id] || 0} Comments • ${formatPostDate(p.created_at)}</div>
+                </div>
+                <button onclick="jumpToPost(${p.id})" style="padding:5px 12px; font-size:11px; flex-shrink:0;">View</button>
+            </div>
+        `).join("");
+}
 
 window.openProfileDashboard = async function() {
     if (!currentUser) return alert("Please log in to view dashboard.");
-    
     const displayName = userDisplayName || currentUser.email.split('@')[0];
     document.getElementById("dash-user-email").innerText = currentUser.email;
-    
-    const userAvatar = currentUser.user_metadata?.avatar_url || "https://via.placeholder.com/150/111/fff?text=User";
-    document.getElementById("dash-avatar-img").src = userAvatar;
+    document.getElementById("dash-avatar-img").src = currentUser.user_metadata?.avatar_url || "https://via.placeholder.com/150/111/fff?text=User";
 
-    const { data: userPosts } = await supabase.from("public_posts").select("likes").eq("user_id", currentUser.id);
-    const postCount = userPosts ? userPosts.length : 0;
-    const totalLikes = userPosts ? userPosts.reduce((sum, p) => sum + (p.likes || 0), 0) : 0;
+    const memberSince = currentUser.created_at ? formatFullDate(currentUser.created_at) : "Community Member";
+    const ageText = currentUser.created_at ? ` (${formatAccountAge(currentUser.created_at)})` : "";
+    document.getElementById("dash-member-since").innerHTML = `<i class="fa-regular fa-calendar-check" style="color:#ff944d;"></i> Member Since: <strong>${memberSince}${ageText}</strong>`;
+    const myExtra = getCreatorRankAndCategory(currentUser.id);
+    document.getElementById("dash-rank-category").innerHTML = `<i class="fa-solid fa-trophy" style="color:gold;"></i> Rank: <strong>${myExtra.rankText}</strong> • Focus: <strong>${myExtra.topCategory}</strong> • Avg Likes: <strong>${myExtra.avgLikes}</strong>`;
+    const secEl = document.getElementById("dash-security-status");
+    if (secEl) {
+        const isConfirmed = !!currentUser.email_confirmed_at;
+        secEl.innerHTML = isConfirmed
+            ? `<i class="fa-solid fa-shield-check" style="color:#00ff88;"></i> Security: <strong>Verified by Confirm Email</strong>`
+            : `<i class="fa-solid fa-shield-halved" style="color:#ffaa00;"></i> Security: <strong>Email Confirmation Pending</strong>`;
+    }
+    const dashCopyBtn = document.getElementById("dash-copy-link-btn");
+    if (dashCopyBtn) dashCopyBtn.onclick = () => window.copyProfileShareLink(currentUser.id, displayName);
 
-    document.getElementById("dash-stat-posts").innerText = postCount;
-    document.getElementById("dash-stat-likes").innerText = totalLikes;
+    const shareCount = parseInt(localStorage.getItem(`user_share_count_${currentUser.id}`) || "0");
+    const hasAvatar = !!currentUser.user_metadata?.avatar_url;
+    const stats = calculateCreatorStats(currentUser.id, { hasAvatar, shareCount });
 
-    let shareCount = parseInt(localStorage.getItem(`user_share_count_${currentUser.id}`) || "0");
+    document.getElementById("dash-stat-posts").innerText = stats.postCount;
+    document.getElementById("dash-stat-likes").innerText = stats.totalLikes;
+    document.getElementById("dash-stat-comments").innerText = stats.commentCount;
+    document.getElementById("dash-stat-reactions").innerText = stats.reactionsReceived;
+    document.getElementById("dash-level-label").innerText = `Level ${stats.level} • ${stats.title}`;
+    document.getElementById("dash-xp-label").innerText = `${stats.totalXP} / ${stats.nextLevelXP} XP`;
+    document.getElementById("dash-xp-bar").style.width = `${stats.progressPct}%`;
 
-    const ppTask = currentUser.user_metadata?.avatar_url ? 'completed' : 'pending';
-    const firstPostTask = postCount >= 1 ? 'completed' : 'pending';
-    const share3Task = shareCount >= 3 ? 'completed' : 'pending';
-    const threePostTask = postCount >= 3 ? 'completed' : 'pending';
-    const likesTask = totalLikes >= 10 ? 'completed' : 'pending';
+    updateTaskStatusUI("task-pp-status", hasAvatar ? 'completed' : 'pending');
+    updateTaskStatusUI("task-first-post-status", stats.postCount >= 1 ? 'completed' : 'pending');
+    updateTaskStatusUI("task-comments-5-status", stats.commentCount >= 5 ? 'completed' : 'pending', `${Math.min(stats.commentCount, 5)}/5 Comments`);
+    updateTaskStatusUI("task-share-3-status", shareCount >= 3 ? 'completed' : 'pending', `${Math.min(shareCount, 3)}/3 Shares`);
+    updateTaskStatusUI("task-3-post-status", stats.postCount >= 3 ? 'completed' : 'pending', `${Math.min(stats.postCount, 3)}/3 Posts`);
+    updateTaskStatusUI("task-likes-status", stats.totalLikes >= 10 ? 'completed' : 'pending', `${Math.min(stats.totalLikes, 10)}/10 Likes`);
 
-    updateTaskStatusUI("task-pp-status", ppTask);
-    updateTaskStatusUI("task-first-post-status", firstPostTask);
-    updateTaskStatusUI("task-share-3-status", share3Task, `${shareCount}/3 Shares`);
-    updateTaskStatusUI("task-3-post-status", threePostTask);
-    updateTaskStatusUI("task-likes-status", likesTask);
-
-    let totalXP = (postCount * 50) + (totalLikes * 10);
-    if (ppTask === 'completed') totalXP += 20;
-    if (firstPostTask === 'completed') totalXP += 50;
-    if (share3Task === 'completed') totalXP += 60;
-    if (threePostTask === 'completed') totalXP += 100;
-    if (likesTask === 'completed') totalXP += 100;
-
-    let calculatedLevel = Math.floor(Math.sqrt(totalXP / 10)) + 1;
-
-    document.getElementById("dash-stat-level").innerText = `Lvl ${calculatedLevel}`;
-    document.getElementById("dash-stat-xp").innerText = `${totalXP} Total XP`;
-
-    const badgesBox = document.getElementById("dash-badges-container");
-    badgesBox.innerHTML = "";
-    
+    const badgesBox = document.getElementById("dash-badges-container"); badgesBox.innerHTML = "";
     const teamRole = await getTeamMemberRole(currentUser.email);
-    const contributorBadge = await getContributorBadge(currentUser.id, totalLikes);
+    const contributorBadge = await getContributorBadge(currentUser.id, stats.totalLikes);
     const isVerifiedCreator = !!globalUserVerified[currentUser.id] || !!teamRole;
 
-    if (isVerifiedCreator) {
-        document.getElementById("dash-user-name").innerHTML = `${displayName}${getBlueTickSVG()}`;
-        badgesBox.innerHTML += `<span class="badge">${getBlueTickSVG("sm")} Verified Creator</span>`;
-    } else {
-        document.getElementById("dash-user-name").innerText = displayName;
-    }
-
+    document.getElementById("dash-user-name").innerHTML = isVerifiedCreator ? `${displayName}${getBlueTickSVG()}` : displayName;
+    if (isVerifiedCreator) badgesBox.innerHTML += `<span class="badge">${getBlueTickSVG("sm")} Verified Creator</span>`;
     if (teamRole) badgesBox.innerHTML += `<span class="badge-team"><i class="fa-solid ${teamRole.icon}"></i> ${teamRole.title}</span>`;
     if (contributorBadge) badgesBox.innerHTML += `<span class="badge-contributor"><i class="fa-solid ${contributorBadge.icon}"></i> ${contributorBadge.title}</span>`;
 
+    renderMyArticlesList();
     renderSavedArticlesList();
     document.getElementById("profile-dashboard-modal").classList.add("active");
 };
 
-function updateTaskStatusUI(elementId, status, customProgressText = "") {
-    const el = document.getElementById(elementId);
+function updateTaskStatusUI(id, status, customText = "") {
+    const el = document.getElementById(id);
     if (!el) return;
-    if (status === 'completed') {
-        el.className = "task-status completed";
-        el.innerText = "Completed ✓";
-    } else {
-        el.className = "task-status pending";
-        el.innerText = customProgressText ? `Pending (${customProgressText})` : "Pending";
-    }
+    el.className = `task-status ${status}`;
+    el.innerText = status === 'completed' ? "Completed ✓" : (customText ? `Pending (${customText})` : "Pending");
 }
 
-window.closeProfileDashboard = function() {
-    document.getElementById("profile-dashboard-modal").classList.remove("active");
-};
+window.closeProfileDashboard = () => document.getElementById("profile-dashboard-modal").classList.remove("active");
 
 window.uploadProfilePicture = async function(event) {
     const file = event.target.files[0];
     if (!file) return;
-
     if (file.size > 2 * 1024 * 1024) return alert("Profile image must be less than 2MB.");
-
-    const fileExt = file.name.split('.').pop();
-    const filePath = `avatars/${currentUser.id}_${Date.now()}.${fileExt}`;
-
+    const path = `avatars/${currentUser.id}_${Date.now()}.${file.name.split('.').pop()}`;
     showTikTokToast("Uploading", "Uploading new profile picture...");
-    const { error: uploadError } = await supabase.storage.from('post-images').upload(filePath, file);
-
+    const { error: uploadError } = await supabase.storage.from('post-images').upload(path, file);
     if (uploadError) return alert("Avatar Upload Error: " + uploadError.message);
-
-    const { data: publicURLData } = supabase.storage.from('post-images').getPublicUrl(filePath);
-    const newAvatarUrl = publicURLData.publicUrl;
-
-    const { error: updateError } = await supabase.auth.updateUser({
-        data: { avatar_url: newAvatarUrl }
-    });
-
-    if (updateError) {
-        alert("Error saving profile picture: " + updateError.message);
-    } else {
-        await supabase.from("posts").update({ author_avatar: newAvatarUrl }).eq("user_id", currentUser.id);
-        showTikTokToast("Avatar Updated", "Profile picture saved (+20 XP).");
-        await updateUI(true);
-        openProfileDashboard();
-        loadPosts();
-    }
+    const newAvatarUrl = supabase.storage.from('post-images').getPublicUrl(path).data.publicUrl;
+    const { error: updateError } = await supabase.auth.updateUser({ data: { avatar_url: newAvatarUrl } });
+    if (updateError) return alert("Error saving profile picture: " + updateError.message);
+    await supabase.from("posts").update({ author_avatar: newAvatarUrl }).eq("user_id", currentUser.id);
+    showTikTokToast("Avatar Updated", "Profile picture saved (+20 XP).");
+    await updateUI(true, false);
+    openProfileDashboard();
+    loadPosts();
 };
 
-window.handleLogin = handleLogin;
-window.handleSignUp = handleSignUp;
-window.showForgotPasswordPanel = showForgotPasswordPanel;
-window.handlePasswordUpdate = handlePasswordUpdate;
-window.cancelResetMode = cancelResetMode;
-window.handleLogout = handleLogout;
-window.saveDisplayName = saveDisplayName;
-window.showNameEdit = showNameEdit;
-window.createPost = createPost;
-window.togglePinPost = togglePinPost;
-window.triggerEditPost = triggerEditPost;
-window.deletePost = deletePost;
-window.addComment = addComment;
-window.likePost = likePost;
-window.filterCategoryFeed = filterCategoryFeed;
-window.filterSearchPosts = filterSearchPosts;
+Object.assign(window, {
+    handleLogin, handleSignUp, showForgotPasswordPanel, handlePasswordUpdate, cancelResetMode,
+    handleLogout, saveDisplayName, showNameEdit, createPost, togglePinPost, triggerEditPost,
+    deletePost, addComment, likePost, filterCategoryFeed, filterSearchPosts
+});
 
 });
 </script>
